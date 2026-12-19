@@ -9,11 +9,11 @@
         <h1>{{ d.title }}</h1>
         <p class="lead">{{ syllabus.value()?.intro ?? d.summary }}</p>
         @if (d.reference) {
-          <p class="ref small">
+          <!-- <p class="ref small">
             Built from the reference syllabus
             <a [href]="d.reference.url" target="_blank" rel="noopener">{{ d.reference.label }}<span class="visually-hidden"> (opens in a new tab)</span></a>.
             Every reference week is mapped to a module below.
-          </p>
+          </p> -->
         }
       </div>
     </header>
