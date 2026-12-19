@@ -1,0 +1,66 @@
+.question {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  margin: 0 0 14px;
+  background: var(--surface);
+}
+legend {
+  font-weight: 600;
+  padding: 0 6px;
+  margin-left: -6px;
+}
+.num {
+  color: var(--text-subtle);
+}
+.options {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.option {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.option:hover {
+  border-color: var(--border-strong);
+}
+.option input {
+  margin-top: 5px;
+  accent-color: var(--accent);
+}
+.option.correct {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+.option.wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+.feedback {
+  margin: 10px 0 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+.feedback strong {
+  color: var(--danger);
+}
+.feedback.ok strong {
+  color: var(--success);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.score {
+  margin: 0;
+  font-weight: 650;
+}

@@ -1,0 +1,282 @@
+:host {
+  display: block;
+}
+
+.player {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(1200px 400px at 10% -10%, var(--accent-soft), transparent 60%),
+    var(--surface);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.player-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.player-title {
+  margin: 0 0 4px;
+}
+.player-summary {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  max-width: 70ch;
+}
+
+.stage {
+  position: relative;
+  border-radius: var(--radius);
+  background-color: var(--bg-elev);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border: 1px solid var(--border);
+  overflow: visible;
+}
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Nodes */
+.node {
+  cursor: default;
+  outline: none;
+  transition: opacity 0.35s var(--ease);
+}
+.node .box {
+  fill: var(--diagram-node);
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  transition:
+    fill 0.35s var(--ease),
+    stroke 0.35s var(--ease);
+}
+.node.kind-note .box,
+.node.kind-queue .box {
+  stroke-dasharray: 6 4;
+}
+.node.kind-store .box {
+  fill: var(--surface-2);
+}
+.store-line {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+.node.on .box {
+  fill: var(--diagram-node-active);
+  stroke: var(--accent);
+  stroke-width: 2.25;
+  filter: drop-shadow(0 0 10px var(--accent-soft));
+}
+.node.dim {
+  opacity: 0.42;
+}
+.node:focus-visible .box,
+.node:focus-visible .hit {
+  stroke: var(--focus);
+  stroke-width: 3;
+}
+
+.label-wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  line-height: 1.2;
+  overflow: hidden;
+}
+.label {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--text);
+}
+.sub {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* Group containers */
+.group rect {
+  fill: transparent;
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 7 5;
+  transition: stroke 0.35s var(--ease);
+}
+.group.on rect {
+  stroke: var(--accent);
+  fill: var(--accent-soft);
+}
+.hit {
+  fill: transparent;
+  stroke: transparent;
+}
+.group-label {
+  font-size: 14px;
+  font-weight: 650;
+  fill: var(--text);
+}
+.group-sub {
+  font-size: 11.5px;
+  fill: var(--text-muted);
+}
+
+/* Edges */
+.edge path {
+  fill: none;
+  stroke: var(--diagram-edge);
+  stroke-width: 1.6;
+  transition: stroke 0.35s var(--ease);
+}
+.edge.dashed path {
+  stroke-dasharray: 5 5;
+}
+.edge.on path {
+  stroke: var(--accent);
+  stroke-width: 2.6;
+  stroke-dasharray: 10 6;
+  animation: flow 0.9s linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.edge-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  fill: var(--text-subtle);
+  paint-order: stroke;
+  stroke: var(--bg-elev);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.edge.on .edge-label {
+  fill: var(--accent);
+}
+.arrow {
+  fill: var(--diagram-edge);
+}
+.arrow-on {
+  fill: var(--accent);
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, 8px);
+  width: max-content;
+  max-width: min(320px, 80%);
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-3);
+  color: var(--text);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.progress {
+  margin-top: 12px;
+}
+
+.narration {
+  margin-top: 14px;
+  min-height: 84px;
+}
+.narration-title {
+  font-weight: 650;
+  margin-bottom: 4px;
+}
+.narration p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.controls svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.controls .play svg {
+  fill: currentColor;
+}
+.hint {
+  margin-left: auto;
+}
+
+.steps {
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.steps summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.steps ol {
+  margin: 10px 0 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: 4px;
+}
+.step-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  cursor: pointer;
+}
+.step-btn strong {
+  color: var(--text);
+}
+.step-btn:hover {
+  background: var(--surface-2);
+}
+.step-btn.current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+@media (max-width: 640px) {
+  .hint {
+    display: none;
+  }
+  .player {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,299 @@
+@if (lesson(); as l) {
+  @let d = domain()!;
+  @let c = context();
+  <div class="lesson-layout">
+    <article class="lesson" [attr.aria-labelledby]="'lesson-title'">
+      <app-breadcrumbs
+        [items]="[
+          { label: 'Dashboard', link: ['/'] },
+          { label: d.title, link: ['/learn', d.id] },
+          { label: 'Module ' + (c?.module?.number ?? '') + ' · ' + (c?.module?.title ?? ''), link: ['/learn', d.id], fragment: c?.module?.id },
+          { label: l.title }
+        ]"
+      />
+
+      <header class="lesson-header">
+        <p class="eyebrow">
+          <span class="mark mark-sm" [style.--hue]="d.hue" aria-hidden="true">{{ d.mark }}</span>
+          {{ d.title }} · Module {{ c?.module?.number }}
+        </p>
+        <h1 id="lesson-title">{{ l.title }}</h1>
+        <p class="summary">{{ l.summary }}</p>
+        <div class="meta">
+          <span [class]="'level level-' + l.level">{{ l.level }}</span>
+          <span class="chip">{{ l.minutes }} min</span>
+          <span class="chip">{{ l.examples.length }} examples</span>
+          <span class="chip">{{ l.interview.length }} interview Q&amp;A</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" [class.btn-primary]="!isComplete()" [attr.aria-pressed]="isComplete()" (click)="toggleComplete()">
+            {{ isComplete() ? '✓ Completed' : 'Mark as complete' }}
+          </button>
+          <button type="button" class="btn" [attr.aria-pressed]="isBookmarked()" (click)="toggleBookmark()">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" [class.filled]="isBookmarked()"><path d="M6 3h12v18l-6-4-6 4z" /></svg>
+            {{ isBookmarked() ? 'Bookmarked' : 'Bookmark' }}
+          </button>
+          <span class="shortcuts subtle small" aria-hidden="true"><kbd>M</kbd> complete · <kbd>B</kbd> bookmark · <kbd>N</kbd>/<kbd>P</kbd> next/prev</span>
+        </div>
+      </header>
+
+      <section id="definition" class="lesson-section" aria-labelledby="h-definition">
+        <h2 id="h-definition"><span class="num">1</span> Definition</h2>
+        <div class="prose">
+          @for (p of l.definition; track $index) {
+            <p><app-rich-text [value]="p" /></p>
+          }
+        </div>
+      </section>
+
+      <section id="why" class="lesson-section" aria-labelledby="h-why">
+        <h2 id="h-why"><span class="num">2</span> Why do we need it?</h2>
+        <div class="prose">
+          @for (p of l.why; track $index) {
+            <p><app-rich-text [value]="p" /></p>
+          }
+        </div>
+      </section>
+
+      <section id="internals" class="lesson-section" aria-labelledby="h-internals">
+        <h2 id="h-internals"><span class="num">3</span> How does it work internally?</h2>
+        <div class="prose">
+          @for (p of l.internals; track $index) {
+            <p><app-rich-text [value]="p" /></p>
+          }
+        </div>
+        @if (l.diagrams.length) {
+          <p class="see-diagram small">
+            <a [routerLink]="[]" fragment="visual">See it animated in the visual explanation ↓</a>
+          </p>
+        }
+      </section>
+
+      <section id="syntax" class="lesson-section" aria-labelledby="h-syntax">
+        <h2 id="h-syntax"><span class="num">4</span> Syntax and important rules</h2>
+        @for (s of l.syntax; track $index) {
+          <app-code-block [example]="s" [showLevel]="false" />
+        }
+      </section>
+
+      <section id="examples" class="lesson-section" aria-labelledby="h-examples">
+        <h2 id="h-examples"><span class="num">5</span> Examples</h2>
+        <p class="muted">Complete, runnable code with expected output and a step-by-step execution trace.</p>
+        @for (g of examplesByLevel(); track g.level) {
+          <h3 class="level-heading"><span [class]="'level level-' + g.level">{{ g.level }}</span></h3>
+          @for (e of g.items; track $index) {
+            <app-code-block [example]="e" />
+          }
+        }
+      </section>
+
+      <section id="line-by-line" class="lesson-section" aria-labelledby="h-lbl">
+        <h2 id="h-lbl"><span class="num">6</span> Line-by-line explanation</h2>
+        <dl class="lbl">
+          @for (n of l.lineByLine; track $index) {
+            <div class="lbl-row">
+              <dt><code>{{ n.code }}</code></dt>
+              <dd><app-rich-text [value]="n.note" /></dd>
+            </div>
+          }
+        </dl>
+      </section>
+
+      <section id="real-world" class="lesson-section" aria-labelledby="h-real">
+        <h2 id="h-real"><span class="num">7</span> Real-world usage</h2>
+        <div class="prose">
+          @for (p of l.realWorld; track $index) {
+            <p><app-rich-text [value]="p" /></p>
+          }
+        </div>
+      </section>
+
+      <section id="mistakes" class="lesson-section" aria-labelledby="h-mistakes">
+        <h2 id="h-mistakes"><span class="num">8</span> Common mistakes</h2>
+        <ul class="mistakes">
+          @for (m of l.mistakes; track $index) {
+            <li class="card">
+              <p class="mistake"><span class="tag bad">Mistake</span> <app-rich-text [value]="m.mistake" /></p>
+              <p class="fix"><span class="tag good">Fix</span> <app-rich-text [value]="m.fix" /></p>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section id="best-practices" class="lesson-section" aria-labelledby="h-best">
+        <h2 id="h-best"><span class="num">9</span> Best practices</h2>
+        <ul class="prose checks">
+          @for (b of l.bestPractices; track $index) {
+            <li><app-rich-text [value]="b" /></li>
+          }
+        </ul>
+      </section>
+
+      <section id="interview" class="lesson-section" aria-labelledby="h-interview">
+        <h2 id="h-interview"><span class="num">10</span> Interview preparation</h2>
+        <div class="filters" role="radiogroup" aria-label="Filter interview questions by level">
+          <button type="button" role="radio" class="chip filter" [attr.aria-checked]="interviewFilter() === 'all'" (click)="interviewFilter.set('all')">
+            All ({{ l.interview.length }})
+          </button>
+          @for (lv of interviewLevels(); track lv) {
+            <button type="button" role="radio" class="chip filter" [attr.aria-checked]="interviewFilter() === lv" (click)="interviewFilter.set(lv)">
+              {{ lv }}
+            </button>
+          }
+        </div>
+        <div class="qa-list">
+          @for (q of interview(); track q.question) {
+            <details class="qa">
+              <summary>
+                <span [class]="'level level-' + q.level">{{ q.level }}</span>
+                <span class="q">{{ q.question }}</span>
+              </summary>
+              <div class="answer prose"><app-rich-text [value]="q.answer" /></div>
+            </details>
+          }
+        </div>
+      </section>
+
+      <section id="assignments" class="lesson-section" aria-labelledby="h-assign">
+        <h2 id="h-assign"><span class="num">11</span> Practical assignments</h2>
+        <ol class="assignments">
+          @for (a of l.assignments; track $index) {
+            <li class="card">
+              <div class="assign-head">
+                <h3>{{ a.title }}</h3>
+                <span [class]="'level level-' + a.level">{{ a.level }}</span>
+              </div>
+              <p><app-rich-text [value]="a.task" /></p>
+              <p class="expected"><strong>Expected outcome:</strong> <app-rich-text [value]="a.expected" /></p>
+            </li>
+          }
+        </ol>
+      </section>
+
+      <section id="visual" class="lesson-section" aria-labelledby="h-visual">
+        <h2 id="h-visual"><span class="num">12</span> Visual explanation</h2>
+        @for (dg of data.value()?.diagrams ?? []; track dg.id) {
+          <app-diagram-player [diagram]="dg" />
+          <p class="small"><a [routerLink]="['/diagrams', dg.id]">Open “{{ dg.title }}” full screen in the diagrams section</a></p>
+        } @empty {
+          <p class="muted">This lesson has no dedicated diagram. <a routerLink="/diagrams">Browse all diagrams</a>.</p>
+        }
+      </section>
+
+      @if (l.quiz.length) {
+        <section id="quiz" class="lesson-section" aria-labelledby="h-quiz">
+          <h2 id="h-quiz">Check your understanding</h2>
+          <app-quiz [questions]="l.quiz" [id]="key()" />
+        </section>
+      }
+
+      <section id="notes" class="lesson-section" aria-labelledby="h-notes">
+        <h2 id="h-notes">My notes</h2>
+        <label for="note-input" class="muted small">Saved automatically in this browser.</label>
+        <textarea id="note-input" class="textarea" [value]="note()" (input)="onNote($event)" placeholder="Write what you learned in your own words…"></textarea>
+      </section>
+
+      <nav class="pager" aria-label="Lesson navigation">
+        @if (c?.prevLesson; as p) {
+          <a class="card card-link pager-link" [routerLink]="['/learn', d.id, p.topic.id]">
+            <span class="subtle small">← Previous lesson</span>
+            <span class="pager-title">{{ p.topic.title }}</span>
+          </a>
+        } @else {
+          <a class="card card-link pager-link" [routerLink]="['/learn', d.id]">
+            <span class="subtle small">← Back to</span>
+            <span class="pager-title">{{ d.title }} syllabus</span>
+          </a>
+        }
+        @if (c?.nextLesson; as n) {
+          <a class="card card-link pager-link next" [routerLink]="['/learn', d.id, n.topic.id]">
+            <span class="subtle small">Next lesson →</span>
+            <span class="pager-title">{{ n.topic.title }}</span>
+          </a>
+        } @else {
+          <a class="card card-link pager-link next" [routerLink]="['/learn', d.id]" fragment="syllabus">
+            <span class="subtle small">Continue in the syllabus →</span>
+            <span class="pager-title">{{ c?.nextTopic?.topic?.title ?? d.title + ' syllabus' }}</span>
+          </a>
+        }
+      </nav>
+    </article>
+
+    <aside class="rail" aria-label="Lesson overview">
+      <nav class="rail-block" aria-labelledby="toc-title">
+        <h2 id="toc-title" class="rail-title">On this page</h2>
+        <ol class="toc">
+          @for (s of sections; track s.id; let i = $index) {
+            <li><a [routerLink]="[]" [fragment]="s.id"><span class="toc-num">{{ i + 1 }}</span>{{ s.label }}</a></li>
+          }
+          @if (l.quiz.length) {
+            <li><a [routerLink]="[]" fragment="quiz"><span class="toc-num">✓</span>Quiz</a></li>
+          }
+          <li><a [routerLink]="[]" fragment="notes"><span class="toc-num">✎</span>My notes</a></li>
+        </ol>
+      </nav>
+
+      @if (c?.module; as m) {
+        <div class="rail-block">
+          <h2 class="rail-title">Module progress</h2>
+          <p class="small"><strong>Module {{ m.number }}:</strong> {{ m.title }}</p>
+          <div class="progress" aria-hidden="true">
+            <span [style.width.%]="moduleProgress().lessons ? (moduleProgress().done / moduleProgress().lessons) * 100 : 0"></span>
+          </div>
+          <p class="subtle small">{{ moduleProgress().done }} of {{ moduleProgress().lessons }} published lessons complete · {{ moduleProgress().topics }} topics</p>
+        </div>
+
+        @if (m.prerequisites.length) {
+          <div class="rail-block">
+            <h2 class="rail-title">Prerequisites</h2>
+            <ul class="rail-list small">
+              @for (p of m.prerequisites; track p) {
+                <li>{{ p }}</li>
+              }
+            </ul>
+          </div>
+        }
+      }
+
+      @if (c?.related?.length) {
+        <div class="rail-block">
+          <h2 class="rail-title">Related topics</h2>
+          <ul class="rail-list small">
+            @for (r of c!.related.slice(0, 8); track r.topic.id) {
+              <li>
+                @if (r.hasLesson) {
+                  <a [routerLink]="['/learn', d.id, r.topic.id]">{{ r.topic.title }}</a>
+                } @else {
+                  <span class="muted">{{ r.topic.title }}</span>
+                }
+              </li>
+            }
+          </ul>
+        </div>
+      }
+
+      @if (c?.nextLesson; as n) {
+        <a class="rail-block next-card card-link" [routerLink]="['/learn', d.id, n.topic.id]">
+          <span class="rail-title">Next lesson</span>
+          <span>{{ n.topic.title }} →</span>
+        </a>
+      }
+    </aside>
+  </div>
+} @else if (data.isLoading()) {
+  <div class="page"><p class="muted" role="status">Loading lesson…</p></div>
+} @else {
+  <div class="page">
+    <div class="empty-state">
+      <h1>Lesson not available</h1>
+      <p>
+        This topic does not have a published lesson yet.
+        @if (domain(); as d) {
+          <a [routerLink]="['/learn', d.id]">See the complete {{ d.title }} syllabus</a>.
+        } @else {
+          <a routerLink="/">Back to the dashboard</a>.
+        }
+      </p>
+    </div>
+  </div>
+}

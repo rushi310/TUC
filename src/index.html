@@ -1,11 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <title>TUC</title>
+  <title>FullStack Mastery — Interactive Developer Learning Platform</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Structured, interactive full-stack curriculum: HTML, CSS, JavaScript, TypeScript, Angular 22, Java, Spring Boot, Node.js, Express, MongoDB, SQL, system design and interview preparation.">
+  <meta name="theme-color" content="#0a0c10">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('fsm.theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

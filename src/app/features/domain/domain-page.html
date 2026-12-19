@@ -1,0 +1,253 @@
+<div class="page">
+  @if (domain(); as d) {
+    <app-breadcrumbs [items]="[{ label: 'Dashboard', link: ['/'] }, { label: d.group }, { label: d.title }]" />
+
+    <header class="domain-header">
+      <span class="mark mark-lg" [style.--hue]="d.hue" aria-hidden="true">{{ d.mark }}</span>
+      <div class="domain-intro">
+        <p class="eyebrow">{{ d.group }}</p>
+        <h1>{{ d.title }}</h1>
+        <p class="lead">{{ syllabus.value()?.intro ?? d.summary }}</p>
+        @if (d.reference) {
+          <p class="ref small">
+            Built from the reference syllabus
+            <a [href]="d.reference.url" target="_blank" rel="noopener">{{ d.reference.label }}<span class="visually-hidden"> (opens in a new tab)</span></a>.
+            Every reference week is mapped to a module below.
+          </p>
+        }
+      </div>
+    </header>
+
+    <dl class="facts">
+      <div><dt>Modules</dt><dd>{{ totals().modules }}</dd></div>
+      <div><dt>Topics</dt><dd>{{ totals().topics }}</dd></div>
+      <div><dt>Estimated time</dt><dd>{{ totals().hours }} h</dd></div>
+      <div><dt>Published lessons</dt><dd>{{ lessonCount() }}</dd></div>
+      <div class="facts-progress">
+        <dt>Your progress</dt>
+        <dd>{{ doneCount() }} / {{ lessonCount() }} lessons</dd>
+        <div class="progress" aria-hidden="true"><span [style.width.%]="lessonCount() ? (doneCount() / lessonCount()) * 100 : 0"></span></div>
+      </div>
+    </dl>
+
+    <nav class="jump" aria-label="On this page">
+      <a [routerLink]="[]" fragment="syllabus" class="chip">1 · Complete syllabus</a>
+      <a [routerLink]="[]" fragment="lessons" class="chip">2 · Detailed lessons</a>
+      <a [routerLink]="[]" fragment="interview" class="chip">3 · Interview preparation</a>
+      <a [routerLink]="[]" fragment="diagrams" class="chip">4 · Visual diagrams</a>
+    </nav>
+
+    <!-- STEP 1: COMPLETE SYLLABUS -->
+    <section id="syllabus" class="section" aria-labelledby="syllabus-title">
+      <div class="section-head">
+        <h2 id="syllabus-title">1 · Complete syllabus</h2>
+        <p>The full curriculum, before any lesson.</p>
+      </div>
+
+      @if (syllabus.value(); as s) {
+        <div class="overview">
+          <div class="card">
+            <h3>Who it is for</h3>
+            <p class="muted">{{ s.audience }}</p>
+            <h3>Prerequisites</h3>
+            <ul>
+              @for (p of s.prerequisites; track p) {
+                <li>{{ p }}</li>
+              }
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Learning outcomes</h3>
+            <ul class="outcomes">
+              @for (o of s.outcomes; track o) {
+                <li>{{ o }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" role="radiogroup" aria-label="Filter topics by difficulty">
+            @for (l of levels; track l.value) {
+              <button type="button" role="radio" class="chip filter" [attr.aria-checked]="levelFilter() === l.value" (click)="levelFilter.set(l.value)">
+                {{ l.label }}
+              </button>
+            }
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-sm" (click)="setAll(true)">Expand all</button>
+            <button type="button" class="btn btn-sm" (click)="setAll(false)">Collapse all</button>
+          </div>
+        </div>
+
+        <ol class="modules">
+          @for (row of modules(); track row.module.id) {
+            @let m = row.module;
+            @let open = expanded().has(m.id);
+            <li class="module card" [id]="m.id">
+              <h3 class="module-heading">
+                <button
+                  type="button"
+                  class="module-toggle"
+                  [attr.aria-expanded]="open"
+                  [attr.aria-controls]="m.id + '-body'"
+                  (click)="toggle(m.id)"
+                >
+                  <span class="module-num">Module {{ m.number }}</span>
+                  <span class="module-title">{{ m.title }}</span>
+                  <span class="module-meta">
+                    <span [class]="'level level-' + m.level">{{ m.level }}</span>
+                    <span class="subtle small">{{ m.hours }} h · {{ m.topics.length }} topics</span>
+                    @if (moduleLessons(row.topics); as ml) {
+                      <span class="subtle small">{{ moduleDone(row.topics) }}/{{ ml }} done</span>
+                    }
+                  </span>
+                  <svg class="chev" [class.open]="open" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                </button>
+              </h3>
+
+              <div class="module-body" [id]="m.id + '-body'" [hidden]="!open">
+                <div class="module-info">
+                  @if (m.prerequisites.length) {
+                    <div>
+                      <h4>Prerequisites</h4>
+                      <p class="small muted">{{ m.prerequisites.join(' · ') }}</p>
+                    </div>
+                  }
+                  <div>
+                    <h4>Outcomes</h4>
+                    <ul class="small muted">
+                      @for (o of m.outcomes; track o) {
+                        <li>{{ o }}</li>
+                      }
+                    </ul>
+                  </div>
+                  @if (m.sources?.length) {
+                    <div>
+                      <h4>Reference mapping</h4>
+                      <ul class="small sources">
+                        @for (src of m.sources; track src) {
+                          <li>{{ src }}</li>
+                        }
+                      </ul>
+                    </div>
+                  }
+                </div>
+
+                <ol class="topics">
+                  @for (t of row.topics; track t.topic.id) {
+                    <li class="topic" [class.has-lesson]="t.hasLesson">
+                      <span class="status" [class.done]="progress.isCompleted(t.key)" aria-hidden="true">
+                        @if (progress.isCompleted(t.key)) { ✓ }
+                      </span>
+                      <div class="topic-main">
+                        <div class="topic-line">
+                          @if (t.hasLesson) {
+                            <a class="topic-title" [routerLink]="['/learn', d.id, t.topic.id]">{{ t.topic.title }}</a>
+                            <span class="lesson-badge">Lesson</span>
+                          } @else {
+                            <span class="topic-title">{{ t.topic.title }}</span>
+                          }
+                          <span [class]="'level level-' + t.level">{{ t.level }}</span>
+                          @if (progress.isCompleted(t.key)) {
+                            <span class="visually-hidden">(completed)</span>
+                          }
+                        </div>
+                        @if (t.topic.subtopics.length) {
+                          <p class="subtopics">{{ t.topic.subtopics.join(' · ') }}</p>
+                        }
+                      </div>
+                    </li>
+                  }
+                </ol>
+              </div>
+            </li>
+          } @empty {
+            <li class="empty-state">No topics match this difficulty filter.</li>
+          }
+        </ol>
+      } @else if (syllabus.isLoading()) {
+        <p class="muted" role="status">Loading syllabus…</p>
+      } @else if (syllabus.error()) {
+        <p class="empty-state" role="alert">The syllabus could not be loaded.</p>
+      }
+    </section>
+
+    <!-- STEP 2: DETAILED LESSONS -->
+    <section id="lessons" class="section" aria-labelledby="lessons-title">
+      <div class="section-head">
+        <h2 id="lessons-title">2 · Detailed lessons</h2>
+        <p>Full explanations: internals, code, mistakes, best practices, exercises and a quiz.</p>
+      </div>
+      @if (lessons.value(); as list) {
+        @if (list.length) {
+          <ol class="lesson-list">
+            @for (item of list; track item.ref.topic.id) {
+              <li>
+                <a class="card card-link lesson-card" [routerLink]="['/learn', d.id, item.ref.topic.id]">
+                  <span class="subtle small">Module {{ item.ref.moduleNumber }} · {{ item.ref.moduleTitle }}</span>
+                  <span class="lesson-title">{{ item.lesson.title }}</span>
+                  <span class="muted small">{{ item.lesson.summary }}</span>
+                  <span class="lesson-meta small">
+                    <span [class]="'level level-' + item.lesson.level">{{ item.lesson.level }}</span>
+                    <span class="subtle">{{ item.lesson.minutes }} min</span>
+                    @if (progress.isCompleted(d.id + '/' + item.ref.topic.id)) {
+                      <span class="done">✓ Completed</span>
+                    }
+                  </span>
+                </a>
+              </li>
+            }
+          </ol>
+        } @else {
+          <p class="empty-state">
+            Detailed lessons for {{ d.title }} are being written. The complete syllabus above is final; topics become
+            clickable as soon as their full lesson is published — no placeholder pages.
+          </p>
+        }
+      }
+    </section>
+
+    <!-- STEP 3: INTERVIEW PREPARATION -->
+    <section id="interview" class="section" aria-labelledby="interview-title">
+      <div class="section-head">
+        <h2 id="interview-title">3 · Interview preparation</h2>
+      </div>
+      <div class="card interview-card">
+        <p class="muted">
+          @if (interviewCount()) {
+            {{ interviewCount() }} detailed interview questions — basic, intermediate, advanced, scenario and production level —
+            from the {{ d.title }} lessons.
+          } @else {
+            Interview questions for {{ d.title }} are published with each lesson. Browse every published question in the bank.
+          }
+        </p>
+        <a class="btn" routerLink="/interview" [queryParams]="{ domain: d.id }">Open the {{ d.shortTitle }} question bank</a>
+      </div>
+    </section>
+
+    <!-- STEP 4: VISUAL DIAGRAMS -->
+    <section id="diagrams" class="section" aria-labelledby="diagrams-title">
+      <div class="section-head">
+        <h2 id="diagrams-title">4 · Visual diagrams</h2>
+        <p>Step through how it works. Use the controls or your arrow keys.</p>
+      </div>
+      @if (diagrams.value(); as list) {
+        @for (dg of list; track dg.id) {
+          <div class="diagram">
+            <app-diagram-player [diagram]="dg" />
+          </div>
+        } @empty {
+          <p class="empty-state">
+            No diagram is published for {{ d.title }} yet. <a routerLink="/diagrams">Browse all interactive diagrams</a>.
+          </p>
+        }
+      }
+    </section>
+  } @else {
+    <div class="empty-state">
+      <h1>Domain not found</h1>
+      <p>There is no domain called “{{ domainId() }}”. <a routerLink="/">Back to the dashboard</a></p>
+    </div>
+  }
+</div>

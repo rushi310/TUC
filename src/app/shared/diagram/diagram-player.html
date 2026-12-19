@@ -1,0 +1,153 @@
+<section class="player" [attr.aria-labelledby]="uid + '-title'" (keydown)="onKey($event)">
+  <header class="player-head">
+    <div>
+      @if (headingLevel() === 2) {
+        <h2 class="player-title" [id]="uid + '-title'">{{ diagram().title }}</h2>
+      } @else {
+        <h3 class="player-title" [id]="uid + '-title'">{{ diagram().title }}</h3>
+      }
+      @if (!compact()) {
+        <p class="player-summary">{{ diagram().summary }}</p>
+      }
+    </div>
+    <span class="chip">Step {{ step() + 1 }} / {{ diagram().steps.length }}</span>
+  </header>
+
+  <div
+    class="stage"
+    tabindex="0"
+    role="group"
+    [attr.aria-label]="diagram().title + ' diagram. Use left and right arrow keys to change step, K or Space to play or pause. Each part of the diagram is focusable for details.'"
+  >
+    <svg
+      [attr.viewBox]="'0 0 ' + diagram().width + ' ' + diagram().height"
+      preserveAspectRatio="xMidYMid meet"
+      role="presentation"
+      focusable="false"
+    >
+      <defs>
+        <marker [id]="uid + '-arrow'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="arrow" />
+        </marker>
+        <marker [id]="uid + '-arrow-on'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="arrow-on" />
+        </marker>
+      </defs>
+
+      @for (n of diagram().nodes; track n.id) {
+        @if (n.kind === 'group') {
+          <g class="node group" [class.on]="activeNodes().has(n.id)" [class.dim]="!activeNodes().has(n.id) && activeNodes().size > 0">
+            <rect [attr.x]="n.x" [attr.y]="n.y" [attr.width]="n.w" [attr.height]="n.h" rx="14" />
+          </g>
+        }
+      }
+
+      @for (e of edges(); track e.edge.id) {
+        <g class="edge" [class.on]="activeEdges().has(e.edge.id)" [class.dashed]="e.edge.dashed">
+          <path
+            [attr.d]="e.d"
+            [attr.marker-end]="'url(#' + uid + (activeEdges().has(e.edge.id) ? '-arrow-on' : '-arrow') + ')'"
+          />
+          @if (e.edge.label) {
+            <text [attr.x]="e.labelX" [attr.y]="e.labelY" text-anchor="middle" class="edge-label">{{ e.edge.label }}</text>
+          }
+        </g>
+      }
+
+      @for (n of diagram().nodes; track n.id) {
+        <g
+          class="node"
+          [class]="'node kind-' + (n.kind ?? 'box')"
+          [class.on]="activeNodes().has(n.id)"
+          [class.dim]="!activeNodes().has(n.id) && activeNodes().size > 0 && n.kind !== 'group'"
+          tabindex="0"
+          role="button"
+          [attr.aria-describedby]="focusedNode() === n.id ? uid + '-tip' : null"
+          (mouseenter)="focusedNode.set(n.id)"
+          (mouseleave)="focusedNode.set(null)"
+          (focus)="focusedNode.set(n.id)"
+          (blur)="focusedNode.set(null)"
+        >
+          @if (n.kind !== 'group') {
+            <rect class="box" [attr.x]="n.x" [attr.y]="n.y" [attr.width]="n.w" [attr.height]="n.h" [attr.rx]="n.kind === 'actor' ? n.h / 2 : 10" />
+            @if (n.kind === 'store') {
+              <line class="store-line" [attr.x1]="n.x + 8" [attr.x2]="n.x + n.w - 8" [attr.y1]="n.y + 7" [attr.y2]="n.y + 7" />
+            }
+            <foreignObject [attr.x]="n.x + 4" [attr.y]="n.y + 2" [attr.width]="n.w - 8" [attr.height]="n.h - 4">
+              <div class="label-wrap">
+                <div class="label">{{ n.label }}</div>
+                @if (n.sub) {
+                  <div class="sub">{{ n.sub }}</div>
+                }
+                @if (activeNodes().has(n.id)) {
+                  <span class="visually-hidden">(active in this step)</span>
+                }
+              </div>
+            </foreignObject>
+          } @else {
+            <rect class="hit" [attr.x]="n.x" [attr.y]="n.y" [attr.width]="n.w" height="30" rx="14" />
+            <text [attr.x]="n.x + 14" [attr.y]="n.y + 20" class="group-label">{{ n.label }}</text>
+            @if (n.sub) {
+              <text [attr.x]="n.x + 14" [attr.y]="n.y + 36" class="group-sub">{{ n.sub }}</text>
+            }
+          }
+        </g>
+      }
+    </svg>
+
+    @if (tooltipNode(); as t) {
+      <div class="tooltip" [id]="uid + '-tip'" role="tooltip" [style.left.%]="tooltipLeft(t)" [style.top.%]="tooltipTop(t)">
+        <strong>{{ t.label }}</strong>
+        <span>{{ t.tooltip }}</span>
+      </div>
+    }
+  </div>
+
+  <div class="progress" aria-hidden="true"><span [style.width.%]="progress()"></span></div>
+
+  <div class="narration" aria-live="polite">
+    <div class="narration-title">{{ step() + 1 }}. {{ current()?.title }}</div>
+    <p>{{ current()?.text }}</p>
+  </div>
+
+  <div class="controls" role="toolbar" [attr.aria-label]="diagram().title + ' controls'">
+    <button type="button" class="btn btn-sm" (click)="go(step() - 1)" [disabled]="step() === 0">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+      Previous<span class="visually-hidden"> step</span>
+    </button>
+    <button type="button" class="btn btn-sm btn-primary play" (click)="togglePlay()">
+      @if (playing()) {
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
+        Pause
+      } @else {
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5l12 7-12 7z" /></svg>
+        Play
+      }
+    </button>
+    <button type="button" class="btn btn-sm" (click)="go(step() + 1)" [disabled]="isLast()">
+      Next<span class="visually-hidden"> step</span>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+    </button>
+    <button type="button" class="btn btn-sm btn-ghost" (click)="replay()">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4" /></svg>
+      Replay
+    </button>
+    <span class="hint subtle small"><kbd>←</kbd> <kbd>→</kbd> step · <kbd>K</kbd> play</span>
+  </div>
+
+  @if (!compact()) {
+    <details class="steps">
+      <summary>All {{ diagram().steps.length }} steps (text version)</summary>
+      <ol>
+        @for (s of diagram().steps; track $index; let i = $index) {
+          <li>
+            <button type="button" class="step-btn" [class.current]="i === step()" [attr.aria-current]="i === step() ? 'step' : null" (click)="go(i)">
+              <strong>{{ s.title }}</strong>
+              <span>{{ s.text }}</span>
+            </button>
+          </li>
+        }
+      </ol>
+    </details>
+  }
+</section>

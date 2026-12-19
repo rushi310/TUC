@@ -1,0 +1,125 @@
+<div class="page">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Interactive full-stack curriculum</p>
+      <h1 id="hero-title">Learn the whole stack — from the first HTML tag to production systems.</h1>
+      <p class="lead">
+        Twenty-five structured domains. Every domain shows its complete syllabus first, then detailed lessons with working
+        code, interview preparation, exercises, quizzes and animated diagrams that show how things actually run.
+      </p>
+      <div class="hero-actions">
+        @if (resume(); as r) {
+          <a class="btn btn-primary" [routerLink]="['/learn', r.domainId, r.topicId]">Resume: {{ r.title }}</a>
+        } @else {
+          <a class="btn btn-primary" routerLink="/paths">Choose a learning path</a>
+        }
+        <a class="btn" routerLink="/learn/angular">Explore Angular 22</a>
+        <a class="btn btn-ghost" routerLink="/diagrams">Watch a diagram</a>
+      </div>
+    </div>
+
+    <div class="card progress-card" aria-labelledby="progress-title">
+      <h2 id="progress-title" class="card-title">Your progress</h2>
+      <div class="ring" [style.--p]="overallPercent()" role="img" [attr.aria-label]="overallPercent() + ' percent of lessons complete'">
+        <span>{{ overallPercent() }}%</span>
+      </div>
+      <p class="muted small">{{ completedCount() }} of {{ totalLessons }} published lessons complete</p>
+      <dl class="stats">
+        <div><dt>Domains</dt><dd>{{ curriculum.domains.length }}</dd></div>
+        <div><dt>Modules</dt><dd>{{ stats().modules || '—' }}</dd></div>
+        <div><dt>Topics</dt><dd>{{ stats().topics || '—' }}</dd></div>
+        <div><dt>Study hours</dt><dd>{{ stats().hours || '—' }}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  @if (recent().length) {
+    <section class="section" aria-labelledby="recent-title">
+      <div class="section-head">
+        <h2 id="recent-title">Continue learning</h2>
+        <a routerLink="/library">My library</a>
+      </div>
+      <ul class="recent">
+        @for (r of recent(); track r.domainId + r.topicId) {
+          <li>
+            <a class="card card-link recent-item" [routerLink]="['/learn', r.domainId, r.topicId]">
+              <span class="subtle small">{{ domainTitle(r.domainId) }}</span>
+              <span class="recent-title">{{ r.title }}</span>
+              @if (progress.isCompleted(r.domainId + '/' + r.topicId)) {
+                <span class="done small">✓ Completed</span>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  <section class="section" aria-labelledby="paths-title">
+    <div class="section-head">
+      <h2 id="paths-title">Learning paths</h2>
+      <p>Both paths share the same frontend foundations — nothing is duplicated.</p>
+    </div>
+    <div class="paths">
+      @for (p of curriculum.paths; track p.id) {
+        <a class="card card-link path" routerLink="/paths" [fragment]="p.id">
+          <span class="eyebrow">{{ p.tagline }}</span>
+          <h3>{{ p.title }}</h3>
+          <p class="muted small">{{ p.description }}</p>
+          <ol class="path-steps" aria-label="Path steps">
+            @for (s of p.steps; track s.domainId; let last = $last) {
+              <li>{{ domainTitle(s.domainId) }}</li>
+            }
+          </ol>
+        </a>
+      }
+    </div>
+  </section>
+
+  @for (g of groups(); track g.name) {
+    <section class="section" [attr.aria-labelledby]="'grp-' + $index">
+      <div class="section-head">
+        <h2 [id]="'grp-' + $index">{{ g.name }}</h2>
+      </div>
+      <ul class="grid domains">
+        @for (d of g.domains; track d.id) {
+          <li>
+            <a class="card card-link domain" [routerLink]="['/learn', d.id]">
+              <div class="domain-top">
+                <span class="mark" [style.--hue]="d.hue" aria-hidden="true">{{ d.mark }}</span>
+                <h3>{{ d.title }}</h3>
+              </div>
+              <p class="muted small">{{ d.summary }}</p>
+              <div class="domain-meta small subtle">
+                <span>{{ d.modules }} modules</span>
+                <span>{{ d.topics }} topics</span>
+                <span>{{ d.lessons }} {{ d.lessons === 1 ? 'lesson' : 'lessons' }}</span>
+              </div>
+              @if (d.lessons) {
+                <div class="progress" aria-hidden="true"><span [style.width.%]="(d.done / d.lessons) * 100"></span></div>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  <section class="section" aria-labelledby="diagrams-title">
+    <div class="section-head">
+      <h2 id="diagrams-title">Interactive diagrams</h2>
+      <a routerLink="/diagrams">All diagrams</a>
+    </div>
+    <ul class="grid">
+      @for (dg of (diagrams.value() ?? []).slice(0, 6); track dg.id) {
+        <li>
+          <a class="card card-link" [routerLink]="['/diagrams', dg.id]">
+            <span class="subtle small">{{ domainTitle(dg.domainId) }} · {{ dg.steps.length }} steps</span>
+            <h3 class="dg-title">{{ dg.title }}</h3>
+            <p class="muted small">{{ dg.summary }}</p>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+</div>
