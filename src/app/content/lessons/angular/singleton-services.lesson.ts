@@ -128,7 +128,14 @@ export const appConfig: ApplicationConfig = {
     { provide: CartReader, useClass: Cart },            // wrong: one more
   ],
 };`,
-      output: `→ click "Set to 5"`,
+      output: `console: Attention: cart number 2
+console: Attention: cart number 3
+header cart #1: 0
+sidebar cart #3: 0
+alias #1, reader sees 0
+[Set to 5]
+→ click "Set to 5"
+header cart #1: 5`,
       runnable: true,
       steps: [
         'The numbers show which component has which instance.',

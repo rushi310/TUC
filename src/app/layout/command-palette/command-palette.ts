@@ -1,6 +1,7 @@
 import { Component, computed, effect, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { SearchEntry, SearchKind, SearchService } from '../../core/services/search.service';
+import { DOMAINS } from '../../content/domains';
 import { LayoutService } from '../layout.service';
 
 const FILTERS: { label: string; kinds?: SearchKind[] }[] = [
@@ -56,7 +57,7 @@ const KIND_LABEL: Record<SearchKind, string> = {
           @if (loading()) {
             <p class="status">Loading curriculum index…</p>
           } @else if (!query().trim()) {
-            <p class="status">Search {{ total() }} entries across all 25 domains. Use <kbd>↑</kbd> <kbd>↓</kbd> and <kbd>Enter</kbd>.</p>
+            <p class="status">Search {{ total() }} entries across all {{ domainCount }} domains. Use <kbd>↑</kbd> <kbd>↓</kbd> and <kbd>Enter</kbd>.</p>
           } @else if (!results().length) {
             <p class="status">No results for “{{ query() }}”.</p>
           }
@@ -108,6 +109,7 @@ export class CommandPalette {
   protected readonly loading = signal(false);
   private readonly index = signal<SearchEntry[]>([]);
   protected readonly total = computed(() => this.index().length);
+  protected readonly domainCount = DOMAINS.length;
 
   protected readonly results = computed(() => {
     const kinds = this.filters[this.filter()].kinds;

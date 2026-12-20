@@ -156,11 +156,19 @@ export class App {
   protected readonly login = inject(Login);
   constructor() { inject(IdleTimer); }               // requesting it starts it
 }`,
-      output: `→ click "Wrong password"
+      output: `guest
+[Wrong password] [Sign in]
+→ click "Wrong password"
+(no change)
 → wait 100 ms
+Wrong name or password
 → click "Sign in"
+(no change)
 → wait 100 ms
-→ wait 5000 ms`,
+Asha (admin)
+→ wait 5000 ms
+console: idle: session ended
+guest`,
       runnable: true,
       steps: [
         'The access to the server, the state and the process have different reasons to change, so they are three services.',
@@ -216,7 +224,14 @@ export class App {
     this.done.set('done');
   }
 }`,
-      output: `→ click "Run"`,
+      output: `[Run]
+→ click "Run"
+console: [log] App: start
+console: NG0203
+console: [log] later, with a context
+console: [log] direct access to the injector
+console: after await: NG0203
+[Run] done`,
       runnable: true,
       steps: [
         'NG0203 means: `inject()` was called outside an injection context.',

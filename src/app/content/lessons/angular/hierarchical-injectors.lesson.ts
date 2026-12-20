@@ -133,7 +133,10 @@ export class Probe {
   \`,
 })
 export class App {}`,
-      output: ``,
+      output: `found 0, self null, host null, parent section: no
+level 1
+level 2
+found 2, self null, host 2, parent section: yes`,
       runnable: true,
       steps: [
         'Each section asks its parent for the level and adds 1. Without `skipSelf`, the factory would ask itself and fail with a circular dependency.',
@@ -188,7 +191,13 @@ export class App {
   protected readonly open = signal(true);
   protected check(): void { console.log('root sees panel state:', this.injector.get(GlobalService).state !== null); }
 }`,
-      output: ``,
+      output: `panel state / secret
+panel state / no secret
+[Check] [Close]
+→ click "Check"
+console: root sees panel state: false
+→ click "Close"
+console: panel state destroyed`,
       runnable: true,
       steps: [
         'The first child is in the template of the panel and sees both.',

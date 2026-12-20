@@ -138,7 +138,9 @@ export const appConfig: ApplicationConfig = {
     { provide: OLD_PRICES, useExisting: Prices },
   ],
 };`,
-      output: ``,
+      output: `console: factory runs
+850 (season, shipping)
+same instance: true`,
       runnable: true,
       steps: [
         'Both rules are collected in one array, in the order of the providers.',
@@ -189,7 +191,11 @@ export class App {
 }
 
 export const appConfig: ApplicationConfig = { providers: [provideToasts({ position: 'bottom' })] };`,
-      output: ``,
+      output: `console: second
+console: useClass same: false | useExisting same: true
+console: NG0201: No provider found for \`InjectionToken MISSING\`
+console: optional: null
+3000 ms, bottom`,
       runnable: true,
       steps: [
         'The token has a default through its `factory`. `provideToasts` overwrites it, and missing details are completed.',

@@ -26,11 +26,6 @@ export const DOMAINS: DomainMeta[] = [
   { id: 'rest-api', title: 'REST APIs', shortTitle: 'REST APIs', group: 'Backend & APIs', mark: 'API', hue: 260, summary: 'HTTP, REST constraints, resource design, status codes, auth, pagination, versioning, OpenAPI.' },
   { id: 'backend', title: 'Backend Development', shortTitle: 'Backend', group: 'Backend & APIs', mark: 'BE', hue: 280, summary: 'Layered architecture, caching, queues, real-time, logging, and connecting Angular to Spring Boot and Express.' },
   { id: 'sql', title: 'SQL & Databases', shortTitle: 'SQL', group: 'Data', mark: 'SQL', hue: 200, summary: 'Relational modelling, queries, joins, CTEs, indexes, normalization, transactions and isolation.' },
-  { id: 'git', title: 'Git & GitHub', shortTitle: 'Git/GitHub', group: 'Engineering', mark: 'G', hue: 12, summary: 'Git internals and daily workflow, branching, rebasing, recovery, pull requests and GitHub Actions.' },
-  { id: 'system-design', title: 'System Design', shortTitle: 'System Design', group: 'Engineering', mark: 'SD', hue: 230, summary: 'Scaling, caching, data partitioning, consistency, messaging, reliability and complete case studies.' },
-  { id: 'microservices', title: 'Microservices', shortTitle: 'Microservices', group: 'Engineering', mark: 'MS', hue: 300, summary: 'Service boundaries, communication, gateways, discovery, sagas, resilience and observability.' },
-  { id: 'testing', title: 'Testing', shortTitle: 'Testing', group: 'Engineering', mark: 'T', hue: 170, summary: 'Unit, integration and E2E testing with Vitest/Jest, Jasmine, Supertest, JUnit, Mockito and Playwright.' },
-  { id: 'devops', title: 'DevOps & Deployment', shortTitle: 'DevOps', group: 'Engineering', mark: 'DO', hue: 220, summary: 'Linux, CI/CD, Docker, Compose, Kubernetes, AWS fundamentals, Nginx, monitoring and releases.' },
   { id: 'projects', title: 'Full-Stack Projects', shortTitle: 'Projects', group: 'Career', mark: 'P', hue: 40, summary: 'Beginner to advanced projects with requirements, architecture, schemas, APIs, tests and deployment.' },
   { id: 'interview', title: 'Interview Preparation', shortTitle: 'Interview Prep', group: 'Career', mark: 'IQ', hue: 320, summary: 'Question banks by level, scenario and production questions, coding rounds and project storytelling.' },
 ];
@@ -57,11 +52,6 @@ export const SYLLABUS_LOADERS: Record<string, () => Promise<DomainSyllabus>> = {
   'rest-api': () => import('./syllabus/backend').then((m) => m.REST_API),
   backend: () => import('./syllabus/backend').then((m) => m.BACKEND),
   sql: () => import('./syllabus/backend').then((m) => m.SQL),
-  git: () => import('./syllabus/engineering').then((m) => m.GIT),
-  'system-design': () => import('./syllabus/engineering').then((m) => m.SYSTEM_DESIGN),
-  microservices: () => import('./syllabus/engineering').then((m) => m.MICROSERVICES),
-  testing: () => import('./syllabus/engineering').then((m) => m.TESTING),
-  devops: () => import('./syllabus/engineering').then((m) => m.DEVOPS),
   projects: () => import('./syllabus/career').then((m) => m.PROJECTS),
   interview: () => import('./syllabus/career').then((m) => m.INTERVIEW),
 };

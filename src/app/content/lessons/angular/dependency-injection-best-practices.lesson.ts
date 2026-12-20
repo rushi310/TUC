@@ -94,7 +94,9 @@ export class App {
     this.result.set(outcomes.join(', '));
   }
 }`,
-      output: `→ click "Test the game"`,
+      output: `[Test the game]
+→ click "Test the game"
+[Test the game] 6 won, 1 lost`,
       runnable: true,
       steps: [
         '`GameWithNew` always uses the real dice. Testing it reliably is impossible.',
@@ -153,11 +155,16 @@ export class App {
   private readonly injector = inject(Injector);
   protected order(): void { console.log(this.orders.place('Ravi', 250)); }
   protected bad(): void {
-    try { this.injector.get(BadOrders); } catch (e) { console.log((e as Error).message.split('\\n')[0]); }
+    try { this.injector.get(BadOrders); } catch (e) { console.log((e as Error).message.split(' Find more')[0]); }
   }
 }`,
-      output: `→ click "Ravi orders"
-→ click "Cycle"`,
+      output: `Best: Asha
+[Ravi orders] [Cycle]
+→ click "Ravi orders"
+console: Ravi is now the best customer
+Best: Ravi
+→ click "Cycle"
+console: NG0200: Circular dependency detected for \`_BadOrders\`. Source: Environment Injector. Path: _BadOrders -> _BadCustomers -> _BadOrders.`,
       runnable: true,
       steps: [
         'The bad version fails at the first request with NG0200, with the names of those involved.',
@@ -218,7 +225,11 @@ export class App {
     // this.notifier.notify('fax', 'Hello');   ← does not compile
   }
 }`,
-      output: `→ click "Run"`,
+      output: `[Run]
+→ click "Run"
+console: sms: Your order
+console: locator: TypeError
+console: cleaned up`,
       runnable: true,
       steps: [
         'The locator hides its dependencies. In the test you learn of them only when something is missing.',

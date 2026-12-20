@@ -14,7 +14,6 @@ export type DomainGroup =
   | 'Node.js Backend'
   | 'Backend & APIs'
   | 'Data'
-  | 'Engineering'
   | 'Career';
 
 /** Lightweight, always-loaded description of a domain (sidebar, dashboard, search). */

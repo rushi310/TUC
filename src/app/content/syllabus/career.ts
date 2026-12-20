@@ -44,7 +44,7 @@ export const PROJECTS: DomainSyllabus = {
       ),
       t('Final Machine Test', 'Independently implement one module without copying existing code|Suggested: Employee, Product, Order, Fee or Attendance management'),
     ]),
-    m(4, 'Advanced Projects', { level: 'advanced', hours: 120, pre: ['A complete learning path', 'System Design foundations'], out: ['Build production-style systems'] }, [
+    m(4, 'Advanced Projects', { level: 'advanced', hours: 120, pre: ['A complete learning path'], out: ['Build production-style systems'] }, [
       t('E-commerce Application', PROJECT_SECTIONS),
       t('Learning Management System', PROJECT_SECTIONS),
       t('Employee Management Platform', PROJECT_SECTIONS),

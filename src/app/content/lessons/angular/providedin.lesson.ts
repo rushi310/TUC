@@ -76,7 +76,12 @@ export class App {
     console.log('Homeless:', this.injector.get(Homeless, null));
   }
 }`,
-      output: ``,
+      output: `console: Used created
+ready
+[Again]
+→ click "Again"
+console: same instance: true
+console: Homeless: null`,
       runnable: true,
       steps: [
         'Only `Used` is created, at the moment of the request.',
@@ -122,12 +127,21 @@ export const appConfig: ApplicationConfig = {
     { path: 'checkout', providers: [CheckoutState], children: [{ path: 'address', component: Address }, { path: 'payment', component: Payment }] },
   ], withHashLocation())],
 };`,
-      output: `→ click "Add (0)"
+      output: `ShopAddressPayment [Add (0)]
+→ click "Add (0)"
+ShopAddressPayment [Add (1)]
 → click "Address"
+console: CheckoutState created
+ShopAddressPayment [Address, step 1]
 → click "Address, step 1"
+ShopAddressPayment [Address, step 2]
 → click "Payment"
+ShopAddressPayment
+Payment, step 2, 1 items
 → click "Shop"
-→ click "Address"`,
+ShopAddressPayment [Add (1)]
+→ click "Address"
+ShopAddressPayment [Address, step 2]`,
       runnable: true,
       steps: [
         'The cart is in `root` and is available everywhere.',
@@ -158,9 +172,9 @@ export const REPORT_OPTIONS = new InjectionToken<{ pages: number }>('REPORT_OPTI
 interface Exporter { save(): string; }
 export const EXPORTER = new InjectionToken<() => Promise<Exporter>>('EXPORTER', {
   // In a project: () => () => import('./pdf-exporter').then((m) => new m.PdfExporter())
-  factory: () => async () => ({ save: () => 'saved ' + inject_safe_pages + ' pages' }),
+  factory: () => async () => ({ save: () => 'saved ' + PAGES + ' pages' }),
 });
-const inject_safe_pages = 10;
+const PAGES = 10;
 
 @Component({ selector: 'app-root', template: \`<button type="button" (click)="export()">Export</button>\` })
 export class App {
@@ -176,7 +190,10 @@ export class App {
 }
 
 export const appConfig: ApplicationConfig = { providers: [HeavyReportA] };   // nobody uses A, but it is delivered`,
-      output: ``,
+      output: `[Export]
+→ click "Export"
+console: report B 10
+console: saved 10 pages`,
       runnable: true,
       steps: [
         'A build tool may remove only what nobody refers to. An entry in `providers` is a reference.',

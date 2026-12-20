@@ -7,7 +7,7 @@ This document describes how the app is built, how content is modelled, and what 
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| 1 | Curriculum + architecture | Done — complete syllabus for all 25 domains (~140 modules, ~850 topics) |
+| 1 | Curriculum + architecture | Done — complete syllabus for all 20 domains (~118 modules, ~724 topics) |
 | 2 | App shell (topbar, sidebar, search, themes, routing) | Done |
 | 3 | Lesson pages (12-part template, quiz, notes, rail) | Done |
 | 4 | Interactive diagrams | Done — 12 diagrams in a reusable player |

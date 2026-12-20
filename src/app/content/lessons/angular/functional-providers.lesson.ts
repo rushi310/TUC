@@ -132,7 +132,12 @@ export class App {
 }
 
 export const appConfig: ApplicationConfig = { providers: [provideLog(withConsole(), withMemory(2), withPrefix('[shop]'))] };`,
-      output: `→ click "Run"`,
+      output: `[Run]
+→ click "Run"
+console: [shop] one
+console: [shop] two
+console: [shop] three
+console: kept: [shop] two | [shop] three`,
       runnable: true,
       steps: [
         'Each ability is a function that returns a small object with providers.',
@@ -193,7 +198,10 @@ export class App {
 }
 
 export const appConfig: ApplicationConfig = { providers: [provideSettings()] };`,
-      output: ``,
+      output: `console: injector created
+console: settings loaded
+console: App created
+dark, hi`,
       runnable: true,
       steps: [
         'The environment initialiser runs immediately, and the application initialiser before the first component.',
