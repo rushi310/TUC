@@ -1,5 +1,5 @@
 /**
- * Writes api/data/catalog.json from the real curriculum: domains, modules and topics with lesson summaries.
+ * Writes backend/data/catalog.json from the real curriculum: domains, modules and topics with lesson summaries.
  * The API serves /api/v1/domains, /topics and /search from this file and validates lesson keys against it.
  * Usage: node scripts/build-api-catalog.mjs
  */
@@ -47,7 +47,7 @@ for (const domain of DOMAINS) {
   });
 }
 
-const out = join(ROOT, 'api', 'data');
+const out = join(ROOT, '..', 'backend', 'data');
 await mkdir(out, { recursive: true });
 await writeFile(join(out, 'catalog.json'), JSON.stringify({ domains, topics }) + '\n');
-console.log(`api/data/catalog.json: ${domains.length} domains, ${topics.length} topics`);
+console.log(`backend/data/catalog.json: ${domains.length} domains, ${topics.length} topics`);
