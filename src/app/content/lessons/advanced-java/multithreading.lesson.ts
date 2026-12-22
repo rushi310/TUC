@@ -218,5 +218,5 @@ main continues`,
     { question: 'In which state is a thread waiting for a synchronized lock?', options: ['WAITING', 'NEW', 'BLOCKED', 'TERMINATED'], answer: 2, explanation: '`WAITING` arises with `wait` and `join`.' },
     { question: 'What should you do in a catch for InterruptedException if you cannot pass it on?', options: ['Nothing', 'Call System.exit', 'Call sleep again', 'Set the mark again with interrupt()'], answer: 3, explanation: 'Otherwise, the request is lost.' },
   ],
-  diagrams: [],
+  diagrams: ['java-threads'],
 };

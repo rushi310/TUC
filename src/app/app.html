@@ -6,6 +6,7 @@
     <button type="button" class="scrim" aria-label="Close navigation" (click)="layout.sidebarOpen.set(false)"></button>
   }
   <main id="main" tabindex="-1">
+    <app-session-notice />
     <router-outlet />
   </main>
 </div>

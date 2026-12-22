@@ -73,7 +73,7 @@ export class DiagramPage {
     const title = inject(Title);
     effect(() => {
       const dg = this.diagram.value();
-      if (dg) title.setTitle(`${dg.title} — Interactive Diagram · FullStack Mastery`);
+      if (dg) title.setTitle(`${dg.title} — Interactive Diagram · TUC`);
     });
   }
 }

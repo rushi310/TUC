@@ -254,5 +254,5 @@ fetch('/settings.json')
     { question: 'Where does a component belong that only the course pages use?', options: ['shared', 'core', 'In the course feature', 'public'], answer: 2, explanation: 'It moves to shared only when others need it.' },
     { question: 'Which values may be in a settings.json loaded by the browser?', options: ['Database passwords', 'Public values such as the API address', 'Private keys', 'All'], answer: 1, explanation: 'Every visitor can read this file.' },
   ],
-  diagrams: [],
+  diagrams: ['angular-architecture'],
 };

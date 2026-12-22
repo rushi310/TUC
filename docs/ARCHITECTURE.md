@@ -1,4 +1,4 @@
-# FullStack Mastery — Architecture
+# TUC — The Ultimate Coders — Architecture
 
 An interactive learning platform covering 25 full-stack domains (Angular 22, SSR, zoneless).
 This document describes how the app is built, how content is modelled, and what is still to do.

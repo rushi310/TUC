@@ -209,5 +209,5 @@ inner`,
     { question: 'Which can be used before its line without problems?', options: ['const f = () => {}', 'let x', 'function f() {}', 'class A {}'], answer: 2, explanation: 'Only function declarations are complete from the start.' },
     { question: 'What does "Cannot access \'x\' before initialization" tell you?', options: ['x is not declared', 'x is declared later in this scope', 'x is null', 'x is a constant'], answer: 1, explanation: 'The name exists but is still in its temporal dead zone.' },
   ],
-  diagrams: [],
+  diagrams: ['js-execution-context'],
 };

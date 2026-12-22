@@ -47,6 +47,8 @@ for block in re.split(r'^=== ', text, flags=re.M)[1:]:
     def two(k): return [x.split(' >> ', 1) for x in d[k]]
     for k, n in dict(E=3, Q=7, A=3, Z=3, S=1).items():
         if len(d[k]) < n: sys.exit(f'{topic}: {k} has {len(d[k])} entries, needs {n}')
+    for _, qq, aa in d['Q']:
+        if len(aa) <= 60: sys.exit(f'{topic}: interview answer must exceed 60 characters: {qq}')
     o = "import { Lesson } from '../../../core/models/curriculum.models';\n\nexport const LESSON: Lesson = {\n"
     o += f"  domainId: {q(domain)},\n  topicId: {q(topic)},\n  title: {q(title)},\n  level: {q(level)},\n  minutes: {minutes},\n  summary: {q(d['S'][0])},\n\n"
     o += lst('definition', map(q, d['D'])) + lst('why', map(q, d['W'])) + lst('internals', map(q, d['I']))
@@ -67,6 +69,7 @@ for block in re.split(r'^=== ', text, flags=re.M)[1:]:
         p = [x.strip() for x in a.split(';;')]; opts = p[1:]
         right = [n for n, x in enumerate(opts) if x.startswith('*') and x != '**']
         if len(right) != 1: sys.exit(f'{topic}: mark exactly one right option: {p[0]}')
+        if len(ex) <= 20: sys.exit(f'{topic}: quiz explanation must exceed 20 characters: {ex}')
         quiz.append(f"{{ question: {q(p[0])}, options: [{', '.join(q(x[1:] if n == right[0] else x) for n, x in enumerate(opts))}], answer: {right[0]}, explanation: {q(ex)} }}")
     o += lst('quiz', quiz)
     dia = [x.strip() for x in head[4].split(',') if x.strip()] if len(head) > 4 else []

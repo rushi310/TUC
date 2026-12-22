@@ -205,5 +205,5 @@ public class DequeAlgorithms {
     { question: 'What does poll() return with an empty queue?', options: ['0', 'An exception', 'null', 'false'], answer: 2, explanation: '`remove()` would throw.' },
     { question: 'What is on top of a PriorityQueue without a comparator?', options: ['The most recent element', 'The largest', 'The smallest', 'The oldest'], answer: 2, explanation: 'By natural order.' },
   ],
-  diagrams: [],
+  diagrams: ['java-collections'],
 };

@@ -210,5 +210,5 @@ true`,
     { question: 'What does list.subList(1, 3) deliver?', options: ['A copy', 'A view of the original', 'A set', 'An array'], answer: 1, explanation: 'Changes are visible in both.' },
     { question: 'How much effort does get(i) need in a LinkedList?', options: ['Constant', 'log n', 'Proportional to the distance', 'None'], answer: 2, explanation: 'It walks from node to node.' },
   ],
-  diagrams: [],
+  diagrams: ['java-collections'],
 };

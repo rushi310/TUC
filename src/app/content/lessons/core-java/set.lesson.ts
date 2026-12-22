@@ -192,5 +192,5 @@ false [Person[name=Asha, age=30]]
     { question: 'What does add return if the element is already present?', options: ['true', 'false', 'An exception', 'null'], answer: 1, explanation: 'The set remains unchanged.' },
     { question: 'What decides about equality in a TreeSet?', options: ['equals', 'hashCode', 'The comparison returns 0', 'The address'], answer: 2, explanation: 'Therefore the comparator must be complete.' },
   ],
-  diagrams: [],
+  diagrams: ['java-collections'],
 };

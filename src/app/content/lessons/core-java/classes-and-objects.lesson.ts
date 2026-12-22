@@ -218,5 +218,5 @@ paid true`,
     { question: 'How many objects exist after Car a = new Car(); Car b = a; Car c = new Car();?', options: ['1', '2', '3', '0'], answer: 1, explanation: '`a` and `b` refer to the same one.' },
     { question: 'What does each object have of its own?', options: ['Its methods in memory', 'Its instance variables', 'Its class', 'Its static variables'], answer: 1, explanation: 'The code of the methods exists only once.' },
   ],
-  diagrams: [],
+  diagrams: ['java-memory'],
 };

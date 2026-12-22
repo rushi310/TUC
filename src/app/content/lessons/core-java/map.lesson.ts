@@ -197,5 +197,5 @@ changed while traversing
     { question: 'Which map is sorted by key?', options: ['HashMap', 'LinkedHashMap', 'TreeMap', 'IdentityHashMap'], answer: 2, explanation: 'It also offers `floorKey` and `headMap`.' },
     { question: 'What is suitable as a key made up of two values?', options: ['An array', 'A record', 'A StringBuilder', 'A changeable object'], answer: 1, explanation: 'It has suitable `equals` and `hashCode`.' },
   ],
-  diagrams: ['java-hashmap'],
+  diagrams: ['java-hashmap', 'java-collections'],
 };

@@ -239,5 +239,5 @@ one instance: true`,
     { question: 'What lock does a static synchronized method use?', options: ['this', 'None', 'The Class object', 'The current thread'], answer: 2, explanation: 'It is independent of instances.' },
     { question: 'How do you publish two related values safely without a lock?', options: ['Two volatile fields', 'One volatile field with an immutable object', 'Two normal fields', 'With Thread.sleep'], answer: 1, explanation: 'Readers always see matching values.' },
   ],
-  diagrams: [],
+  diagrams: ['java-threads'],
 };

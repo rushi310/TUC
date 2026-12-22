@@ -284,5 +284,5 @@ Please try again later`,
     { question: 'What happens if canMatch returns false?', options: ['The navigation is cancelled', 'The page is displayed empty', 'The router tries the next route', 'The application reloads'], answer: 2, explanation: 'The route is treated as not matching.' },
     { question: 'Where must inject() be called in an asynchronous guard?', options: ['Before the first await', 'After the last await', 'In the route', 'In the constructor'], answer: 0, explanation: 'After an `await`, the injection context no longer exists.' },
   ],
-  diagrams: [],
+  diagrams: ['angular-routing'],
 };

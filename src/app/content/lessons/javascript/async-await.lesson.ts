@@ -264,5 +264,5 @@ not caught | caught`,
     { question: 'How long do two independent 100 ms requests take with Promise.all?', options: ['About 100 ms', 'About 200 ms', '0 ms', '50 ms'], answer: 0, explanation: 'Both run at the same time.' },
     { question: 'What happens at await with a rejected promise?', options: ['It returns undefined', 'It throws the error', 'It waits forever', 'It is ignored'], answer: 1, explanation: 'So the error can be handled with try/catch.' },
   ],
-  diagrams: ['js-event-loop'],
+  diagrams: ['js-event-loop', 'promise-flow'],
 };

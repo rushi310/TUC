@@ -256,5 +256,5 @@ console: title: Angular - Academy`,
     { question: 'When is pathMatch "full" necessary?', options: ['For every parameter', 'For lazy routes', 'For a redirect from an empty path', 'For the page "not found"'], answer: 2, explanation: 'An empty path is the beginning of every URL.' },
     { question: 'What does redirectTo accept in addition to a text?', options: ['A function', 'A component', 'A signal', 'A template'], answer: 0, explanation: 'The function runs in an injection context and returns a text or a UrlTree, also asynchronously.' },
   ],
-  diagrams: [],
+  diagrams: ['angular-routing'],
 };

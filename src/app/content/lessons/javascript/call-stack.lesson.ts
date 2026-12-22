@@ -241,5 +241,5 @@ false`,
     { question: 'When can a timer callback run?', options: ['At once after the time', 'When the call stack is empty', 'Parallel to other code', 'Before promises'], answer: 1, explanation: 'Running code is never interrupted.' },
     { question: 'Where in a stack trace is the place at which the error was created?', options: ['At the top', 'At the bottom', 'In the middle', 'It is not included'], answer: 0, explanation: 'The most recent call comes first.' },
   ],
-  diagrams: ['js-event-loop'],
+  diagrams: ['js-event-loop', 'js-execution-context'],
 };

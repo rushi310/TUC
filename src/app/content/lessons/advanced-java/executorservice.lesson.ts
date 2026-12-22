@@ -236,5 +236,5 @@ runs: 3`,
     { question: 'What does future.get(1, SECONDS) do after the time has passed?', options: ['Returns null', 'Cancels the task', 'Throws TimeoutException, the task runs on', 'Waits further'], answer: 2, explanation: 'You have to cancel it yourself.' },
     { question: 'What is the problem with Executors.newFixedThreadPool(4) under overload?', options: ['It creates too many threads', 'It rejects tasks', 'It ends itself', 'Its queue grows without limit'], answer: 3, explanation: 'Memory can run out.' },
   ],
-  diagrams: [],
+  diagrams: ['java-threads'],
 };

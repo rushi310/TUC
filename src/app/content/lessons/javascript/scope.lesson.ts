@@ -219,5 +219,5 @@ SyntaxError: fee has already been declared`,
     { question: 'What happens when a name is found in no scope and is read?', options: ['undefined', 'null', 'ReferenceError', 'It is created'], answer: 2, explanation: 'Only typeof can be used safely with unknown names.' },
     { question: 'What does an inner "const x" do to an outer "x"?', options: ['Changes it', 'Deletes it', 'Hides it inside the inner scope', 'Causes an error'], answer: 2, explanation: 'This is shadowing. The outer variable is unchanged.' },
   ],
-  diagrams: [],
+  diagrams: ['js-execution-context'],
 };

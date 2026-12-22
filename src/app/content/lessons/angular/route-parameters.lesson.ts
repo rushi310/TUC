@@ -255,5 +255,5 @@ Invalid address`,
     { question: 'What is needed so that parameters arrive as inputs?', options: ['withHashLocation()', 'ActivatedRoute', 'FormsModule', 'withComponentInputBinding()'], answer: 3, explanation: 'The feature is stated in `provideRouter`.' },
     { question: 'Why does the snapshot show an old value after changing from /a/1 to /a/2?', options: ['The component is reused', 'The router is too slow', 'The URL is wrong', 'Parameters are cached for a minute'], answer: 0, explanation: 'The snapshot was read at creation, and no new instance is created.' },
   ],
-  diagrams: [],
+  diagrams: ['angular-routing'],
 };

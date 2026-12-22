@@ -291,5 +291,5 @@ Statistics`,
     { question: 'What cancels the effect of lazy loading?', options: ['A guard', 'A title', 'A static import of the same file in the initial code', 'Child routes'], answer: 2, explanation: 'Then the code is needed at the start and lands in the initial bundle.' },
     { question: 'Which guard prevents the download of the code?', options: ['canActivate', 'canDeactivate', 'resolve', 'canMatch'], answer: 3, explanation: 'It is evaluated while the URL is being matched, before loading.' },
   ],
-  diagrams: [],
+  diagrams: ['angular-routing'],
 };

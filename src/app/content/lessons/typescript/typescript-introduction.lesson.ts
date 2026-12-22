@@ -202,5 +202,5 @@ true`,
     { question: 'When does an object fit an interface?', options: ['If it has the right name', 'If it implements it', 'If it has the required properties', 'If it was created with new'], answer: 2, explanation: 'TypeScript compares the structure.' },
     { question: 'Does "JSON.parse(text) as User" check the data?', options: ['Yes', 'No', 'Only in strict mode', 'Only the names'], answer: 1, explanation: 'It is only a claim to the compiler and leaves no trace in the JavaScript.' },
   ],
-  diagrams: [],
+  diagrams: ['ts-compilation'],
 };

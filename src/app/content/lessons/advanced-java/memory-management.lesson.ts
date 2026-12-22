@@ -194,5 +194,5 @@ program continues`,
     { question: 'Why does a process need more memory than -Xmx?', options: ['Stacks, Metaspace, code cache and buffers lie outside the heap', 'The option is only a suggestion', 'Objects are stored twice', 'Because of the log files'], answer: 0, explanation: '`-Xmx` limits only the heap.' },
     { question: 'When does an object move to the old generation?', options: ['Immediately', 'After surviving several young collections', 'When it has no reference', 'After one second'], answer: 1, explanation: 'Its age decides, or a lack of space in the survivor area.' },
   ],
-  diagrams: ['jvm-architecture'],
+  diagrams: ['jvm-architecture', 'java-memory'],
 };

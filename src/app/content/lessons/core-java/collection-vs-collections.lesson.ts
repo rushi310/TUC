@@ -200,5 +200,5 @@ asList.add UnsupportedOperationException
     { question: 'Which type does not extend Collection?', options: ['List', 'Set', 'Queue', 'Map'], answer: 3, explanation: 'It consists of pairs.' },
     { question: 'What does List.of("a").add("b") do?', options: ['It adds b', 'It returns false', 'It throws an UnsupportedOperationException', 'It does not compile'], answer: 2, explanation: 'The list is unmodifiable.' },
   ],
-  diagrams: [],
+  diagrams: ['java-collections'],
 };

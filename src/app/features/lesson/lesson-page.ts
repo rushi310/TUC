@@ -124,7 +124,7 @@ export class LessonPage {
       const l = this.lesson();
       const d = this.domain();
       if (l && d) {
-        title.setTitle(`${l.title} — ${d.title} · FullStack Mastery`);
+        title.setTitle(`${l.title} — ${d.title} · TUC`);
       }
     });
 

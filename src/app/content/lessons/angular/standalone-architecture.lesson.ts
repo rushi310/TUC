@@ -222,5 +222,5 @@ export default [
     { question: 'What may shared/ui know?', options: ['Orders', 'HttpClient', 'The router of a topic', 'Only inputs, outputs and general helpers'], answer: 3, explanation: 'It has no business meaning.' },
     { question: 'How do you enforce boundaries reliably?', options: ['With a wiki page', 'With automatic rules in the pipeline', 'With longer file names', 'With comments'], answer: 1, explanation: 'Otherwise they disappear under time pressure.' },
   ],
-  diagrams: [],
+  diagrams: ['angular-architecture'],
 };

@@ -224,5 +224,5 @@ console: rendered`,
     { question: 'How often is the template evaluated if three signals change one after the other in one function?', options: ['Three times', 'Once', 'Not at all', 'Six times'], answer: 1, explanation: 'The changes are combined into one run.' },
     { question: 'What triggers nothing in a zoneless application?', options: ['A click with (click)', 'A changed signal in the template', 'markForCheck()', 'Changing a plain field in setTimeout'], answer: 3, explanation: 'Angular does not learn of it.' },
   ],
-  diagrams: ['angular-signals'],
+  diagrams: ['angular-signals', 'angular-change-detection'],
 };

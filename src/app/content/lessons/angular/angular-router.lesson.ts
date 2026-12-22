@@ -256,5 +256,5 @@ Report`,
     { question: 'Which event marks a successful navigation?', options: ['NavigationEnd', 'NavigationStart', 'ResolveEnd', 'Scroll'], answer: 0, explanation: 'It is sent after the components and the URL have been updated.' },
     { question: 'Why must the server return the application for all paths?', options: ['For faster styles', 'Because of CORS', 'Because a direct visit asks the server for that path', 'For signals'], answer: 2, explanation: 'On reload or through an external link, the request goes to the server and not to the router.' },
   ],
-  diagrams: [],
+  diagrams: ['angular-routing'],
 };

@@ -10,7 +10,12 @@
     "serve:ssr:TUC": "node dist/TUC/server/server.mjs",
     "report:curriculum": "node scripts/curriculum-report.mjs",
     "generate:lessons": "node scripts/generate-lesson-index.mjs",
-    "check:examples": "node scripts/check-examples.mjs"
+    "check:examples": "node scripts/check-examples.mjs",
+    "api:catalog": "node scripts/build-api-catalog.mjs",
+    "api:dev": "node --watch --env-file-if-exists=api/.env api/src/index.ts",
+    "api:start": "node --env-file-if-exists=api/.env api/src/index.ts",
+    "api:typecheck": "tsc -p api/tsconfig.json",
+    "api:test": "node --test --test-concurrency=1 \"api/test/**/*.test.ts\""
   },
   "private": true,
   "packageManager": "npm@11.19.1",
@@ -23,18 +28,28 @@
     "@angular/platform-server": "^22.2.0",
     "@angular/router": "^22.2.0",
     "@angular/ssr": "^22.2.6",
+    "cookie-parser": "^1.4.7",
     "express": "^5.1.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^8.3.1",
+    "jose": "^6.3.1",
+    "mongodb": "^7.10.1",
     "rxjs": "~7.8.0",
-    "tslib": "^2.3.0"
+    "tslib": "^2.3.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@angular/build": "^22.2.6",
     "@angular/cli": "^22.2.6",
     "@angular/compiler-cli": "^22.2.0",
+    "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.1",
     "@types/node": "^22.12.0",
+    "@types/supertest": "^7.2.1",
     "jsdom": "^30.0.0",
+    "mongodb-memory-server": "^11.6.0",
     "prettier": "^3.8.1",
+    "supertest": "^7.3.2",
     "typescript": "~6.0.2",
     "vitest": "^5.0.0"
   }

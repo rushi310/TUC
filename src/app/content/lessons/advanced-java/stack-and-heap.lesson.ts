@@ -220,5 +220,5 @@ StackOverflowError
     { question: 'What does account = new Account() do to a parameter?', options: ['The caller\'s variable changes too', 'The old object is deleted', 'Only the local reference changes', 'Compile error'], answer: 2, explanation: 'The reference was passed as a copy.' },
     { question: 'What helps with data of unknown depth?', options: ['A larger heap', 'static variables', 'Catching exceptions', 'A loop with an own stack data structure'], answer: 3, explanation: 'It lies on the heap and can be limited.' },
   ],
-  diagrams: ['jvm-architecture'],
+  diagrams: ['jvm-architecture', 'java-memory'],
 };

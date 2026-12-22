@@ -243,5 +243,5 @@ Server down  shows "The courses could not be loaded."`,
     { question: 'What is typical of a framework?', options: ['It only displays data', 'It determines the structure and calls your code', 'It has no dependencies', 'It works only on the server'], answer: 1, explanation: 'With a library, your code makes the calls.' },
     { question: 'For how long is a main version of Angular supported?', options: ['6 months', '12 months', '18 months', '5 years'], answer: 2, explanation: 'Six months actively, then twelve months with important corrections.' },
   ],
-  diagrams: [],
+  diagrams: ['angular-architecture'],
 };

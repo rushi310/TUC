@@ -322,5 +322,5 @@ console: /login?reason=expired&returnUrl=%2Forders`,
     { question: 'What does the application do on 403?', options: ['Redirect to the login', 'Reload', 'Explain that the permission is missing', 'Delete the account'], answer: 2, explanation: 'The user is already signed in, so a new login does not help.' },
     { question: 'What does replaceUrl: true achieve after the login?', options: ['The back button does not lead to the login again', 'The password is deleted', 'The page is reloaded', 'The URL becomes shorter'], answer: 0, explanation: 'The entry of the login page in the history is replaced.' },
   ],
-  diagrams: [],
+  diagrams: ['angular-routing'],
 };

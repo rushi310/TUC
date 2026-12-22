@@ -196,5 +196,5 @@ deleteById(99) -> false`,
     { question: 'What does `find` deliver for an unknown id?', options: ['An exception', 'A proxy', 'null'], answer: 2, explanation: 'Therefore it is good to wrap it in an `Optional`.' },
     { question: 'What is needed to save a change to a managed object?', options: ['Only the commit', 'em.update()', 'em.persist() again'], answer: 0, explanation: 'Dirty checking recognises the change; a method `update` does not exist in JPA.' },
   ],
-  diagrams: [],
+  diagrams: ['hibernate-entity-lifecycle'],
 };

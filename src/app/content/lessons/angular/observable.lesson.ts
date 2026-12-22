@@ -221,5 +221,5 @@ connection 2 closed
     { question: 'How many requests do two subscriptions to http.get() cause?', options: ['0', '1', '2', 'It depends on the browser'], answer: 2, explanation: 'The Observable is cold, so each subscription starts its own run.' },
     { question: 'What can follow after complete?', options: ['Nothing', 'Further values', 'An error', 'Another complete'], answer: 0, explanation: 'The stream is finished.' },
   ],
-  diagrams: [],
+  diagrams: ['rxjs-observable'],
 };

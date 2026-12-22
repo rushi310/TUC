@@ -223,5 +223,5 @@ A step 1 | B step 1 | main continues | A step 2 | B step 2
     { question: 'What value does a var have after the creation phase?', options: ['null', 'undefined', 'Its final value', 'It does not exist'], answer: 1, explanation: 'The assignment follows in the execution phase.' },
     { question: 'What determines the outer environment of a function?', options: ['The caller', 'The place where it is written', 'this', 'The call stack'], answer: 1, explanation: 'The link is stored when the function is created.' },
   ],
-  diagrams: ['js-event-loop'],
+  diagrams: ['js-event-loop', 'js-execution-context'],
 };

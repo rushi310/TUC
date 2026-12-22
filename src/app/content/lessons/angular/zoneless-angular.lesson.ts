@@ -225,5 +225,5 @@ rate 91`,
     { question: 'What replaces NgZone.onStable for work after an update?', options: ['setTimeout', 'afterNextRender', 'ngOnInit', 'zone.run'], answer: 1, explanation: 'It runs after the next update of the DOM.' },
     { question: 'What does the server wait for with SSR without Zone.js?', options: ['All timers', 'Registered tasks such as HttpClient and PendingTasks', 'Nothing', 'Ten seconds'], answer: 1, explanation: 'Other work must be registered.' },
   ],
-  diagrams: [],
+  diagrams: ['angular-change-detection'],
 };

@@ -233,5 +233,5 @@ Hibernate: update students set full_name=? where id=?
     { question: 'What does `merge` return?', options: ['The passed object', 'The managed object with the copied state', 'Nothing'], answer: 1, explanation: 'The passed object remains detached.' },
     { question: 'What happens on a second `find` with the same id in the same context?', options: ['A second SELECT', 'An exception', 'The same object without SQL'], answer: 2, explanation: 'The first-level cache answers.' },
   ],
-  diagrams: [],
+  diagrams: ['hibernate-entity-lifecycle'],
 };

@@ -237,5 +237,5 @@ busy`,
     { question: 'What does Promise.all do if one promise is rejected?', options: ['It waits for the others', 'It rejects immediately', 'It returns undefined for it', 'It cancels the others'], answer: 1, explanation: 'The others keep running, but their results are ignored.' },
     { question: 'What does then return?', options: ['The value', 'The same promise', 'A new promise', 'undefined'], answer: 2, explanation: 'This is why calls can be chained.' },
   ],
-  diagrams: ['js-event-loop'],
+  diagrams: ['js-event-loop', 'promise-flow'],
 };

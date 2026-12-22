@@ -250,5 +250,5 @@ committed on attempt 2`,
     { question: 'What does the SQLState 40001 mean?', options: ['Wrong password', 'Syntax error', 'The transaction could not be serialised and can be repeated'], answer: 2, explanation: 'A repetition of the whole transaction usually helps.' },
     { question: 'How do you avoid deadlocks?', options: ['Always lock rows in the same order', 'Make transactions as long as possible', 'Switch off indexes'], answer: 0, explanation: 'A circle can only arise with different orders.' },
   ],
-  diagrams: [],
+  diagrams: ['db-transactions'],
 };

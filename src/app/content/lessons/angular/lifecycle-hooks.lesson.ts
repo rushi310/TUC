@@ -284,5 +284,5 @@ a longer text`,
     { question: 'Where is access to rendered elements safe?', options: ['Constructor', 'ngOnInit', 'afterNextRender', 'ngDoCheck'], answer: 2, explanation: 'It runs after rendering and only in the browser.' },
     { question: 'How often does ngOnInit run per instance?', options: ['Once', 'At every change', 'At every check', 'Twice'], answer: 0, explanation: 'Changes of inputs call ngOnChanges.' },
   ],
-  diagrams: [],
+  diagrams: ['angular-lifecycle'],
 };

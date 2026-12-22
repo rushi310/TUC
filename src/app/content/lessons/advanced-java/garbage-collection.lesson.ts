@@ -204,5 +204,5 @@ no full collection
     { question: 'What does 148M->3M(256M) in a GC log mean?', options: ['Occupied before, after, heap size', 'Young, old, total', 'Time, number, size', 'Minimum, average, maximum'], answer: 0, explanation: 'Here, nearly everything was rubbish.' },
     { question: 'Which collector is the default on a typical server with Java 21?', options: ['Serial', 'Parallel', 'G1', 'ZGC'], answer: 2, explanation: 'With few cores or little memory, the JVM chooses Serial instead.' },
   ],
-  diagrams: ['jvm-architecture'],
+  diagrams: ['jvm-architecture', 'java-gc'],
 };

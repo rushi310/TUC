@@ -195,5 +195,5 @@ loading false`,
     { question: 'Where does an error from map go?', options: ['To error of the observer', 'To complete', 'It is ignored', 'To next'], answer: 0, explanation: 'It becomes part of the stream and ends it.' },
     { question: 'Which form is deprecated?', options: ['subscribe(fn)', 'subscribe({ next })', 'subscribe(next, error, complete)', 'subscribe()'], answer: 2, explanation: 'Use an object for several functions.' },
   ],
-  diagrams: [],
+  diagrams: ['rxjs-observable'],
 };

@@ -216,5 +216,5 @@ number end`,
     { question: 'Which operator delivers every intermediate sum?', options: ['reduce', 'map', 'scan', 'last'], answer: 2, explanation: '`reduce` delivers only at the end.' },
     { question: 'Where does the state of an own operator belong?', options: ['In a global variable', 'In the function that runs per subscription', 'In localStorage', 'In the component'], answer: 1, explanation: 'Otherwise subscriptions influence each other.' },
   ],
-  diagrams: [],
+  diagrams: ['rxjs-observable'],
 };

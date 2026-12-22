@@ -180,7 +180,11 @@ async function run(example) {
     writeFileSync(join(dir, name), example.code);
     const exec = (cmd, args) =>
       new Promise((resolve) =>
-        execFile(cmd, args, { cwd: dir, encoding: 'utf8', timeout: 30_000 }, (error, stdout, stderr) => resolve({ error, stdout, stderr })),
+        // NODE_PATH lets CommonJS examples require packages the project already installs (for example express),
+        // as a learner's project would after `npm install`; ES module examples cannot use NODE_PATH.
+        execFile(cmd, args, { cwd: dir, encoding: 'utf8', timeout: 30_000, env: { ...process.env, NODE_PATH: join(ROOT, 'node_modules') } }, (error, stdout, stderr) =>
+          resolve({ error, stdout, stderr }),
+        ),
       );
     let r;
     if (example.language === 'java') {

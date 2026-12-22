@@ -281,5 +281,5 @@ Shoe 40`,
     { question: 'What happens after a successful write?', options: ['Nothing', 'The page is reloaded', 'The resource is reloaded or updated with the answer', 'The store is deleted'], answer: 2, explanation: 'The server remains the truth.' },
     { question: 'What should a topic make public?', options: ['All its files', 'Its store and all types', 'Its routes and a small interface', 'Nothing'], answer: 2, explanation: 'The rest can then be changed freely.' },
   ],
-  diagrams: [],
+  diagrams: ['angular-architecture'],
 };

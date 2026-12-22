@@ -205,5 +205,5 @@ second subscriber 1`,
     { question: 'How do you give out a Subject safely?', options: ['With asObservable()', 'With public', 'With clone()', 'With complete()'], answer: 0, explanation: 'Then nobody outside can send.' },
     { question: 'What happens after subject.error(...)?', options: ['It continues', 'It is finished for all subscribers', 'Only one subscriber is affected', 'It restarts'], answer: 1, explanation: 'Further `next()` calls have no effect.' },
   ],
-  diagrams: [],
+  diagrams: ['rxjs-observable'],
 };

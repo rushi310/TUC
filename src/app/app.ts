@@ -1,16 +1,18 @@
 import { afterNextRender, Component, DestroyRef, DOCUMENT, inject } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
+import { AuthService } from './core/auth/auth.service';
 import { ProgressService } from './core/services/progress.service';
 import { ThemeService } from './core/services/theme.service';
 import { CommandPalette } from './layout/command-palette/command-palette';
 import { LayoutService } from './layout/layout.service';
 import { Sidebar } from './layout/sidebar/sidebar';
+import { SessionNotice } from './layout/session-notice/session-notice';
 import { Topbar } from './layout/topbar/topbar';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Sidebar, Topbar, CommandPalette],
+  imports: [RouterOutlet, Sidebar, Topbar, CommandPalette, SessionNotice],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   host: {
@@ -25,11 +27,14 @@ export class App {
   constructor() {
     const progress = inject(ProgressService);
     const theme = inject(ThemeService);
+    const auth = inject(AuthService);
 
     // Browser-only state is read after hydration so server and client renders match.
     afterNextRender(() => {
       progress.init();
       theme.init();
+      // Restores a signed-in session from the refresh cookie; visitors without one stay anonymous.
+      void auth.restore();
     });
 
     // Focus management: after navigating to a different page, move focus to the main region

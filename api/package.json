@@ -1,0 +1,6 @@
+{
+  "name": "tuc-api",
+  "private": true,
+  "type": "module",
+  "description": "TUC learning platform REST API. Dependencies are installed from the workspace root package.json."
+}

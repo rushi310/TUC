@@ -203,5 +203,5 @@ real computations: 2`,
     { question: 'What does a closure capture?', options: ['A copy of each value at creation time', 'The variables (bindings) of its lexical scope', 'Only global variables', 'Only function parameters'], answer: 1, explanation: 'Closures hold references to bindings, so later changes are visible.' },
     { question: 'Which change fixes the var-in-loop setTimeout bug?', options: ['Use setInterval', 'Declare the loop variable with let', 'Use a while loop', 'Increase the timeout'], answer: 1, explanation: '`let` creates a new binding per iteration.' },
   ],
-  diagrams: [],
+  diagrams: ['js-execution-context'],
 };

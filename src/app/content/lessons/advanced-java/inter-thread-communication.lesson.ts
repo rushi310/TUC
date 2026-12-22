@@ -265,5 +265,5 @@ offer on a full queue: false`,
     { question: 'What does take() do with an empty BlockingQueue?', options: ['Returns null', 'Throws an exception', 'Waits for an element', 'Ends the thread'], answer: 2, explanation: '`poll()` returns `null`.' },
     { question: 'Why does a queue need an upper limit?', options: ['So that slow consumers do not cause the memory to fill up', 'So that it is sorted', 'Because arrays have a limit', 'For faster access'], answer: 0, explanation: 'With a limit, producers are slowed down.' },
   ],
-  diagrams: [],
+  diagrams: ['java-threads'],
 };

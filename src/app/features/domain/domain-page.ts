@@ -108,7 +108,7 @@ export class DomainPage {
     const title = inject(Title);
     effect(() => {
       const d = this.domain();
-      title.setTitle(d ? `${d.title} — Complete Syllabus · FullStack Mastery` : 'Domain not found · FullStack Mastery');
+      title.setTitle(d ? `${d.title} — Complete Syllabus · TUC` : 'Domain not found · TUC');
     });
   }
 

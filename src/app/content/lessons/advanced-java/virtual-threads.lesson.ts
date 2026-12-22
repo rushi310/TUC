@@ -237,5 +237,5 @@ own value per thread: true`,
     { question: 'What replaces a pool as a limit with virtual threads?', options: ['A larger heap', 'Thread.sleep', 'A Semaphore for the scarce resource', 'synchronized on all methods'], answer: 2, explanation: 'The resource is limited, not the thread.' },
     { question: 'What causes pinning in Java 21?', options: ['Every Thread.sleep', 'Waiting inside synchronized', 'Creating many threads', 'ReentrantLock'], answer: 1, explanation: 'Since Java 24, this is fixed for `synchronized`.' },
   ],
-  diagrams: [],
+  diagrams: ['java-threads'],
 };

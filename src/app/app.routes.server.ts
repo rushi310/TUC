@@ -14,6 +14,10 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'diagrams', renderMode: RenderMode.Prerender },
   { path: 'library', renderMode: RenderMode.Prerender },
   { path: 'interview', renderMode: RenderMode.Prerender },
+  // Account pages are prerendered as empty shells; everything personal loads in the browser.
+  { path: 'login', renderMode: RenderMode.Prerender },
+  { path: 'register', renderMode: RenderMode.Prerender },
+  { path: 'account', renderMode: RenderMode.Prerender },
   {
     path: 'learn/:domainId',
     renderMode: RenderMode.Prerender,

@@ -293,5 +293,5 @@ child: FR`,
     { question: 'In which direction do inputs pass data?', options: ['From child to parent', 'From parent to child', 'Between siblings', 'To the server'], answer: 1, explanation: 'In the other direction, outputs report events.' },
     { question: 'What does Angular do if a signal is set three times in one method?', options: ['Renders three times', 'Renders once with the last value', 'Reports an error', 'Ignores it'], answer: 1, explanation: 'Updates are collected and carried out afterwards.' },
   ],
-  diagrams: ['angular-di', 'angular-signals'],
+  diagrams: ['angular-di', 'angular-signals', 'angular-architecture'],
 };

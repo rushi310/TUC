@@ -246,5 +246,5 @@ tsc -b --clean    removes the output`,
     { question: 'What is the default of "types" in TypeScript 6?', options: ['All of @types', 'An empty list', '["node"]', '["dom"]'], answer: 1, explanation: 'Global types must therefore be listed.' },
     { question: 'What does "tsc --noEmit" do?', options: ['Only checks', 'Deletes the output', 'Skips the check', 'Creates only .d.ts files'], answer: 0, explanation: 'Another tool translates the code.' },
   ],
-  diagrams: [],
+  diagrams: ['ts-compilation'],
 };
