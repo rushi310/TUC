@@ -23,6 +23,17 @@ export const LESSON: Lesson = {
     'A ValidationError has `errors` keyed by path, each with `kind`, `path`, `value` and `message`; a CastError has `path`, `kind` and `value`.',
   ],
   syntax: [
+    {
+      title: 'Built-in and custom validators',
+      level: 'beginner',
+      language: 'javascript',
+      code: `new mongoose.Schema({
+  email: { type: String, required: [true, 'Email is required'], match: /^\\S+@\\S+$/ },
+  level: { type: String, enum: ['beginner', 'advanced'] },
+  fee: { type: Number, min: 0, max: 100000 },
+  phone: { type: String, validate: { validator: (v) => /^\\d{10}$/.test(v), message: 'Invalid phone' } },
+})`,
+    },
   ],
   examples: [
     {
@@ -159,7 +170,7 @@ bad is not a batch code like B101`,
   quiz: [
     { question: 'Which option enforces uniqueness?', options: ['A validator', 'A unique index', 'enum'], answer: 1, explanation: 'unique builds an index.' },
     { question: 'What must you pass for update validators?', options: ['strict: true', 'runValidators: true', 'new: true'], answer: 1, explanation: 'Updates skip validators otherwise.' },
-    { question: 'Which HTTP status suits a duplicate email?', options: ['400', '409', '500'], answer: 1, explanation: '409 Conflict.' },
+    { question: 'Which HTTP status suits a duplicate email?', options: ['400', '409', '500'], answer: 1, explanation: '409 Conflict means the request conflicts with the current state, such as an email that already exists.' },
   ],
   diagrams: [],
 };

@@ -224,9 +224,11 @@ export const appConfig: ApplicationConfig = {
 };`,
       output: `[Many errors] [Http]
 → click "Many errors"
+(no change)
 → wait 1000 ms
 console: report TypeError | cannot read x of <email>, customer <number> | / | 1.4.2 | x50
 → click "Http"
+(no change)
 → wait 1000 ms
 console: report http | 500 /api/customers/<number> | / | 1.4.2 | x1`,
       runnable: true,

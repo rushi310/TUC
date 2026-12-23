@@ -22,6 +22,17 @@ export const LESSON: Lesson = {
     'Deletes: decide per relationship whether to block deletion, cascade, or set references to null, and implement it in services or middleware.',
   ],
   syntax: [
+    {
+      title: 'One-to-many in Mongoose',
+      level: 'beginner',
+      language: 'javascript',
+      code: `const courseSchema = new mongoose.Schema({ title: String })
+const enrollmentSchema = new mongoose.Schema({
+  student: { type: mongoose.Schema.Types.ObjectId, ref: 'Student', required: true },
+  course: { type: mongoose.Schema.Types.ObjectId, ref: 'Course', required: true },
+})
+enrollmentSchema.index({ student: 1, course: 1 }, { unique: true })`,
+    },
   ],
   examples: [
     {

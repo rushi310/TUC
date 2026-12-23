@@ -22,6 +22,19 @@ export const LESSON: Lesson = {
     'Custom headers no longer need an X- prefix (RFC 6648), but names such as X-Request-Id remain common; never trust client-sent headers like X-Forwarded-For unless a trusted proxy sets them.',
   ],
   syntax: [
+    {
+      title: 'Common headers',
+      level: 'beginner',
+      language: 'text',
+      code: `Content-Type: application/json; charset=utf-8
+Accept: application/json
+Authorization: Bearer <access-token>
+Cache-Control: private, max-age=60
+ETag: "v42"                       If-None-Match: "v42"
+Location: /api/v1/students/42
+Retry-After: 30
+Vary: Accept, Authorization`,
+    },
   ],
   examples: [
     {
@@ -68,7 +81,7 @@ const server = app.listen(0, '127.0.0.1', async () => {
   const etag = first.headers.get('etag');
   console.log(first.status, first.headers.get('content-type'), '| vary:', first.headers.get('vary'), '| weak etag:', etag.startsWith('W/'));
   await first.text();
-  const again = await fetch(url, { headers: { Accept: 'application/json', 'If-None-Match': etag } });
+  const again = await fetch(url, { cache: 'no-cache', headers: { Accept: 'application/json', 'If-None-Match': etag } });
   console.log(again.status, 'body length', (await again.text()).length);
   const csv = await fetch(url, { headers: { Accept: 'text/csv' } });
   console.log(csv.status, csv.headers.get('content-type'));
@@ -87,7 +100,7 @@ css,7
       runnable: true,
       steps: [
         '`res.format` reads Accept, calls the matching handler, sets `Vary: Accept` so caches keep one copy per format, and answers 406 Not Acceptable when nothing matches.',
-        'Express adds a weak ETag to the JSON body; sending it back in If-None-Match makes Express reply 304 with no body.',
+        'Express adds a weak ETag to the JSON body; sending it back in If-None-Match makes Express reply 304 with no body. `cache: \'no-cache\'` matters: without it fetch adds `Cache-Control: no-cache` to a conditional request, and Express then always sends the full 200.',
         '`must-revalidate` with max-age 0 tells the browser to revalidate every time, which is cheap because unchanged data costs only a 304.',
       ],
     },
@@ -151,7 +164,7 @@ referrer-policy            no-referrer`,
   ],
   interview: [
     { level: 'beginner', question: 'What is the difference between Content-Type and Accept?', answer: 'Content-Type describes the media type of the body being sent in this message, while Accept tells the server which media types the client is willing to receive in the response.' },
-    { level: 'beginner', question: 'How do ETag and If-None-Match work together?', answer: 'The server sends an ETag identifying the representation version; the client later sends it in If-None-Match, and the server replies 304 without a body if it still matches.' },
+    { level: 'beginner', question: 'How do the ETag and If-None-Match headers enable conditional requests?', answer: 'The server sends an ETag identifying the representation version; the client later sends it in If-None-Match, and the server replies 304 without a body if it still matches.' },
     { level: 'intermediate', question: 'What does the Vary header do?', answer: 'It tells caches which request headers changed the response, such as Accept or Accept-Encoding, so they store and serve separate variants correctly.' },
     { level: 'intermediate', question: 'What does Cache-Control: no-store mean compared with no-cache?', answer: 'no-store forbids storing the response anywhere, while no-cache allows storing it but requires revalidation with the server before each reuse.' },
     { level: 'advanced', question: 'Which headers are involved in CORS?', answer: 'The request\'s Origin, and for preflights Access-Control-Request-Method and -Headers; the response\'s Access-Control-Allow-Origin, -Methods, -Headers, -Credentials and -Max-Age.' },
@@ -165,8 +178,8 @@ referrer-policy            no-referrer`,
   ],
   quiz: [
     { question: 'Which header carries a bearer token?', options: ['Cookie', 'Authorization', 'Accept'], answer: 1, explanation: 'Authorization header.' },
-    { question: 'What does a matching If-None-Match produce?', options: ['200', '304', '204'], answer: 1, explanation: 'Not Modified.' },
-    { question: 'Which header tells caches the response depends on Accept?', options: ['ETag', 'Vary', 'Allow'], answer: 1, explanation: 'Vary: Accept.' },
+    { question: 'What does a matching If-None-Match produce?', options: ['200', '304', '204'], answer: 1, explanation: 'If the ETag in If-None-Match still matches, the server answers 304 Not Modified without a body.' },
+    { question: 'Which header tells caches the response depends on Accept?', options: ['ETag', 'Vary', 'Allow'], answer: 1, explanation: '`Vary: Accept` tells caches to store separate responses for different Accept header values.' },
   ],
   diagrams: [],
 };

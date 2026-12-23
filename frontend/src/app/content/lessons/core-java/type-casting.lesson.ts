@@ -199,8 +199,8 @@ true`,
   ],
   quiz: [
     { question: 'What is (int) 3.99?', options: ['4', '3', '3.99', 'An error'], answer: 1, explanation: 'Decimal places are cut off.' },
-    { question: 'What is the result of 1 / 2 * 100?', options: ['50', '50.0', '0', '0.5'], answer: 2, explanation: '1 / 2 is already 0.' },
-    { question: 'Which conversion needs no cast?', options: ['double to int', 'long to int', 'int to double', 'int to byte'], answer: 2, explanation: 'This is widening.' },
+    { question: 'What is the result of 1 / 2 * 100?', options: ['50', '50.0', '0', '0.5'], answer: 2, explanation: '`1 / 2` is integer division and gives 0, and 0 * 100 is still 0.' },
+    { question: 'Which conversion needs no cast?', options: ['double to int', 'long to int', 'int to double', 'int to byte'], answer: 2, explanation: 'int to double is a widening conversion, which loses no range, so Java converts it implicitly.' },
   ],
   diagrams: [],
 };

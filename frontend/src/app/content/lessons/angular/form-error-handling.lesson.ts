@@ -70,18 +70,19 @@ export class App {
     console.log('invalid:', nativeElement.getAttribute('aria-invalid'), '| described by:', nativeElement.getAttribute('aria-describedby'));
   }
 }`,
-      output: `E-mail []
-[What does a screen reader get?]
+      output: `E-mail [] [What does a screen reader get?]
 → type "asha" into "E-mail"
-E-mail [asha]
+E-mail [asha] [What does a screen reader get?]
 → click "What does a screen reader get?"
 console: invalid: null | described by: null
 → leave "E-mail"
+E-mail [asha]
 Enter an address such as name@example.com
+[What does a screen reader get?]
 → click "What does a screen reader get?"
 console: invalid: true | described by: email-error
 → type "asha@example.com" into "E-mail"
-E-mail [asha@example.com]`,
+E-mail [asha@example.com] [What does a screen reader get?]`,
       runnable: true,
       steps: [
         'During typing, there is no message. It appears only on leaving the field.',
@@ -147,10 +148,11 @@ export class App {
     required(path.nick, { message: 'Choose a nickname' });        // a special text has priority
   });
 }`,
-      output: `E-mail []
-Nickname []
+      output: `E-mail [] Nickname []
 → leave "E-mail"
+E-mail []
 This field is required
+Nickname []
 → type "x" into "E-mail"
 E-mail [x]
 Enter an address such as name@example.com
@@ -217,9 +219,7 @@ export class App {
   });
   protected readonly problems = computed(() => this.f().errorSummary());
 }`,
-      output: `Name []
-Seats [0]
-[Book]
+      output: `Name [] Seats [0] [Book]
 → click "Book"
 console: focus on: SECTION
 2 problems
@@ -229,9 +229,9 @@ console: focus on: SECTION
 (no change)
 → type "Asha" into "Name"
 1 problems
-Name [Asha]
+Name [Asha] Seats [0] [Book]
 → type "2" into "Seats"
-Seats [2]
+Name [Asha] Seats [2] [Book]
 → click "Book"
 console: booked`,
       runnable: true,

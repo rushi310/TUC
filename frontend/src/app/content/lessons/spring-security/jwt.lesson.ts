@@ -197,7 +197,7 @@ POST /api/v1/auth/refresh (cookie R1 again, stolen copy) -> 401, whole family re
     'Do not put personal or secret data in claims.',
   ],
   interview: [
-    { level: 'beginner', question: 'What are the three parts of a JWT?', answer: 'The header (algorithm, type, key id), the payload with claims such as `sub`, `exp` and roles, and the signature over the first two parts, all base64url-encoded and separated by dots.' },
+    { level: 'beginner', question: 'What are the three parts of a JWT that Spring Security validates?', answer: 'The header (algorithm, type, key id), the payload with claims such as `sub`, `exp` and roles, and the signature over the first two parts, all base64url-encoded and separated by dots.' },
     { level: 'beginner', question: 'Is the content of a JWT secret?', answer: 'No. A signed JWT (JWS) is only encoded, so anyone can read the payload; the signature only prevents tampering. Do not put sensitive data in claims unless you use encrypted JWE.' },
     { level: 'intermediate', question: 'How does Spring Security validate a bearer JWT?', answer: 'The resource server\'s `BearerTokenAuthenticationFilter` extracts the token, the `JwtDecoder` verifies the signature with the configured key and runs validators for `exp`, `nbf`, issuer and audience, and a converter turns claims into authorities.' },
     { level: 'intermediate', question: 'Why should access tokens be short-lived?', answer: 'A self-contained JWT cannot easily be revoked before it expires, so a short lifetime limits how long a stolen token is useful; refresh tokens, which can be revoked, extend sessions.' },
@@ -213,7 +213,7 @@ POST /api/v1/auth/refresh (cookie R1 again, stolen copy) -> 401, whole family re
   quiz: [
     { question: 'Who can read a JWT payload?', options: ['Only the server', 'Anyone with the token', 'Only the issuer'], answer: 1, explanation: 'It is base64url-encoded, not encrypted.' },
     { question: 'Which filter handles Bearer tokens in the resource server?', options: ['UsernamePasswordAuthenticationFilter', 'BearerTokenAuthenticationFilter', 'CsrfFilter'], answer: 1, explanation: 'It is added by oauth2ResourceServer.' },
-    { question: 'What should happen when an already used refresh token is presented again?', options: ['Issue a new one', 'Ignore it', 'Revoke the token family'], answer: 2, explanation: 'Reuse signals theft.' },
+    { question: 'What should happen when an already used refresh token is presented again?', options: ['Issue a new one', 'Ignore it', 'Revoke the token family'], answer: 2, explanation: 'Reuse of a rotated refresh token suggests it was stolen, so the whole token family is revoked.' },
   ],
   diagrams: [],
 };

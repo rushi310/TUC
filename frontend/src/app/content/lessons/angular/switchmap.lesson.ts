@@ -112,18 +112,19 @@ export class App {
     ),
   );
 }`,
-      output: `[Item 1]
-[Item 2]
-[Item 3]
+      output: `[Item 1] [Item 2] [Item 3]
 → click "Item 1"
 loading
 → click "Item 2"
+(no change)
 → wait 300 ms
 details of 2
 → click "Item 3"
+loading
 → wait 100 ms
 not available
 → click "Item 2"
+loading
 → wait 100 ms
 details of 2`,
       runnable: true,

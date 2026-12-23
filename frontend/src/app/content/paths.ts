@@ -41,6 +41,8 @@ export const LEARNING_PATHS: LearningPath[] = [
       { domainId: 'spring', note: 'Spring Core (Month 5, Week 4)' },
       { domainId: 'spring-boot', note: 'Months 6–7' },
       { domainId: 'spring-security', note: 'Month 7, Weeks 3–4' },
+      { domainId: 'microservices', note: 'Scaling: Redis, Spring Cloud, Kafka' },
+      { domainId: 'spring-ai', note: 'Generative AI with Spring AI' },
       { domainId: 'rest-api', note: 'HTTP and API design in depth' },
       { domainId: 'projects', note: 'TUC Institute Management System capstone (Month 8)' },
       { domainId: 'interview', note: 'Month 9 interview preparation' },

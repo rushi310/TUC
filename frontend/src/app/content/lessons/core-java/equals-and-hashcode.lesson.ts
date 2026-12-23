@@ -204,7 +204,7 @@ true false false true`,
   ],
   quiz: [
     { question: 'What must apply for equal objects?', options: ['Same address', 'Same hash code', 'Same class name only', 'Nothing'], answer: 1, explanation: 'Otherwise hash collections do not work.' },
-    { question: 'Which type generates both methods automatically?', options: ['Interface', 'Enum only', 'Record', 'Abstract class'], answer: 2, explanation: 'From all components.' },
+    { question: 'Which type generates both methods automatically?', options: ['Interface', 'Enum only', 'Record', 'Abstract class'], answer: 2, explanation: 'A record generates `equals` and `hashCode` (and `toString`) from all of its components.' },
     { question: 'What happens if a field used in hashCode changes while the object is in a HashSet?', options: ['The set sorts it again', 'It can no longer be found', 'An exception is thrown immediately', 'Nothing'], answer: 1, explanation: 'The search looks in a different place.' },
   ],
   diagrams: ['java-hashmap'],

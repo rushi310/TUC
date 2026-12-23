@@ -141,7 +141,7 @@ _ holds the last result; .editor accepts multi-line code; .exit (or Ctrl+D twice
     { level: 'advanced', title: 'REPL', task: 'Use the REPL to explore Array methods and save a session with .save.', expected: 'A file containing the session exists.' },
   ],
   quiz: [
-    { question: 'Which is NOT available in Node by default?', options: ['process', 'fetch', 'document'], answer: 2, explanation: 'There is no DOM.' },
+    { question: 'Which is NOT available in Node by default?', options: ['process', 'fetch', 'document'], answer: 2, explanation: 'Node has no browser DOM, so globals such as `document` and `window` do not exist.' },
     { question: 'Which release line suits production?', options: ['Even-numbered LTS', 'Odd-numbered Current', 'Nightly'], answer: 0, explanation: 'LTS is supported longest.' },
     { question: 'What does `node` with no arguments start?', options: ['A web server', 'The REPL', 'npm'], answer: 1, explanation: 'It opens the interactive REPL.' },
   ],

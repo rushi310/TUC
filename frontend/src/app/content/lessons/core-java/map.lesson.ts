@@ -132,6 +132,7 @@ public class MapAdvanced {
         Map<String, Integer> map = new HashMap<>();
         map.put("x", null);
         System.out.println(map.get("x") + " " + map.containsKey("x") + " " + map.getOrDefault("x", 7) + " " + map.merge("x", 1, Integer::sum));
+        map.put("z", 2);                                                          // a second key, so the loop has a next entry to check
         try { for (String key : map.keySet()) { map.put(key + "y", 1); } }
         catch (ConcurrentModificationException e) { System.out.println("changed while traversing"); }
 
@@ -142,14 +143,15 @@ public class MapAdvanced {
 }`,
       output: `49=F 50=C 89=B 100=A | from 75: {75=B, 90=A}
 [a, c]
-null true 7 1
+null true null 1
 changed while traversing
 7`,
       runnable: true,
       steps: [
         '`floorEntry` finds the grade boundary directly below the points. This replaces an `if` chain.',
         '"a" was used last before "c" was added, therefore "b" was removed.',
-        '`getOrDefault` with an existing `null` value: the documentation says that the stored mapping is returned if the key exists.',
+        '`getOrDefault` with an existing `null` value returns that `null`, not the default: the default is used only when the key is missing. `merge` treats a `null` value as absent and stores 1.',
+        'The iterator notices the change on its next step, so the map needs a second entry for the exception to appear.',
         'Arrays are not suitable as keys, since they compare references. Use records or lists.',
       ],
     },

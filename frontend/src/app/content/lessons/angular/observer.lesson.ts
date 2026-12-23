@@ -92,11 +92,11 @@ of('{').pipe(map((text) => JSON.parse(text) as unknown)).subscribe({
   error: (error: Error) => console.log('from the operator:', error.name),
 });
 console.log('end of the file');`,
-      output: `from the operator: SyntaxError
+      output: `continues with 2
+from the operator: SyntaxError
 end of the file
 unhandled: no error function
-unhandled: thrown in next
-continues with 2`,
+unhandled: thrown in next`,
       runnable: true,
       steps: [
         'Without an `error` function, the error is reported globally and later, so after "end of the file".',

@@ -18,7 +18,7 @@ import { execFile } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { availableParallelism, tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { transformSync } from 'esbuild';
+import { buildSync, transformSync } from 'esbuild';
 import { parse, parseFragment } from 'parse5';
 import { compile, Logger } from 'sass';
 import { NgtscProgram } from '@angular/compiler-cli';
@@ -31,18 +31,23 @@ const { LESSONS } = await importTs(`export { LESSONS } from './src/app/content/l
 const failures = [];
 const counts = {};
 
-function checkHtml(code) {
+function checkHtml(code, angularTemplate = false) {
   const errors = [];
   const onParseError = (e) => {
     // Snippets may omit the doctype; everything else is a real error.
-    if (e.code !== 'missing-doctype') errors.push(`${e.code} at line ${e.startLine}`);
+    if (e.code === 'missing-doctype') return;
+    // Angular templates may close a component element itself, as in <router-outlet />.
+    const tag = /^<([a-z][\w]*-[\w-]*)/.exec(code.slice(code.lastIndexOf('<', e.startOffset)))?.[1];
+    if (angularTemplate && e.code === 'non-void-html-element-start-tag-with-trailing-solidus' && tag) return;
+    errors.push(`${e.code} at line ${e.startLine}`);
   };
   const isDocument = /^\s*<(!doctype|html)/i.test(code);
   (isDocument ? parse : parseFragment)(code, { onParseError, sourceCodeLocationInfo: true });
   return errors.join(', ');
 }
 
-const clean = (s) => s.replaceAll('\r\n', '\n').trim();
+// Trailing spaces at line ends are invisible in the rendered output, so they are not compared.
+const clean = (s) => s.replaceAll('\r\n', '\n').replace(/[ \t]+$/gm, '').trim();
 
 function compileScss(code) {
   const dir = mkdtempSync(join(tmpdir(), 'example-'));
@@ -54,15 +59,16 @@ function compileScss(code) {
     const warn = (message) => {
       throw new Error(message);
     };
-    return compile(join(dir, files.at(-1)[0]), { logger: { ...Logger.silent, warn } }).css;
+    // Packages such as @angular/material resolve from node_modules, as in an Angular build.
+    return compile(join(dir, files.at(-1)[0]), { logger: { ...Logger.silent, warn }, loadPaths: [join(ROOT, 'node_modules')] }).css;
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
 }
 
-/** Splits code at `// --- name.ts` lines into [name, text] pairs. The last file is the entry. */
+/** Splits code at `// --- name.ts` (or .js, .mjs, .cjs) lines into [name, text] pairs. The last file is the entry. */
 function splitFiles(code) {
-  const parts = code.split(/^\/\/ --- (\S+\.tsx?)\n/m);
+  const parts = code.split(/^\/\/ --- (\S+\.(?:tsx?|[cm]?js))\n/m);
   if (parts.length === 1) return [['main.ts', code]];
   const files = [];
   for (let i = 1; i < parts.length; i += 2) files.push([parts[i], parts[i + 1]]);
@@ -165,10 +171,17 @@ async function run(example) {
     if (example.language === 'typescript') {
       writeFileSync(join(dir, 'package.json'), '{"type":"module"}');
       const files = splitFiles(example.code);
-      for (const [name, text] of files) {
-        writeFileSync(join(dir, name.replace(/\.ts$/, '.js')), transformSync(text, { loader: 'ts', target: 'es2022' }).code);
+      let entry = files.at(-1)[0];
+      if (files.length === 1) {
+        entry = entry.replace(/\.ts$/, '.js');
+        writeFileSync(join(dir, entry), transformSync(files[0][1], { loader: 'ts', target: 'es2022' }).code);
+      } else {
+        // Several files import each other without extensions ('./colors'), as a bundler resolves them in an
+        // Angular project. Bundle them the same way; packages stay external.
+        for (const [name, text] of files) writeFileSync(join(dir, name), text);
+        buildSync({ entryPoints: [join(dir, entry)], bundle: true, platform: 'node', format: 'esm', target: 'es2022', packages: 'external', outfile: join(dir, 'bundle.mjs'), logLevel: 'silent' });
+        entry = 'bundle.mjs';
       }
-      const entry = files.at(-1)[0].replace(/\.ts$/, '.js');
       const r = await new Promise((resolve) =>
         execFile('node', [entry], { cwd: dir, encoding: 'utf8', timeout: 30_000 }, (error, stdout, stderr) => resolve({ error, stdout, stderr })),
       );
@@ -192,6 +205,9 @@ async function run(example) {
       r = await exec('javac', ['-encoding', 'UTF-8', name]);
       if (!r.error) r = await exec('java', ['-Dstdout.encoding=UTF-8', javaMain]);
     } else r = await exec('node', [name]);
+    const expectedExit = example.exitCode ?? 0;
+    if (expectedExit && r.error?.code === expectedExit) r.error = null;
+    else if (expectedExit && !r.error) return `exited with 0, expected ${expectedExit}`;
     if (r.error) return `failed (${r.error.code ?? r.error.signal}): ${r.stderr.slice(0, 400)}`;
     return clean(r.stdout) === clean(example.output ?? '') ? '' : `output differs. Actual:\n${clean(r.stdout)}`;
   } finally {
@@ -220,12 +236,14 @@ async function check(job) {
         const r = await runAngularExample(compiled.get(job), splitFiles(ex.code).at(-1)[0].replace(/\.ts$/, '.js'), ex.output, ROOT);
         error = r.error || (clean(r.transcript) === clean(ex.output ?? '') ? '' : `output differs. Actual:\n${r.transcript}`);
       } else if (!typeErrors.has(job)) error = await run(ex);
-    } else if (ex.language === 'html') error = checkHtml(ex.code);
+    } else if (ex.language === 'html') error = checkHtml(ex.code, key.startsWith('angular/'));
     else if (ex.language === 'css') {
       const { warnings } = transformSync(ex.code, { loader: 'css', logLevel: 'silent' });
       error = warnings.map((w) => `${w.text} (line ${w.location?.line})`).join(', ');
     } else if (ex.language === 'scss') compileScss(ex.code);
-    else if (ex.language === 'javascript') transformSync(ex.code, { loader: 'js', logLevel: 'silent' });
+    else if (ex.language === 'javascript') {
+      for (const [, text] of splitFiles(ex.code)) transformSync(text, { loader: 'js', logLevel: 'silent' });
+    }
     else if (ex.language === 'typescript') {
       for (const [, text] of splitFiles(ex.code)) {
         transformSync(text, { loader: 'ts', logLevel: 'silent', tsconfigRaw: { compilerOptions: { experimentalDecorators: true } } });

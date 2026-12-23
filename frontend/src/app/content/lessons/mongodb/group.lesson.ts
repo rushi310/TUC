@@ -22,6 +22,20 @@ export const LESSON: Lesson = {
     'Large $push arrays can hit the 100 MB stage memory limit or the 16 MB document limit; prefer counts and totals, or $topN/$firstN accumulators (MongoDB 5.2+) for bounded lists.',
   ],
   syntax: [
+    {
+      title: '$group accumulators',
+      level: 'beginner',
+      language: 'text',
+      code: `{ $group: {
+  _id: '$batch',                       // group key (null = everything)
+  students: { $sum: 1 },
+  avgScore: { $avg: '$score' },
+  top: { $max: '$score' },
+  names: { $push: '$name' },
+  cities: { $addToSet: '$city' },
+  firstJoined: { $min: '$joinedAt' },
+} }`,
+    },
   ],
   examples: [
     {

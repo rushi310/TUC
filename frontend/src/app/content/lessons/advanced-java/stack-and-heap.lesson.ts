@@ -216,7 +216,7 @@ StackOverflowError
     { level: 'advanced', title: 'Without recursion', task: 'Rewrite a recursive directory listing with an `ArrayDeque`.', expected: 'Both variants deliver the same files.' },
   ],
   quiz: [
-    { question: 'What does each thread have of its own?', options: ['A heap', 'A stack', 'A Metaspace', 'A garbage collector'], answer: 1, explanation: 'The heap is shared.' },
+    { question: 'What does each thread have of its own?', options: ['A heap', 'A stack', 'A Metaspace', 'A garbage collector'], answer: 1, explanation: 'Every thread gets its own stack for local variables and calls, while all threads share the heap.' },
     { question: 'What does account = new Account() do to a parameter?', options: ['The caller\'s variable changes too', 'The old object is deleted', 'Only the local reference changes', 'Compile error'], answer: 2, explanation: 'The reference was passed as a copy.' },
     { question: 'What helps with data of unknown depth?', options: ['A larger heap', 'static variables', 'Catching exceptions', 'A loop with an own stack data structure'], answer: 3, explanation: 'It lies on the heap and can be limited.' },
   ],

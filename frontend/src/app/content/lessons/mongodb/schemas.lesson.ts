@@ -23,6 +23,18 @@ export const LESSON: Lesson = {
     'Schema options: `strict` (drop unknown paths), `versionKey` (`__v`), `toJSON: { virtuals: true, transform }` to shape API output, `collection` to override the collection name.',
   ],
   syntax: [
+    {
+      title: 'Schema definition',
+      level: 'beginner',
+      language: 'javascript',
+      code: `const schema = new mongoose.Schema({
+  name: { type: String, required: true, trim: true },
+  email: { type: String, required: true, unique: true, lowercase: true },
+  age: { type: Number, min: 16 },
+  tags: [String],
+  address: { city: String, pin: String },
+}, { timestamps: true })`,
+    },
   ],
   examples: [
     {
@@ -152,8 +164,8 @@ console.log(0.1 + 0.2);`,
     { level: 'advanced', title: 'Money', task: 'Convert a float price field to integer paise.', expected: 'Totals exact.' },
   ],
   quiz: [
-    { question: 'What does timestamps: true add?', options: ['_id', 'createdAt and updatedAt', '__v'], answer: 1, explanation: 'Two Date paths.' },
-    { question: 'Which type is safest for money?', options: ['Floating Number in rupees', 'Integer paise or Decimal128', 'String'], answer: 1, explanation: 'Exact arithmetic.' },
+    { question: 'What does timestamps: true add?', options: ['_id', 'createdAt and updatedAt', '__v'], answer: 1, explanation: '`timestamps: true` adds `createdAt` and `updatedAt` Date fields that Mongoose maintains automatically.' },
+    { question: 'Which type is safest for money?', options: ['Floating Number in rupees', 'Integer paise or Decimal128', 'String'], answer: 1, explanation: 'Floating-point numbers round, so store money as integer paise or as Decimal128 for exact arithmetic.' },
     { question: 'Which value does Mongoose cast to false by default?', options: ['\'off\'', '\'no\'', '\'nope\''], answer: 1, explanation: '\'no\' is in convertToFalse.' },
   ],
   diagrams: [],

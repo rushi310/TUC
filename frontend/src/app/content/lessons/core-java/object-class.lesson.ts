@@ -145,7 +145,7 @@ public class ClassCheck {
         Point p = new Point(1, 2);
         ColorPoint c = new ColorPoint(1, 2, "red");
         System.out.println(p.equals(c) + " " + c.equals(p));                              // not symmetrical!
-        System.out.println(c.getClass().getSimpleName() + " " + (c.getClass() == Point.class) + " " + (c instanceof Point));
+        System.out.println(c.getClass().getSimpleName() + " " + (c.getClass().equals(Point.class)) + " " + (c instanceof Point));
         System.out.println(Objects.equals(null, null) + " " + Objects.equals(null, p));
         System.out.println(new User("asha", "secret"));
         try { new User(null, "x"); } catch (NullPointerException e) { System.out.println("missing: " + e.getMessage()); }

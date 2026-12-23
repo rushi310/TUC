@@ -203,7 +203,7 @@ false true`,
     { level: 'advanced', title: 'Own Maybe', task: 'Write a small sealed type `Maybe<T>` with `map`, `flatMap` and `orElse`.', expected: 'It passes the same tests as `Optional`.' },
   ],
   quiz: [
-    { question: 'What does Optional.of(null) do?', options: ['It creates an empty one', 'It throws a NullPointerException', 'It returns null', 'It does not compile'], answer: 1, explanation: 'Use `ofNullable`.' },
+    { question: 'What does Optional.of(null) do?', options: ['It creates an empty one', 'It throws a NullPointerException', 'It returns null', 'It does not compile'], answer: 1, explanation: '`Optional.of` requires a non-null value and throws a NullPointerException; use `ofNullable` for values that may be null.' },
     { question: 'What do you return if a list has no results?', options: ['null', 'Optional.empty()', 'An empty list', 'An exception'], answer: 2, explanation: 'It already expresses "nothing".' },
     { question: 'When is the supplier in orElseGet executed?', options: ['Always', 'Only if the Optional is empty', 'Never', 'Twice'], answer: 1, explanation: 'With `orElse`, the value is always calculated.' },
   ],

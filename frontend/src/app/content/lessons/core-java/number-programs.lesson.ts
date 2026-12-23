@@ -229,7 +229,7 @@ primes up to 1,000,000: 78498
     { level: 'advanced', title: 'Check digit', task: 'Write the Luhn check for credit card numbers.', expected: '4539 1488 0343 6467 is valid, and a swapped digit is recognised.' },
   ],
   quiz: [
-    { question: 'What does 1234 % 10 deliver?', options: ['123', '1', '4', '0.4'], answer: 2, explanation: 'The last digit.' },
+    { question: 'What does 1234 % 10 deliver?', options: ['123', '1', '4', '0.4'], answer: 2, explanation: '`% 10` gives the remainder of dividing by 10, which is the last digit, 4.' },
     { question: 'Up to where do you have to check divisors?', options: ['Up to n', 'Up to n / 2', 'Up to the square root of n', 'Up to 10'], answer: 2, explanation: 'Divisors occur in pairs.' },
     { question: 'Which year is not a leap year?', options: ['2000', '2024', '1900', '2400'], answer: 2, explanation: 'Divisible by 100, but not by 400.' },
   ],

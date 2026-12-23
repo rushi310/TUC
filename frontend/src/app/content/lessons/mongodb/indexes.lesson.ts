@@ -23,6 +23,17 @@ export const LESSON: Lesson = {
     '`db.coll.getIndexes()` lists indexes, `dropIndex(\'email_1\')` removes one, and `$indexStats` shows how often each index is used.',
   ],
   syntax: [
+    {
+      title: 'Creating and inspecting indexes',
+      level: 'beginner',
+      language: 'javascript',
+      code: `db.students.createIndex({ email: 1 }, { unique: true })
+db.students.createIndex({ createdAt: -1 })
+db.sessions.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 })   // TTL
+db.students.getIndexes()
+db.students.dropIndex('createdAt_-1')
+db.students.find({ email: 'a@x.in' }).explain('executionStats')`,
+    },
   ],
   examples: [
     {

@@ -22,6 +22,14 @@ export const LESSON: Lesson = {
     'Unwinding multiplies documents, so filter before unwinding and regroup quickly; for simple counts `$size` or array operators avoid unwinding entirely.',
   ],
   syntax: [
+    {
+      title: '$unwind',
+      level: 'beginner',
+      language: 'text',
+      code: `{ $unwind: '$tags' }                                                // one document per array item
+{ $unwind: { path: '$tags', preserveNullAndEmptyArrays: true } }  // keep empty or missing
+{ $unwind: { path: '$items', includeArrayIndex: 'position' } }`,
+    },
   ],
   examples: [
     {
@@ -147,7 +155,7 @@ db.courses.aggregate([
   ],
   quiz: [
     { question: 'What happens to a document with an empty array by default?', options: ['It is kept', 'It is removed', 'It errors'], answer: 1, explanation: 'No elements, no output.' },
-    { question: 'Which option keeps empty arrays?', options: ['includeArrayIndex', 'preserveNullAndEmptyArrays', 'keepEmpty'], answer: 1, explanation: 'preserve keeps them.' },
+    { question: 'Which option keeps empty arrays?', options: ['includeArrayIndex', 'preserveNullAndEmptyArrays', 'keepEmpty'], answer: 1, explanation: 'By default $unwind drops documents whose array is empty or missing; `preserveNullAndEmptyArrays` keeps them.' },
     { question: 'How do you count array elements without unwinding?', options: ['$unwind', '$size', '$count'], answer: 1, explanation: '$size returns array length.' },
   ],
   diagrams: [],

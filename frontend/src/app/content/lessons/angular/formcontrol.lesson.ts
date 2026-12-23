@@ -105,17 +105,22 @@ nonNullable.reset('loaded');
 console.log(nonNullable.value, nonNullable.dirty, nonNullable.touched, '| default:', nonNullable.defaultValue);
 
 // The types differ
-const length = nonNullable.value.length;
-// @ts-expect-error  Object is possibly 'null'
-const wrong = nullable.value.length === undefined;
-console.log(length, wrong);`,
-      output: `console: null | start`,
+const length: number = nonNullable.value.length;
+try {
+  // @ts-expect-error  Object is possibly 'null'
+  console.log(nullable.value.length);
+} catch (err) {
+  console.log(length, '|', (err as Error).name);
+}`,
+      output: `null | start
+loaded false false | default: start
+6 | TypeError`,
       runnable: true,
       steps: [
         '`reset()` sets an ordinary control to `null`. Code that calls `value.trim()` then fails.',
         'With `nonNullable`, the start value returns, and the type contains no `null`.',
         '`reset("loaded")` sets a value and clears `dirty` and `touched`. This fits well after loading or saving.',
-        'The last part shows that the compiler warns of the possible `null`. At run time, the access throws an error, so nothing more is displayed.',
+        'The last part shows that the compiler warns of the possible `null`. At run time, the access throws a `TypeError`.',
       ],
     },
     {
@@ -153,15 +158,13 @@ export class App {
     });
   }
 }`,
-      output: `Pick up [ ]
-Street []
-Postcode []
+      output: `Pick up [ ] Street [] Postcode []
 INVALID
 → click "Pick up"
-Pick up [x]
+Pick up [x] Street [] Postcode []
 VALID
 → type "411001" into "Postcode"
-Postcode [411001]
+Pick up [x] Street [] Postcode [411001]
 → leave "Postcode"
 VALID 411001`,
       runnable: true,

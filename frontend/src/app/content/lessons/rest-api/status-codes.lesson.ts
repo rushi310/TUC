@@ -22,6 +22,16 @@ export const LESSON: Lesson = {
     '4xx means the client should change the request; 5xx means the client may retry later. Never leak stack traces in 5xx bodies.',
   ],
   syntax: [
+    {
+      title: 'Status code classes',
+      level: 'beginner',
+      language: 'text',
+      code: `1xx informational   101 Switching Protocols
+2xx success         200 OK · 201 Created · 204 No Content
+3xx redirection     301 Moved Permanently · 304 Not Modified
+4xx client error    400 · 401 · 403 · 404 · 409 · 422 · 429
+5xx server error    500 Internal Server Error · 502 · 503 · 504`,
+    },
   ],
   examples: [
     {
@@ -160,7 +170,7 @@ show(getNote(u1, 'n1', 65_000));`,
   ],
   interview: [
     { level: 'beginner', question: 'What are the five classes of HTTP status codes?', answer: '1xx informational, 2xx success, 3xx redirection, 4xx client errors that the caller must fix, and 5xx server errors that are the server\'s responsibility.' },
-    { level: 'beginner', question: 'What is the difference between 401 and 403?', answer: '401 Unauthorized means the request lacks valid authentication credentials, while 403 Forbidden means the identity is known but not permitted to perform the action.' },
+    { level: 'beginner', question: 'Which status code fits missing credentials, and which fits a lack of permission?', answer: '401 Unauthorized means the request lacks valid authentication credentials, while 403 Forbidden means the identity is known but not permitted to perform the action.' },
     { level: 'intermediate', question: 'When would you use 409 versus 422?', answer: '409 when the request conflicts with the current resource state, like a duplicate email or version mismatch; 422 when the content is syntactically valid but fails validation rules.' },
     { level: 'intermediate', question: 'What is 304 Not Modified?', answer: 'A response to a conditional request with If-None-Match or If-Modified-Since telling the client its cached copy is still valid, so no body is transferred.' },
     { level: 'advanced', question: 'What is the difference between 502, 503 and 504?', answer: '502 means a gateway got an invalid response from upstream, 503 means the service is temporarily unavailable, and 504 means the gateway timed out waiting for upstream.' },
@@ -173,7 +183,7 @@ show(getNote(u1, 'n1', 65_000));`,
     { level: 'advanced', title: 'Errors', task: 'Add an error handler that hides internals on 500.', expected: 'No stack traces leaked.' },
   ],
   quiz: [
-    { question: 'Which code fits a duplicate email?', options: ['400', '409', '500'], answer: 1, explanation: 'Conflict with state.' },
+    { question: 'Which code fits a duplicate email?', options: ['400', '409', '500'], answer: 1, explanation: '409 Conflict fits a duplicate email because the request conflicts with existing data.' },
     { question: 'Which code means not authenticated?', options: ['403', '401', '404'], answer: 1, explanation: '401 needs credentials.' },
     { question: 'Which code should accompany Retry-After for throttling?', options: ['503 only', '429', '302'], answer: 1, explanation: '429 Too Many Requests.' },
   ],

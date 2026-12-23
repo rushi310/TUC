@@ -161,7 +161,7 @@ export class OrderStore {
 }
 
 /** Display only: data in, event out. */
-@Component({ selector: 'app-order-row', template: \`{{ order().customer }}: {{ order().total }} € @if (order().paid) { paid } @else { <button type="button" (click)="pay.emit()" [attr.aria-label]="'Pay order of ' + order().customer">Pay {{ order().customer }}</button> }\` })
+@Component({ selector: 'app-order-row', template: \`{{ order().customer }}: {{ order().total }} € @if (order().paid) { paid } @else { <button type="button" (click)="pay.emit()">Pay {{ order().customer }}</button> }\` })
 export class OrderRow { readonly order = input.required<Order>(); readonly pay = output<void>(); }
 
 /** The page connects the parts. */

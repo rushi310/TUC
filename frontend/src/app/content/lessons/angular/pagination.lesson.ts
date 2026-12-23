@@ -54,7 +54,7 @@ export class List {
 @Component({
   selector: 'app-root',
   template: \`
-    <ul>@for (name of visible(); track name) { <li>{{ name }}</li> }</ul>
+    <ul>@for (name of visible(); track $index) { <li>{{ name }}</li> }</ul>
     <nav aria-label="Pages">
       <button type="button" [disabled]="page() === 1" (click)="page.update(previous)">Back</button>
       <span aria-live="polite">Page {{ page() }} of {{ pages() }}</span>
@@ -87,6 +87,7 @@ Emil
         'The section and the number of pages are derived from the page number.',
         '`aria-live="polite"` announces the new page to screen readers.',
         '`Math.ceil` rounds up, so that the last incomplete page counts.',
+        '`track $index` reuses the rows of plain text on every page. Tracking by name would recreate all of them, and Angular warns about that (NG0956).',
       ],
     },
     {
@@ -289,7 +290,7 @@ End of the list
     { level: 'advanced', title: 'Cursor', task: 'Build a feed with "Load more", in which new entries are added at the top in the meantime.', expected: 'No entry is missing or appears twice.' },
   ],
   quiz: [
-    { question: 'How many entries are skipped for page 4 with size 25?', options: ['100', '75', '25', '4'], answer: 1, explanation: '(4 - 1) * 25 = 75.' },
+    { question: 'How many entries are skipped for page 4 with size 25?', options: ['100', '75', '25', '4'], answer: 1, explanation: 'Skip is (page - 1) * size, so page 4 with size 25 skips (4 - 1) * 25 = 75 entries.' },
     { question: 'What fits for a feed that changes constantly?', options: ['Offset', 'Loading everything', 'A cursor', 'Random order'], answer: 2, explanation: 'It continues after a certain entry and not after a number.' },
     { question: 'What happens to the page when the filter changes?', options: ['It is set back to 1', 'It stays the same', 'It is doubled', 'It becomes the last page'], answer: 0, explanation: 'The new result may have fewer pages.' },
   ],

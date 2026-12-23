@@ -105,11 +105,13 @@ export { takeWhile };`,
       output: `[Export] [Cancel]
 ready
 → click "Export"
-→ wait 150 ms
+(no change)
+→ wait 100 ms
 25 %
 → click "Cancel"
 cancelled at 25 %
 → click "Export"
+(no change)
 → wait 400 ms
 finished`,
       runnable: true,
@@ -131,7 +133,7 @@ const run = (name: string, build: (stop: Subject<void>) => import('rxjs').Observ
   let count = 0;
   const subscription = build(stop).pipe(finalize(() => console.log(name, 'ended'))).subscribe(() => count++);
   setTimeout(() => { stop.next(); }, 25);
-  setTimeout(() => { console.log(name, 'values', count, 'still open', !subscription.closed); subscription.unsubscribe(); }, 60);
+  setTimeout(() => { console.log(name, 'values', count, 'still open', !subscription.closed); subscription.unsubscribe(); }, 55);
 };
 
 // Wrong: the inner interval continues
@@ -200,7 +202,7 @@ after values 2 still open false`,
   quiz: [
     { question: 'What does takeUntil(stop$) react to?', options: ['To the end of stop$', 'To the first value of stop$', 'To an error of the source', 'To the time'], answer: 1, explanation: 'The mere end without a value has no effect.' },
     { question: 'Where does takeUntil usually belong?', options: ['At the beginning', 'At the end of the chain', 'In subscribe', 'The position does not matter'], answer: 1, explanation: 'Otherwise inner streams continue.' },
-    { question: 'What do subscribers receive when takeUntil ends the stream?', options: ['complete', 'error', 'Nothing', 'undefined as a value'], answer: 0, explanation: 'It is a regular end.' },
+    { question: 'What do subscribers receive when takeUntil ends the stream?', options: ['complete', 'error', 'Nothing', 'undefined as a value'], answer: 0, explanation: 'takeUntil completes the stream normally, so subscribers get `complete` and not an error.' },
   ],
   diagrams: [],
 };

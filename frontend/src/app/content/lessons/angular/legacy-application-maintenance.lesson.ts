@@ -171,11 +171,13 @@ export class App {
       output: `[Customer 7] [Customer 8]
 -
 → click "Customer 7"
-→ wait 50 ms
 ASHA
-→ click "Customer 8"
 → wait 50 ms
-unknown customer`,
+(no change)
+→ click "Customer 8"
+unknown customer
+→ wait 50 ms
+(no change)`,
       runnable: true,
       steps: [
         'The pages depend on a small contract with good names. The old service is hidden.',

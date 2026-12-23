@@ -22,6 +22,16 @@ export const LESSON: Lesson = {
     'Search endpoints (/search?q=...) handle free text: trim, enforce length limits, escape regular-expression metacharacters, and in production use a text index (MongoDB $text, PostgreSQL full-text search) or a search engine.',
   ],
   syntax: [
+    {
+      title: 'Filter query parameters',
+      level: 'beginner',
+      language: 'text',
+      code: `GET /courses?level=beginner                      equality
+GET /courses?level=beginner,intermediate         any of
+GET /courses?fee[gte]=1000&fee[lte]=5000         ranges
+GET /courses?q=node                              text search
+GET /courses?startsAfter=2026-07-01              dates in ISO 8601`,
+    },
   ],
   examples: [
     {

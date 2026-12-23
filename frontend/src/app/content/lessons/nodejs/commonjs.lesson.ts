@@ -26,10 +26,10 @@ export const LESSON: Lesson = {
       title: 'module.exports',
       level: 'beginner',
       language: 'javascript',
-      code: `// grades.js
+      code: `// --- grades.js
 function average(m) { return m.reduce((a, b) => a + b, 0) / m.length; }
 module.exports = { average };
-// app.js
+// --- app.js
 const { average } = require('./grades');`,
     },
   ],

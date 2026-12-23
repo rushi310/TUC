@@ -96,22 +96,19 @@ export class App {
 
   protected add(text: string): void { this.open.update((n) => n + 1); this.queue.next(text); }
 }`,
-      output: `[one]
-[bad]
-[two]
+      output: `[one] [bad] [two]
 open: 0
 → click "one"
 open: 1
 → click "bad"
-open: 2
-→ wait 100 ms
-open: 1
 saved one
-→ click "two"
-open: 2
-→ wait 200 ms
+→ wait 100 ms
 open: 0
 bad rejected
+→ click "two"
+open: 1
+→ wait 200 ms
+open: 0
 saved two`,
       runnable: true,
       steps: [
@@ -152,7 +149,7 @@ setTimeout(() => source.complete(), 410);`,
       output: `a done
 hangs gave up
 b done
-individually: highest number waiting 9
+individually: highest number waiting 10
 in packets: true | values 12`,
       runnable: true,
       steps: [

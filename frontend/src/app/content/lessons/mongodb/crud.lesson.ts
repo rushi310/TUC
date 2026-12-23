@@ -23,12 +23,22 @@ export const LESSON: Lesson = {
     'Delete: `deleteOne(filter)` and `deleteMany(filter)` return `deletedCount`; `deleteMany({})` empties the collection, so filters must never be empty by accident.',
   ],
   syntax: [
+    {
+      title: 'CRUD methods',
+      level: 'beginner',
+      language: 'text',
+      code: `db.students.insertOne(doc)               db.students.insertMany([doc1, doc2])
+db.students.find(filter, projection)     db.students.findOne(filter)
+db.students.updateOne(filter, update)    db.students.updateMany(filter, update)
+db.students.replaceOne(filter, doc)
+db.students.deleteOne(filter)            db.students.deleteMany(filter)`,
+    },
   ],
   examples: [
     {
       title: 'Product CRUD in mongosh',
       level: 'beginner',
-      language: 'javascript',
+      language: 'text',
       filename: 'crud.mongosh.js',
       code: `use shop
 db.products.insertMany([

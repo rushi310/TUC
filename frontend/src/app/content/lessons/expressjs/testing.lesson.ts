@@ -81,7 +81,7 @@ function fakeRepo({ courses = {}, enrolled = [] } = {}) {
 
 const results = [];
 async function test(name, fn) {
-  try { await fn(); results.push(\`ok   \${name}\`); } catch (err) { results.push(\`FAIL \${name}: \${err.message}\`); }
+  try { await fn(); results.push(\`ok   \${name}\`); } catch (err) { results.push(\`FAIL \${name}: \${err.message.split('\\n')[0]}\`); } // assert adds a diff after the first line
 }
 
 (async () => {

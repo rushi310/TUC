@@ -68,6 +68,7 @@ export class App { protected readonly comment = signal(''); }`,
 as text:
 as HTML:
 → type "<b>Good</b><script>steal()</script>" into "Comment"
+console: WARNING: sanitizing HTML stripped some content, see https://angular.dev/best-practices/security#preventing-cross-site-scripting-xss
 Comment [<b>Good</b><script>steal()</script>]
 as text: <b>Good</b><script>steal()</script>
 as HTML: Good`,
@@ -110,7 +111,8 @@ for (const path of ['/orders?page=2', 'https://evil.example', '//evil.example', 
 /orders?page=2 -> /orders?page=2
 https://evil.example -> /
 //evil.example -> /
-/\\evil.example -> /`,
+/\\evil.example -> /
+null -> /`,
       runnable: true,
       steps: [
         '`URL` reads the address in the same way as the browser. Comparisons such as `startsWith(\'javascript:\')` miss spaces and upper case.',
@@ -131,7 +133,7 @@ export const escapeHtml = (text: string): string => text.replace(/[&<>"']/g, (c)
 export function render(markdown: string): string {
   return escapeHtml(markdown)
     .replace(/\\*\\*([^*]+)\\*\\*/g, '<strong>$1</strong>')
-    .replace(/\\[([^\\]]+)\\]\\(([^)\\s]+)\\)/g, (whole, label: string, href: string) => {
+    .replace(/\\[([^\\]]+)\\]\\(((?:[^()\\s]|\\([^()\\s]*\\))+)\\)/g, (whole, label: string, href: string) => {
       const url = URL.parse(href.replaceAll('&amp;', '&'));
       return url?.protocol === 'https:' ? \`<a href="\${escapeHtml(url.href)}" rel="noopener nofollow ugc">\${label}</a>\` : label;
     });
@@ -154,6 +156,7 @@ console.log(jsonForScript({ name: '</script><script>steal()</script>' }));`,
       steps: [
         'After escaping, the input contains no HTML any more. All elements come from your own code.',
         'The wrong order lets the image with the handler pass.',
+        'The address may contain one pair of round brackets, so `javascript:steal()` is matched as a whole and replaced by its label alone.',
         'In a real project, use a proven Markdown library, and still bind the result with `[innerHTML]`, so that Angular sanitises it as a second barrier.',
         'In `jsonForScript`, the replaced character prevents an early `</script>`. Angular does this for its transferred state by itself.',
       ],

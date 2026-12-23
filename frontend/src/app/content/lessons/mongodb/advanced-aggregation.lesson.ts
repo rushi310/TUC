@@ -22,6 +22,15 @@ export const LESSON: Lesson = {
     'Performance: $match and $sort on indexed fields first, $project early, check `explain(\'executionStats\')`, and precompute heavy dashboards on a schedule with $merge into a summary collection.',
   ],
   syntax: [
+    {
+      title: 'Facets, buckets and windows',
+      level: 'beginner',
+      language: 'text',
+      code: `{ $facet: { byLevel: [{ $sortByCount: '$level' }], total: [{ $count: 'n' }] } }
+{ $bucket: { groupBy: '$fee', boundaries: [0, 5000, 10000, 50000], default: 'other' } }
+{ $setWindowFields: { partitionBy: '$batch', sortBy: { score: -1 }, output: { rank: { $rank: {} } } } }
+{ $merge: { into: 'monthlyRevenue', whenMatched: 'replace' } }`,
+    },
   ],
   examples: [
     {

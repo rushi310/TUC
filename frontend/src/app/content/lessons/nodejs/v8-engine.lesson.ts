@@ -138,7 +138,7 @@ add('x', 'y');                                      // new type: assumption brok
   quiz: [
     { question: 'Which V8 component interprets bytecode?', options: ['TurboFan', 'Ignition', 'libuv'], answer: 1, explanation: 'Ignition is the interpreter.' },
     { question: 'What causes deoptimisation?', options: ['Broken type or shape assumptions', 'Too many files', 'Using const'], answer: 0, explanation: 'Optimised code relies on assumptions.' },
-    { question: 'Which flag raises the old-generation heap limit?', options: ['--heap', '--max-old-space-size', '--memory'], answer: 1, explanation: 'Given in megabytes.' },
+    { question: 'Which flag raises the old-generation heap limit?', options: ['--heap', '--max-old-space-size', '--memory'], answer: 1, explanation: '`--max-old-space-size` sets the old-generation heap limit in megabytes.' },
   ],
   diagrams: [],
 };

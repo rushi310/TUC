@@ -152,8 +152,8 @@ one: list 2
 two: list 2
 request 1
 0 ms version 1
-→ wait 400 ms
 50 ms version 1
+→ wait 400 ms
 request 2
 150 ms version 2
 request 3

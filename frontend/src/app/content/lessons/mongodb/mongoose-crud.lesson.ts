@@ -23,6 +23,15 @@ export const LESSON: Lesson = {
     '`findById(\'abc\')` throws a CastError because `abc` is not a valid ObjectId; check ids first with `mongoose.isValidObjectId` or a 24-hex-character pattern.',
   ],
   syntax: [
+    {
+      title: 'Mongoose CRUD',
+      level: 'beginner',
+      language: 'javascript',
+      code: `const s = await Student.create({ name: 'Asha' })                       // Create
+const list = await Student.find({ batch: 'B1' }).lean()                // Read
+await Student.updateOne({ _id: s._id }, { $set: { batch: 'B2' } })     // Update
+await Student.findByIdAndDelete(s._id)                                 // Delete`,
+    },
   ],
   examples: [
     {

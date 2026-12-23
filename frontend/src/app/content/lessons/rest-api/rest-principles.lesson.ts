@@ -22,6 +22,17 @@ export const LESSON: Lesson = {
     'HATEOAS (Hypermedia as the Engine of Application State): responses include links to the actions allowed in the current state. It is rare in practice because typed clients such as Angular services are generated from an OpenAPI contract instead of following links at runtime; the Richardson Maturity Model calls such APIs level 2.',
   ],
   syntax: [
+    {
+      title: 'REST constraints',
+      level: 'beginner',
+      language: 'text',
+      code: `Client–server        UI and storage evolve separately
+Stateless            every request carries what it needs (e.g. the token)
+Cacheable            responses say whether they may be cached
+Uniform interface    resources by URL, standard methods, representations
+Layered system       proxies, gateways and caches in between
+Code on demand       optional`,
+    },
   ],
   examples: [
     {

@@ -25,12 +25,12 @@ export const LESSON: Lesson = {
     {
       title: 'Document shapes',
       level: 'intermediate',
-      language: 'json',
-      code: `// courses
+      language: 'jsonc',
+      code: `// course.json (a document in courses)
 { "_id": "665f1c2e9b1d4c3a2e8f0a11", "title": "Express APIs", "slug": "express-apis", "level": "intermediate",
   "tags": ["node", "rest"], "price": 4999, "published": true,
   "ratingCount": 2, "ratingSum": 9, "createdAt": "2026-06-04T10:00:00Z" }
-// reviews (separate collection, unbounded)
+// review.json (a document in reviews, a separate collection because reviews are unbounded)
 { "_id": "665f1c2e9b1d4c3a2e8f0a90", "courseId": "665f1c2e9b1d4c3a2e8f0a11", "userId": "665f...", "rating": 5,
   "comment": "Clear examples", "createdAt": "2026-06-05T08:30:00Z" }`,
     },

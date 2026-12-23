@@ -65,6 +65,6 @@ if (missingDomain) {
       md.push(`| ${r.module.number}. ${r.module.title} | \`${r.topic.id}\` | ${r.topic.title.replaceAll('|', '\\|')} | ${(r.module.sources ?? []).join('; ')} | ${r.key in LESSONS ? 'Lesson complete' : 'Syllabus only'} |`);
     }
   }
-  await writeFile(join(root, 'docs/COMPLETION/CURRICULUM-COMPLETION-REPORT.md'), md.join('\n') + '\n');
+  await writeFile(join(root, '..', 'docs/COMPLETION/CURRICULUM-COMPLETION-REPORT.md'), md.join('\n') + '\n');
   console.log(md.slice(4, 45).join('\n'));
 }

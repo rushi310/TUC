@@ -22,6 +22,16 @@ export const LESSON: Lesson = {
     'Hybrid: embed a summary (`author: { _id, name }`, `recentComments`) for fast reads and keep the full document elsewhere; accept that summaries must be updated when the source changes.',
   ],
   syntax: [
+    {
+      title: 'Embedded and referenced shapes',
+      level: 'beginner',
+      language: 'text',
+      code: `// embedded: read together, bounded
+{ _id: 1, name: 'Asha', address: { city: 'Pune', pin: '411001' } }
+// referenced: shared or unbounded
+{ _id: 1, name: 'Asha', courseIds: [ObjectId('...'), ObjectId('...')] }
+{ _id: ObjectId('...'), title: 'Node.js Basics' }`,
+    },
   ],
   examples: [
     {

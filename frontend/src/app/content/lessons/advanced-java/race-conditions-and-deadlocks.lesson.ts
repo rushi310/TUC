@@ -191,10 +191,10 @@ public class DeadlockFinder {
                 second.lockInterruptibly();
                 try { System.out.println(Thread.currentThread().getName() + " got both"); }
                 finally { second.unlock(); }
+            } catch (InterruptedException e) {           // still holds the first lock, so this line comes before the other thread goes on
+                System.out.println(Thread.currentThread().getName() + " gave up");
             } finally { first.unlock(); }
-        } catch (InterruptedException e) {
-            System.out.println(Thread.currentThread().getName() + " gave up");
-        } catch (BrokenBarrierException e) { throw new IllegalStateException(e); }
+        } catch (InterruptedException | BrokenBarrierException e) { throw new IllegalStateException(e); }
     }
 }`,
       output: `deadlock between orders-first and stock-first

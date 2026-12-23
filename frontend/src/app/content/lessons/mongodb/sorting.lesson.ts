@@ -23,6 +23,15 @@ export const LESSON: Lesson = {
     'Add a unique tie-breaker such as `_id` to the sort so equal values have a stable order between pages.',
   ],
   syntax: [
+    {
+      title: 'Sorting',
+      level: 'beginner',
+      language: 'javascript',
+      code: `db.products.find().sort({ price: 1 })                 // ascending
+db.products.find().sort({ price: -1 })                // descending
+db.products.find().sort({ category: 1, price: -1, _id: 1 })   // priority order, _id breaks ties
+db.products.find().collation({ locale: 'en', strength: 2 }).sort({ name: 1 })`,
+    },
   ],
   examples: [
     {
@@ -147,7 +156,7 @@ for (const p of [undefined, 'price', '-rating,price', 'passwordHash', 'price,-pr
     { level: 'advanced', title: 'Param', task: 'Implement a validated ?sort= parameter.', expected: 'Unknown fields return 400.' },
   ],
   quiz: [
-    { question: 'What does sort({ createdAt: -1 }) return first?', options: ['Oldest', 'Newest', 'Random'], answer: 1, explanation: '-1 is descending.' },
+    { question: 'What does sort({ createdAt: -1 }) return first?', options: ['Oldest', 'Newest', 'Random'], answer: 1, explanation: '-1 sorts in descending order, so the newest `createdAt` comes first.' },
     { question: 'Which runs first in MongoDB?', options: ['limit', 'sort', 'skip'], answer: 1, explanation: 'Sorting happens before skip and limit.' },
     { question: 'What avoids an in-memory sort?', options: ['A projection', 'An index on the sort fields', 'A collation alone'], answer: 1, explanation: 'Indexes provide pre-sorted order.' },
   ],

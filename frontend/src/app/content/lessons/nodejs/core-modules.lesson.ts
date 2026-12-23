@@ -150,8 +150,8 @@ fetch available: true signal aborted: false`,
   ],
   quiz: [
     { question: 'What does the node: prefix guarantee?', options: ['Faster loading', 'The built-in module is used', 'ES module syntax'], answer: 1, explanation: 'It cannot resolve to node_modules.' },
-    { question: 'Which is NOT a core module?', options: ['zlib', 'events', 'express'], answer: 2, explanation: 'Express is on npm.' },
-    { question: 'Which global replaces the uuid package for v4 ids?', options: ['crypto.randomUUID()', 'URL', 'structuredClone'], answer: 0, explanation: 'It is built in.' },
+    { question: 'Which is NOT a core module?', options: ['zlib', 'events', 'express'], answer: 2, explanation: 'Express is a third-party package installed from npm; core modules such as `fs` and `http` ship with Node.' },
+    { question: 'Which global replaces the uuid package for v4 ids?', options: ['crypto.randomUUID()', 'URL', 'structuredClone'], answer: 0, explanation: '`crypto.randomUUID()` is built into Node and browsers and generates v4 UUIDs without a dependency.' },
   ],
   diagrams: [],
 };

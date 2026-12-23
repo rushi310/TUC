@@ -235,7 +235,7 @@ true`,
     { level: 'advanced', title: 'Comparing solutions', task: 'Solve the longest part without repetition in the simple way and with a window, and compare both with random texts.', expected: 'All 1000 results are the same.' },
   ],
   quiz: [
-    { question: 'What is the index of \'c\' with c - \'a\'?', options: ['1', '2', '3', '99'], answer: 1, explanation: '\'a\' is 0, \'b\' is 1.' },
+    { question: 'What is the index of \'c\' with c - \'a\'?', options: ['1', '2', '3', '99'], answer: 1, explanation: 'Characters are numbers, so \'a\' - \'a\' is 0, \'b\' - \'a\' is 1 and \'c\' - \'a\' is 2.' },
     { question: 'Which map keeps the order of insertion?', options: ['HashMap', 'TreeMap', 'LinkedHashMap', 'None'], answer: 2, explanation: '`TreeMap` sorts by the key.' },
     { question: 'How many characters must a palindrome check compare at most?', options: ['All n twice', 'About n / 2 pairs', 'n²', 'Only the first'], answer: 1, explanation: 'Both pointers meet in the middle.' },
   ],

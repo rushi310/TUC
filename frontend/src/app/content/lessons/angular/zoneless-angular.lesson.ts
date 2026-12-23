@@ -64,12 +64,14 @@ export class App {
 signal 0
 [Start] [Other click]
 → click "Start"
+(no change)
 → wait 100 ms
 (no change)
 → wait 200 ms
 field 1
 signal 1
 → click "Start"
+(no change)
 → wait 100 ms
 (no change)
 → click "Other click"
@@ -119,8 +121,9 @@ export class App {
       output: `[Zoom]
 wrong 1, marked 1, signal 1
 → click "Zoom"
+wrong 5, marked 5, signal 5
 → wait 50 ms
-wrong 5, marked 5, signal 5`,
+(no change)`,
       runnable: true,
       steps: [
         'The callback comes from outside. Angular learns of it only through the signal or `markForCheck()`.',

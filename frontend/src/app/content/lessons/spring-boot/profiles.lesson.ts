@@ -165,7 +165,7 @@ The following 3 profiles are active: "prod", "prod-db", "prod-observability"`,
   ],
   quiz: [
     { question: 'Which file is loaded when the `dev` profile is active?', options: ['Only application-dev.yml', 'application.yml and application-dev.yml', 'dev.properties'], answer: 1, explanation: 'Profile files add to the defaults.' },
-    { question: 'When is a `@Profile("!prod")` bean created?', options: ['Only with dev', 'Never', 'Whenever prod is not active'], answer: 2, explanation: 'The ! negates.' },
+    { question: 'When is a `@Profile("!prod")` bean created?', options: ['Only with dev', 'Never', 'Whenever prod is not active'], answer: 2, explanation: 'The `!` negates the profile, so the bean is created whenever the `prod` profile is not active.' },
     { question: 'Where should production passwords come from?', options: ['application-prod.yml in Git', 'The environment or a secret store', 'A test profile'], answer: 1, explanation: 'Profile files reference secrets, not contain them.' },
   ],
   diagrams: [],

@@ -83,23 +83,22 @@ export class App {
     return COURSES.filter((c) => normalise(c.title).includes(query) && (!this.beginner() || c.level === 'beginner'));
   });
 }`,
-      output: `Search []
-Only beginner [ ]
+      output: `Search [] Only beginner [ ]
 3 of 3
 CSS Grid
 CSS Animations
 Résumé writing
 → type "css" into "Search"
-Search [css]
+Search [css] Only beginner [ ]
 2 of 3
 → click "Only beginner"
-Only beginner [x]
+Search [css] Only beginner [x]
 1 of 3
 → type "resume" into "Search"
-Search [resume]
+Search [resume] Only beginner [x]
 Résumé writing
 → type "xyz" into "Search"
-Search [xyz]
+Search [xyz] Only beginner [x]
 0 of 3
 Nothing found`,
       runnable: true,

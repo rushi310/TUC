@@ -232,7 +232,7 @@ sum without negative ones: 47`,
     { level: 'advanced', title: 'Without a label', task: 'Rewrite a program with a labelled `break` so that it uses a method.', expected: 'The result is the same, and the method has a test.' },
   ],
   quiz: [
-    { question: 'What does continue do?', options: ['Ends the program', 'Ends the loop', 'Skips the rest of the current run', 'Repeats the current run'], answer: 2, explanation: 'The loop goes on.' },
+    { question: 'What does continue do?', options: ['Ends the program', 'Ends the loop', 'Skips the rest of the current run', 'Repeats the current run'], answer: 2, explanation: '`continue` skips the rest of the current iteration and the loop goes on with the next one.' },
     { question: 'What does break leave in two nested loops?', options: ['Both', 'The inner one', 'The outer one', 'The method'], answer: 1, explanation: 'Without a label, only the innermost.' },
     { question: 'Why is continue risky in while?', options: ['It is forbidden', 'The counter may not be increased', 'It ends the loop', 'It is slow'], answer: 1, explanation: 'Then the loop never ends.' },
   ],

@@ -184,7 +184,7 @@ Dependencies and testing
     { level: 'advanced', title: 'Checklist', task: 'Run the security checklist against the Student Management API and fix failures.', expected: 'Each failed item is fixed or documented as an accepted risk.' },
   ],
   quiz: [
-    { question: 'Which OWASP API risk is an unchecked id in the URL?', options: ['Broken object level authorization', 'Security misconfiguration', 'SSRF'], answer: 0, explanation: 'It is API1:2023.' },
+    { question: 'Which OWASP API risk is an unchecked id in the URL?', options: ['Broken object level authorization', 'Security misconfiguration', 'SSRF'], answer: 0, explanation: 'An unchecked id in the URL is Broken Object Level Authorization, the API1:2023 risk in the OWASP API Top 10.' },
     { question: 'What prevents mass assignment?', options: ['Longer passwords', 'Input DTOs with only editable fields', 'HTTPS'], answer: 1, explanation: 'Clients cannot bind fields that do not exist in the DTO.' },
     { question: 'Which status code signals rate limiting?', options: ['403', '429', '503'], answer: 1, explanation: '429 Too Many Requests.' },
   ],

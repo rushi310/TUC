@@ -22,6 +22,20 @@ export const LESSON: Lesson = {
     'Expected errors (bad input, missing resources) are part of the contract and logged quietly; unexpected errors are bugs and should be logged loudly and alerted on.',
   ],
   syntax: [
+    {
+      title: 'Problem details response',
+      level: 'beginner',
+      language: 'text',
+      code: `HTTP/1.1 422 Unprocessable Content
+Content-Type: application/problem+json
+
+{
+  "type": "https://api.example.com/problems/validation",
+  "title": "Invalid request body",
+  "status": 422,
+  "errors": [{ "path": "email", "message": "Invalid email" }]
+}`,
+    },
   ],
   examples: [
     {

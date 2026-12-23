@@ -23,6 +23,16 @@ export const LESSON: Lesson = {
     'Files written by `fs.writeFile` offer none of this: two requests writing the same JSON file at once can lose an update, and a crash mid-write can leave it half written.',
   ],
   syntax: [
+    {
+      title: 'Database, collection and document',
+      level: 'beginner',
+      language: 'javascript',
+      code: `// database  →  collection  →  document
+db.getName()                         // current database
+db.getCollectionNames()              // collections in it
+db.students.insertOne({ name: 'Asha', batch: 'B1' })   // creates both on first write
+db.students.findOne({ name: 'Asha' })                  // read one document`,
+    },
   ],
   examples: [
     {

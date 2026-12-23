@@ -209,9 +209,9 @@ n 1000: 499500 pairs`,
     { level: 'advanced', title: 'Duplicates', task: 'Find pairs of equal numbers in an array, once with nested loops and once with a `HashSet`, and count the steps.', expected: 'You explain the difference for 10,000 elements.' },
   ],
   quiz: [
-    { question: 'How often is the body of for (int i = 0; i < 5; i++) executed?', options: ['4 times', '5 times', '6 times', 'Endlessly'], answer: 1, explanation: 'With i from 0 to 4.' },
+    { question: 'How often is the body of for (int i = 0; i < 5; i++) executed?', options: ['4 times', '5 times', '6 times', 'Endlessly'], answer: 1, explanation: 'i takes the values 0, 1, 2, 3 and 4 before `i < 5` becomes false, so the body runs five times.' },
     { question: 'Which loop is executed at least once?', options: ['for', 'while', 'do-while', 'The enhanced for'], answer: 2, explanation: 'It checks at the end.' },
-    { question: 'How many pairs are compared with two nested loops up to n?', options: ['n', '2n', 'About n²', 'log n'], answer: 2, explanation: 'The runs multiply.' },
+    { question: 'How many pairs are compared with two nested loops up to n?', options: ['n', '2n', 'About n²', 'log n'], answer: 2, explanation: 'For each of the n outer runs the inner loop runs about n times, so the counts multiply to about n².' },
   ],
   diagrams: [],
 };

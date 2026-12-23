@@ -163,8 +163,10 @@ No permission`,
       level: 'advanced',
       language: 'typescript',
       filename: 'app.ts',
-      code: `import { ApplicationConfig, Component, Service, inject } from '@angular/core';
-import { CanActivateFn, CanMatchFn, Router, RouterLink, RouterOutlet, provideRouter, withHashLocation } from '@angular/router';
+      code: `import { ApplicationConfig, Component, Service, inject, input } from '@angular/core';
+import {
+  CanActivateFn, CanMatchFn, Router, RouterLink, RouterOutlet, provideRouter, withComponentInputBinding, withHashLocation,
+} from '@angular/router';
 
 const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -190,11 +192,10 @@ const orderExists: CanActivateFn = async (route) => {
   }
 };
 
-const page = (text: string) => {
-  @Component({ selector: 'app-page', template: \`<h1>{{ text }}</h1>\` })
-  class Page { protected readonly text = text; }
-  return Page;
-};
+@Component({ selector: 'app-page', template: \`<h1>{{ text() }}</h1>\` })
+export class Page { readonly text = input.required<string>(); }   // filled from the route's data
+
+const page = (text: string) => ({ component: Page, data: { text } });
 
 @Component({
   selector: 'app-root',
@@ -212,24 +213,28 @@ export class App {}
 export const appConfig: ApplicationConfig = {
   providers: [provideRouter([
     { path: '', children: [], pathMatch: 'full' },
-    { path: 'dashboard', component: page('New dashboard'), canMatch: [feature('new-dashboard')] },
-    { path: 'dashboard', component: page('Old dashboard') },           // used if the feature is switched off
-    { path: 'orders/:id', component: page('Order'), canActivate: [orderExists] },
-    { path: 'missing', component: page('Order not found') },
-    { path: 'try-later', component: page('Please try again later') },
-  ], withHashLocation())],
+    { path: 'dashboard', ...page('New dashboard'), canMatch: [feature('new-dashboard')] },
+    { path: 'dashboard', ...page('Old dashboard') },           // used if the feature is switched off
+    { path: 'orders/:id', ...page('Order'), canActivate: [orderExists] },
+    { path: 'missing', ...page('Order not found') },
+    { path: 'try-later', ...page('Please try again later') },
+  ], withHashLocation(), withComponentInputBinding())],
 };`,
       output: `Board | First | Second | Broken
 → click "Board"
+(no change)
 → wait 100 ms
 New dashboard
 → click "First"
+(no change)
 → wait 100 ms
 Order
 → click "Second"
+(no change)
 → wait 100 ms
 Order not found
 → click "Broken"
+(no change)
 → wait 100 ms
 Please try again later`,
       runnable: true,

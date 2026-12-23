@@ -22,6 +22,17 @@ export const LESSON: Lesson = {
     'PATCH is not guaranteed idempotent (for example "increment views"), and POST is not, so they need idempotency keys if retries must be safe.',
   ],
   syntax: [
+    {
+      title: 'Methods on a resource',
+      level: 'beginner',
+      language: 'text',
+      code: `GET     /students        list                  safe, idempotent
+GET     /students/42     read one              safe, idempotent
+POST    /students        create                neither
+PUT     /students/42     replace whole         idempotent
+PATCH   /students/42     change some fields    not guaranteed idempotent
+DELETE  /students/42     remove                idempotent`,
+    },
   ],
   examples: [
     {
@@ -174,7 +185,7 @@ stored 2`,
   ],
   interview: [
     { level: 'beginner', question: 'Which HTTP methods are safe and which are idempotent?', answer: 'GET, HEAD and OPTIONS are safe and idempotent; PUT and DELETE are idempotent but not safe; POST and usually PATCH are neither, so they need extra care on retry.' },
-    { level: 'beginner', question: 'What is the difference between PUT and PATCH?', answer: 'PUT sends the complete new representation and replaces the resource, while PATCH sends only the changes to apply, such as a merge patch with the fields to update.' },
+    { level: 'beginner', question: 'What does a client send with PUT compared with PATCH?', answer: 'PUT sends the complete new representation and replaces the resource, while PATCH sends only the changes to apply, such as a merge patch with the fields to update.' },
     { level: 'intermediate', question: 'Why does idempotency matter for APIs?', answer: 'Networks fail after a request is processed but before the response arrives; idempotent operations let clients and proxies retry without causing duplicate side effects.' },
     { level: 'intermediate', question: 'When should POST be used instead of PUT?', answer: 'When the server assigns the new resource\'s identifier or the request triggers processing or an action, such as creating an order or sending a message.' },
     { level: 'advanced', question: 'What are HEAD and OPTIONS used for?', answer: 'HEAD returns headers without a body to check existence, size or freshness; OPTIONS reports allowed methods and is sent by browsers as the CORS preflight.' },
@@ -188,8 +199,8 @@ stored 2`,
   ],
   quiz: [
     { question: 'Which method is idempotent but not safe?', options: ['GET', 'PUT', 'POST'], answer: 1, explanation: 'PUT changes state idempotently.' },
-    { question: 'Which method replaces a whole resource?', options: ['PATCH', 'PUT', 'HEAD'], answer: 1, explanation: 'PUT replaces.' },
-    { question: 'Which method do CORS preflights use?', options: ['HEAD', 'OPTIONS', 'GET'], answer: 1, explanation: 'OPTIONS preflight.' },
+    { question: 'Which method replaces a whole resource?', options: ['PATCH', 'PUT', 'HEAD'], answer: 1, explanation: 'PUT replaces the whole resource with the request body, while PATCH changes only some fields.' },
+    { question: 'Which method do CORS preflights use?', options: ['HEAD', 'OPTIONS', 'GET'], answer: 1, explanation: 'A CORS preflight is an OPTIONS request that asks the server whether the real request is allowed.' },
   ],
   diagrams: [],
 };

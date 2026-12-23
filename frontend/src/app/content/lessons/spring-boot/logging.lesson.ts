@@ -175,7 +175,7 @@ class LoginAudit {
     { level: 'advanced', title: 'JSON', task: 'Enable ECS structured logging and log a masked login failure.', expected: 'Fields are searchable in the output.' },
   ],
   quiz: [
-    { question: 'What is the default root level in Spring Boot?', options: ['DEBUG', 'INFO', 'WARN'], answer: 1, explanation: 'INFO is the default.' },
+    { question: 'What is the default root level in Spring Boot?', options: ['DEBUG', 'INFO', 'WARN'], answer: 1, explanation: 'Spring Boot logs at INFO level by default, so DEBUG and TRACE messages are hidden.' },
     { question: 'Why clear the MDC in finally?', options: ['Threads are reused', 'It saves memory only', 'Logback requires it'], answer: 0, explanation: 'Values would leak into the next request.' },
     { question: 'How do you get a stack trace in the log?', options: ['Log e.getMessage()', 'Call printStackTrace', 'Pass the exception as the last argument'], answer: 2, explanation: 'SLF4J prints the throwable.' },
   ],

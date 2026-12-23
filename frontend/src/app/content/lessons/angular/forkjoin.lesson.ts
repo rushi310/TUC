@@ -97,6 +97,7 @@ export class App {
       output: `[Tolerant] [Strict]
 -
 → click "Tolerant"
+(no change)
 → wait 100 ms
 Lamp, 3 in stock, no advice
 → click "Strict"

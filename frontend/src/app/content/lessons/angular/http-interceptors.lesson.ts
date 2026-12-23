@@ -194,12 +194,15 @@ export const appConfig: ApplicationConfig = {
 };`,
       output: `[Load countries]
 → click "Load countries"
+(no change)
 → wait 200 ms
 console: /api/countries 200 ms
 → click "Load countries"
 console: /api/countries 0 ms
 → wait 1000 ms
+(no change)
 → click "Load countries"
+(no change)
 → wait 200 ms
 console: /api/countries 200 ms`,
       runnable: true,

@@ -103,17 +103,17 @@ export class App {
     console.log('saved', JSON.stringify(form.value));
   }
 }`,
-      output: `Title []
-Newsletter [x]
-[Save]
+      output: `Title [] Newsletter [x] [Save]
 → click "Save"
 console: not saved
+Title []
 Title is required
+Newsletter [x] [Save]
 → type "CSS" into "Title"
 Title [CSS]
 At least 5 characters
 → type "CSS Grid" into "Title"
-Title [CSS Grid]
+Title [CSS Grid] Newsletter [x] [Save]
 → click "Save"
 console: saved {"title":"CSS Grid","newsletter":true}`,
       runnable: true,

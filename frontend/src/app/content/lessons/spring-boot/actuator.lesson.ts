@@ -169,7 +169,7 @@ GET :8080/actuator/health                -> 404 (management moved to 8081)`,
     { level: 'advanced', title: 'Lock down', task: 'Move actuator to an internal port and secure everything but health.', expected: 'Unauthenticated requests to metrics get 401.' },
   ],
   quiz: [
-    { question: 'Which endpoint is exposed over HTTP by default?', options: ['health', 'env', 'metrics'], answer: 0, explanation: 'Only health.' },
+    { question: 'Which endpoint is exposed over HTTP by default?', options: ['health', 'env', 'metrics'], answer: 0, explanation: 'By default Spring Boot Actuator exposes only the `health` endpoint over HTTP.' },
     { question: 'Where should a database check go?', options: ['Liveness', 'Readiness', 'Info'], answer: 1, explanation: 'A restart would not fix the database.' },
     { question: 'Why is uri tagged with the route template?', options: ['It is shorter', 'To keep tag values bounded', 'Prometheus requires it'], answer: 1, explanation: 'Raw paths would create a series per id.' },
   ],

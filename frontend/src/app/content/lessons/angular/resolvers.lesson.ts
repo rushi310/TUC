@@ -211,13 +211,15 @@ export const appConfig: ApplicationConfig = {
 };`,
       output: `Wait for all | Show early
 → click "Wait for all"
+(no change)
 → wait 100 ms
+(no change)
 → wait 400 ms
 Desk lamp
 2 reviews
 → click "Show early"
+(no change)
 → wait 100 ms
-Desk lamp
 Loading reviews
 → wait 500 ms
 2 reviews`,

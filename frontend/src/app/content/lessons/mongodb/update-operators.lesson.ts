@@ -23,6 +23,16 @@ export const LESSON: Lesson = {
     'Every update on a single document is atomic: other clients see the document either before or after the whole update.',
   ],
   syntax: [
+    {
+      title: 'Update operators',
+      level: 'beginner',
+      language: 'text',
+      code: `{ $set: { status: 'active' } }      { $unset: { tempCode: '' } }
+{ $inc: { attempts: 1 } }           { $mul: { price: 1.1 } }
+{ $push: { tags: 'node' } }         { $addToSet: { tags: 'node' } }
+{ $pull: { tags: 'old' } }          { $pop: { tags: 1 } }
+{ $rename: { fname: 'firstName' } } { $currentDate: { updatedAt: true } }`,
+    },
   ],
   examples: [
     {
@@ -149,7 +159,7 @@ rejected: [ 'role' ]`,
   interview: [
     { level: 'beginner', question: 'What do $set and $unset do?', answer: '$set assigns values to fields, creating them and any missing parent documents if needed, while $unset removes the listed fields from the document entirely.' },
     { level: 'beginner', question: 'How do $inc, $min and $max help with concurrency?', answer: 'They compute the new value on the server inside one atomic document update, so concurrent requests cannot overwrite each other the way read-modify-write code can.' },
-    { level: 'intermediate', question: 'What is the difference between $push and $addToSet?', answer: '$push always appends, allowing duplicates, while $addToSet appends a value only if an equal value is not already in the array.' },
+    { level: 'intermediate', question: 'Which update operator avoids duplicates in an array: $push or $addToSet?', answer: '$push always appends, allowing duplicates, while $addToSet appends a value only if an equal value is not already in the array.' },
     { level: 'intermediate', question: 'How does the positional $ operator work?', answer: 'It refers to the first array element matched by the query filter, so `items.$.qty` updates the quantity of the specific item that matched `items.sku` in the filter.' },
     { level: 'advanced', question: 'When do you need arrayFilters?', answer: 'When updating only the array elements that satisfy a condition using the `$[identifier]` filtered positional operator, for example raising all scores below a threshold.' },
     { level: 'scenario', question: 'Two requests add points to the same student at the same moment and one addition is lost. How do you fix it?', answer: 'Replace the find-modify-save logic with a single `updateOne` using `$inc`, which MongoDB applies atomically so both increments are kept.' },

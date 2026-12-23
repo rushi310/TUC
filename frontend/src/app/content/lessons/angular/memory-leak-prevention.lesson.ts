@@ -81,6 +81,7 @@ export class App { protected readonly news = inject(News); protected readonly op
 leaky
 clean
 → click "Toggle"
+(no change)
 → click "Toggle"
 leaky
 clean
@@ -149,6 +150,7 @@ console: tick
 console: charts 1 callbacks 1
 console: tick
 → click "Toggle"
+(no change)
 → click "Check"
 console: charts 0 callbacks 0
 → wait 300 ms

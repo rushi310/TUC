@@ -22,6 +22,21 @@ export const LESSON: Lesson = {
     'Clients: OpenAPI Generator (typescript-angular, java and many more) and openapi-typescript generate typed SDKs or types, so frontend code breaks at compile time when the contract changes.',
   ],
   syntax: [
+    {
+      title: 'OpenAPI path entry',
+      level: 'beginner',
+      language: 'yaml',
+      code: `openapi: 3.1.0
+info: { title: Students API, version: 1.0.0 }
+paths:
+  /students/{id}:
+    get:
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Found }
+        '404': { description: Not found }`,
+    },
   ],
   examples: [
     {
@@ -244,7 +259,7 @@ Generated Angular client (excerpt): NotesService.createNote(newNote: NewNote): O
   ],
   interview: [
     { level: 'beginner', question: 'What are the main sections of an OpenAPI 3 document?', answer: 'openapi and info, servers, paths with operations per HTTP method, components for reusable schemas, parameters, responses and security schemes, plus top-level security requirements.' },
-    { level: 'beginner', question: 'What is the difference between Swagger and OpenAPI?', answer: 'OpenAPI is the specification, donated by SmartBear to the OpenAPI Initiative in 2015; Swagger was its original name and now refers to tools such as Swagger UI and Swagger Editor.' },
+    { level: 'beginner', question: 'How are the names Swagger and OpenAPI related today?', answer: 'OpenAPI is the specification, donated by SmartBear to the OpenAPI Initiative in 2015; Swagger was its original name and now refers to tools such as Swagger UI and Swagger Editor.' },
     { level: 'intermediate', question: 'How do you add OpenAPI documentation to Express and to Spring Boot?', answer: 'In Express, write or generate the document and serve it with swagger-ui-express; in Spring Boot, add springdoc-openapi, which generates /v3/api-docs and Swagger UI from controllers and annotations.' },
     { level: 'intermediate', question: 'Why is operationId important?', answer: 'It uniquely names each operation, and generators use it as the method name in client SDKs, so stable, meaningful ids give stable client code.' },
     { level: 'advanced', question: 'How does a generated client help an Angular app?', answer: 'It provides typed services and models matching the contract, removes hand-written HTTP boilerplate, and makes breaking API changes show up as TypeScript compile errors.' },

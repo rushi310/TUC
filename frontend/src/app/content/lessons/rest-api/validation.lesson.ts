@@ -22,6 +22,21 @@ export const LESSON: Lesson = {
     'Normalize carefully (trim, lowercase emails) after validation, and validate path and query parameters as well as bodies, coercing strings to numbers explicitly.',
   ],
   syntax: [
+    {
+      title: 'Validating a body (zod)',
+      level: 'beginner',
+      language: 'javascript',
+      code: `const CreateStudent = z.object({
+  name: z.string().trim().min(2).max(80),
+  email: z.string().email(),
+  age: z.number().int().min(16).optional(),
+}).strict()                                         // unknown fields rejected
+app.post('/students', (req, res) => {
+  const result = CreateStudent.safeParse(req.body)
+  if (!result.success) return res.status(422).json({ errors: result.error.issues })
+  res.status(201).json(result.data)
+})`,
+    },
   ],
   examples: [
     {

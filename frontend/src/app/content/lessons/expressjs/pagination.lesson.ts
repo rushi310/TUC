@@ -215,7 +215,7 @@ tampered: {"error":"invalid cursor"}`,
     { level: 'advanced', title: 'Angular', task: 'Build infinite scroll with nextCursor.', expected: 'Feed loads incrementally.' },
   ],
   quiz: [
-    { question: 'What is skip for page 3 with limit 10?', options: ['30', '20', '10'], answer: 1, explanation: '(3 - 1) * 10 = 20.' },
+    { question: 'What is skip for page 3 with limit 10?', options: ['30', '20', '10'], answer: 1, explanation: 'Skip is (page - 1) * limit, so page 3 with limit 10 skips (3 - 1) * 10 = 20 documents.' },
     { question: 'Why add _id to the sort?', options: ['To speed up inserts', 'To make the order unique and stable', 'To hide ids'], answer: 1, explanation: 'Ties otherwise produce unstable pages.' },
     { question: 'Which pagination stays consistent when new items arrive?', options: ['Offset', 'Cursor', 'Neither'], answer: 1, explanation: 'Cursors anchor on the last seen key.' },
   ],

@@ -184,7 +184,7 @@ const server = app.listen(0, '127.0.0.1', async () => {
 });`,
       output: `u1 GET f1: 200 type=image/png disposition=attachment; filename="my photo.png" csp=default-src 'none'; sandbox
 u1 GET f2: 404 type=application/json; charset=utf-8 disposition=null csp=null
-u2 GET f2: 200 type=text/html; charset=utf-8 disposition=attachment; filename="notes.html" csp=default-src 'none'; sandbox`,
+u2 GET f2: 200 type=text/html; charset=utf-8 disposition=attachment; filename=notes.html csp=default-src 'none'; sandbox`,
       runnable: true,
       steps: [
         '`res.download` sends `Content-Disposition: attachment`, so even an uploaded HTML file is downloaded instead of rendered on your domain.',

@@ -22,6 +22,16 @@ export const LESSON: Lesson = {
     'Misconfiguration: HTTPS only with HSTS, X-Content-Type-Options: nosniff, a restrictive Content-Security-Policy, no X-Powered-By banner, strict CORS allow-lists, and no debug endpoints in production. Libraries such as helmet set common headers.',
   ],
   syntax: [
+    {
+      title: 'Baseline middleware (Express)',
+      level: 'beginner',
+      language: 'javascript',
+      code: `app.disable('x-powered-by')
+app.use(helmet())
+app.use(cors({ origin: ['https://app.example.com'], credentials: true }))
+app.use(express.json({ limit: '100kb' }))
+app.use('/api/v1/auth', rateLimit({ windowMs: 15 * 60 * 1000, limit: 20 }))`,
+    },
   ],
   examples: [
     {
@@ -196,7 +206,7 @@ const server = app.listen(0, '127.0.0.1', async () => {
   ],
   interview: [
     { level: 'beginner', question: 'Name the most important risks in the OWASP API Security Top 10 (2023).', answer: 'Broken object level authorization, broken authentication, broken object property level authorization, unrestricted resource consumption and broken function level authorization lead the list, followed by business flows, SSRF, misconfiguration, inventory and unsafe API consumption.' },
-    { level: 'beginner', question: 'What is mass assignment and how do you prevent it?', answer: 'Binding a request body directly onto a model lets clients set fields like role or isVerified; prevent it with allow-listed DTOs and explicit field copying.' },
+    { level: 'beginner', question: 'Why is mass assignment an API security risk, and how do you prevent it?', answer: 'Binding a request body directly onto a model lets clients set fields like role or isVerified; prevent it with allow-listed DTOs and explicit field copying.' },
     { level: 'intermediate', question: 'How does NoSQL injection differ from SQL injection?', answer: 'SQL injection alters query text through string concatenation; NoSQL injection usually smuggles operator objects such as $ne or $where through JSON, so type checks and sanitized filters are the main defence.' },
     { level: 'intermediate', question: 'What is excessive data exposure?', answer: 'The API returns more fields than the client needs, such as password hashes or internal notes, relying on the frontend to hide them; responses should be explicit DTOs.' },
     { level: 'advanced', question: 'Which HTTP security headers matter for a JSON API?', answer: 'Strict-Transport-Security, X-Content-Type-Options: nosniff, a restrictive Content-Security-Policy, Cache-Control: no-store for sensitive data, and no X-Powered-By banner, plus a strict CORS policy.' },

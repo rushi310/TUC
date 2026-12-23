@@ -233,7 +233,7 @@ wrong types and enum: $[0].id: expected string, got integer; $[0].level: "expert
   ],
   quiz: [
     { question: 'Where should reusable schemas be defined?', options: ['In every path', 'components.schemas', 'info'], answer: 1, explanation: 'components holds reusable definitions.' },
-    { question: 'How is a path parameter written in OpenAPI?', options: [':id', '{id}', '<id>'], answer: 1, explanation: 'OpenAPI uses braces.' },
+    { question: 'How is a path parameter written in OpenAPI?', options: [':id', '{id}', '<id>'], answer: 1, explanation: 'OpenAPI writes path parameters in curly braces, such as `/students/{id}`, and describes them under `parameters`.' },
     { question: 'Which package serves interactive docs in Express?', options: ['helmet', 'swagger-ui-express', 'morgan'], answer: 1, explanation: 'swagger-ui-express renders OpenAPI.' },
   ],
   diagrams: [],

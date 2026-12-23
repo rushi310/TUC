@@ -48,3 +48,7 @@ Thumbs.db
 .env.*
 !.env.example
 backend/.env
+
+# Playwright output
+test-results/
+playwright-report/

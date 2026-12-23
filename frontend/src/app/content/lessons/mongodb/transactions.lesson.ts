@@ -22,6 +22,20 @@ export const LESSON: Lesson = {
     'Duplicate payment prevention: a unique index on an idempotency key or gateway reference makes a retried request fail with E11000 instead of charging twice; atomic conditional updates (`$inc` with a filter) prevent overpayment without transactions.',
   ],
   syntax: [
+    {
+      title: 'Transaction with a session',
+      level: 'beginner',
+      language: 'javascript',
+      code: `const session = await mongoose.startSession()
+try {
+  await session.withTransaction(async () => {
+    await Account.updateOne({ _id: from }, { $inc: { balance: -amount } }, { session })
+    await Account.updateOne({ _id: to }, { $inc: { balance: amount } }, { session })
+  })
+} finally {
+  await session.endSession()
+}`,
+    },
   ],
   examples: [
     {

@@ -23,6 +23,17 @@ export const LESSON: Lesson = {
     'Passwords must be hashed with a slow, salted algorithm: Argon2id, scrypt or bcrypt (OWASP Password Storage Cheat Sheet). MFA adds a second factor; TOTP derives a 6-digit code from a shared secret and the current 30-second step.',
   ],
   syntax: [
+    {
+      title: 'Sending credentials',
+      level: 'beginner',
+      language: 'text',
+      code: `POST /api/v1/auth/login   { "email": "...", "password": "..." }
+→ 200 { "accessToken": "eyJ..." }   Set-Cookie: refresh=...; HttpOnly; Secure; SameSite=Strict
+
+GET /api/v1/me
+Authorization: Bearer eyJ...
+→ 200, or 401 with WWW-Authenticate: Bearer`,
+    },
   ],
   examples: [
     {
@@ -215,7 +226,7 @@ verify at t=150: false`,
     'Send credentials only over HTTPS and never in URLs.',
   ],
   interview: [
-    { level: 'beginner', question: 'What is the difference between authentication and authorization?', answer: 'Authentication establishes who the caller is from their credentials; authorization then decides whether that identified caller may perform a specific action on a specific resource.' },
+    { level: 'beginner', question: 'In a REST API, how do authentication and authorization differ?', answer: 'Authentication establishes who the caller is from their credentials; authorization then decides whether that identified caller may perform a specific action on a specific resource.' },
     { level: 'beginner', question: 'Compare server-side sessions with token-based authentication.', answer: 'Sessions keep state on the server and are easy to revoke but need a shared store; signed tokens are verified without a lookup and scale easily, but revocation needs short lifetimes or deny-lists.' },
     { level: 'intermediate', question: 'When is HTTP Basic authentication acceptable?', answer: 'Only over HTTPS, for simple internal or machine-to-machine cases, because the base64-encoded credentials travel with every request and browsers cache them with no clean logout.' },
     { level: 'intermediate', question: 'How should API keys be issued and stored?', answer: 'Generate long random keys, show them once, store only a hash with a visible prefix for lookup, scope and expire them, accept them in a header, and support several active keys for rotation.' },

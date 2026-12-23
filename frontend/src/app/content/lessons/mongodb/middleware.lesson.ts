@@ -22,6 +22,16 @@ export const LESSON: Lesson = {
     'Virtuals: `schema.virtual(\'fullName\').get(function () {...})` computes values that are not stored; they appear in JSON only with `toJSON: { virtuals: true }` and are not available in queries.',
   ],
   syntax: [
+    {
+      title: 'Hooks',
+      level: 'beginner',
+      language: 'javascript',
+      code: `schema.pre('save', async function () { this.email = this.email.toLowerCase() })
+schema.post('save', function (doc) { /* after saving */ })
+schema.pre('findOneAndUpdate', function () { this.set({ updatedAt: new Date() }) })
+schema.pre('deleteOne', { document: true, query: false }, async function () { /* cleanup */ })
+schema.virtual('fullName').get(function () { return this.first + ' ' + this.last })`,
+    },
   ],
   examples: [
     {
@@ -165,7 +175,7 @@ console.log(await Student.countDocuments());`,
   quiz: [
     { question: 'What is this inside a pre(\'save\') hook?', options: ['The Query', 'The document', 'The model'], answer: 1, explanation: 'Document middleware binds the document.' },
     { question: 'Which call skips pre(\'save\') hooks?', options: ['doc.save()', 'findByIdAndUpdate()', 'Model.create()'], answer: 1, explanation: 'Updates run query middleware.' },
-    { question: 'Can virtuals be used in query filters?', options: ['Yes', 'No', 'Only with lean'], answer: 1, explanation: 'They are not stored.' },
+    { question: 'Can virtuals be used in query filters?', options: ['Yes', 'No', 'Only with lean'], answer: 1, explanation: 'Virtuals are computed in the application and never stored in MongoDB, so queries cannot filter on them.' },
   ],
   diagrams: [],
 };

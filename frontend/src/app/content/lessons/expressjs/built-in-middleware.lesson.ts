@@ -132,7 +132,7 @@ const server = app.listen(0, '127.0.0.1', async () => {
     console.log(p.padEnd(11), res.status, (res.headers.get('content-type') ?? '').padEnd(25), res.headers.get('cache-control') ?? '-', '|', await res.text());
   }
   const first = await fetch(base + '/site.css');
-  const again = await fetch(base + '/site.css', { headers: { 'If-None-Match': first.headers.get('etag') } });
+  const again = await fetch(base + '/site.css', { cache: 'no-cache', headers: { 'If-None-Match': first.headers.get('etag') } });
   console.log('revalidation with ETag:', again.status);
   server.close();
   fs.rmSync(root, { recursive: true, force: true });

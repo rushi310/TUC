@@ -167,7 +167,7 @@ temp files left: 0`,
     { level: 'advanced', title: 'Atomic', task: 'Implement writeJsonAtomic and kill the process mid-write in a test.', expected: 'The file is never half-written.' },
   ],
   quiz: [
-    { question: 'Which flag makes writeFile fail if the file exists?', options: ['a', 'w', 'wx'], answer: 2, explanation: 'x means exclusive.' },
+    { question: 'Which flag makes writeFile fail if the file exists?', options: ['a', 'w', 'wx'], answer: 2, explanation: 'The `x` in the `wx` flag means exclusive: the write fails with EEXIST if the file already exists.' },
     { question: 'Which option creates parent directories?', options: ['force', 'recursive', 'parents'], answer: 1, explanation: 'mkdir(dir, { recursive: true }).' },
     { question: 'How do you replace a file atomically?', options: ['appendFile', 'Write a temp file then rename', 'truncate then write'], answer: 1, explanation: 'rename swaps in one step.' },
   ],

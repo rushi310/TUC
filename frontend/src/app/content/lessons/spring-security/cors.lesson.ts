@@ -139,7 +139,7 @@ After fix:  evil.example -> preflight rejected, browser blocks the response`,
     'Remember CORS is not access control for non-browser clients; it protects users\' browsers only.',
   ],
   interview: [
-    { level: 'beginner', question: 'What is the same-origin policy?', answer: 'A browser rule that a page from one origin (scheme, host, port) may not read responses from another origin unless that origin allows it via CORS.' },
+    { level: 'beginner', question: 'What is the same-origin policy that Spring Security\'s CORS support relaxes?', answer: 'A browser rule that a page from one origin (scheme, host, port) may not read responses from another origin unless that origin allows it via CORS.' },
     { level: 'beginner', question: 'What is a preflight request and when is it sent?', answer: 'An `OPTIONS` request the browser sends before a non-simple cross-origin request (for example JSON body, custom headers or PUT/DELETE) to ask which methods, headers and origins are allowed.' },
     { level: 'intermediate', question: 'How do you configure CORS in a Spring Boot app that uses Spring Security?', answer: 'Define a `CorsConfigurationSource` bean with allowed origins, methods and headers, and enable it in the chain with `http.cors(Customizer.withDefaults())` so the CORS filter handles preflights before authentication.' },
     { level: 'intermediate', question: 'Why can\'t `allowCredentials(true)` be used with a wildcard origin?', answer: 'Browsers refuse `Access-Control-Allow-Origin: *` with credentials, and allowing every site to make credentialed reads would expose users\' data to any website.' },

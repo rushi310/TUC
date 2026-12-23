@@ -138,7 +138,7 @@ timer wanted 10 ms, waited at least 200 ms: true`,
     { level: 'advanced', title: 'Block', task: 'Measure how a busy loop delays a timer.', expected: 'The delay matches the loop length.' },
   ],
   quiz: [
-    { question: 'Which component provides the event loop?', options: ['V8', 'libuv', 'npm'], answer: 1, explanation: 'libuv implements it.' },
+    { question: 'Which component provides the event loop?', options: ['V8', 'libuv', 'npm'], answer: 1, explanation: 'libuv is the C library that provides Node\'s event loop, thread pool and asynchronous I/O.' },
     { question: 'Default size of the libuv thread pool?', options: ['1', '4', 'One per core'], answer: 1, explanation: 'Configurable with UV_THREADPOOL_SIZE.' },
     { question: 'What runs your JavaScript callbacks?', options: ['One main thread', 'One thread per request', 'The thread pool'], answer: 0, explanation: 'Callbacks run on the main thread.' },
   ],

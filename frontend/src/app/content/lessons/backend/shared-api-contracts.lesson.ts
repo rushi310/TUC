@@ -22,6 +22,16 @@ export const LESSON: Lesson = {
     'Tolerant reader: clients ignore unknown fields and use defaults for missing optional ones, so additive server changes never break them.',
   ],
   syntax: [
+    {
+      title: 'One contract, two sides',
+      level: 'beginner',
+      language: 'typescript',
+      code: `// shared/contracts.ts
+export interface StudentDto { id: string; name: string; email: string }
+export interface Page<T> { items: T[]; page: number; total: number }
+// server:  res.json(page satisfies Page<StudentDto>)
+// client:  http.get<Page<StudentDto>>('/api/v1/students')`,
+    },
   ],
   examples: [
     {

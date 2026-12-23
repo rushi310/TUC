@@ -23,6 +23,13 @@ export const LESSON: Lesson = {
     'Keep the URI in an environment variable (`MONGODB_URI`) loaded from `.env` locally and from the platform\'s secret settings in production; never commit it.',
   ],
   syntax: [
+    {
+      title: 'Connecting to an Atlas cluster',
+      level: 'beginner',
+      language: 'text',
+      code: `mongosh "mongodb+srv://cluster0.example.mongodb.net/tuc" --username app
+MONGODB_URI=mongodb+srv://app:<password>@cluster0.example.mongodb.net/tuc?retryWrites=true&w=majority`,
+    },
   ],
   examples: [
     {

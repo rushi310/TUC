@@ -22,6 +22,17 @@ export const LESSON: Lesson = {
     'Error path: any layer may throw; a centralised error handler maps known errors (validation 422, not found 404, conflict 409) and unknown ones to 500 with a request id for log correlation.',
   ],
   syntax: [
+    {
+      title: 'Path through an Express API',
+      level: 'beginner',
+      language: 'text',
+      code: `client → DNS/TLS → load balancer
+  → middleware: helmet · cors · body parser · auth · rate limit
+  → router → controller (parse + validate input)
+  → service (business rules) → repository (database)
+  ← controller maps result to status + JSON
+  ← error-handling middleware (err, req, res, next) for failures`,
+    },
   ],
   examples: [
     {
@@ -184,9 +195,9 @@ render measured
     { level: 'advanced', title: 'Timing', task: 'Add Server-Timing and inspect it in DevTools.', expected: 'Stages visible.' },
   ],
   quiz: [
-    { question: 'Which layer should hold business rules?', options: ['Controller', 'Service', 'Middleware'], answer: 1, explanation: 'Services hold rules.' },
-    { question: 'Where are unknown errors turned into 500 responses?', options: ['Repository', 'Error-handling middleware', 'Browser'], answer: 1, explanation: 'Central handler.' },
-    { question: 'What may a browser send before a cross-origin JSON POST?', options: ['HEAD', 'An OPTIONS preflight', 'A redirect'], answer: 1, explanation: 'CORS preflight.' },
+    { question: 'Which layer should hold business rules?', options: ['Controller', 'Service', 'Middleware'], answer: 1, explanation: 'The service layer holds business rules, so controllers stay thin and the rules can be tested on their own.' },
+    { question: 'Where are unknown errors turned into 500 responses?', options: ['Repository', 'Error-handling middleware', 'Browser'], answer: 1, explanation: 'A central error-handling middleware with four arguments turns unexpected errors into 500 responses.' },
+    { question: 'What may a browser send before a cross-origin JSON POST?', options: ['HEAD', 'An OPTIONS preflight', 'A redirect'], answer: 1, explanation: 'A cross-origin POST with a JSON body is not a simple request, so the browser first sends an OPTIONS preflight.' },
   ],
   diagrams: [],
 };

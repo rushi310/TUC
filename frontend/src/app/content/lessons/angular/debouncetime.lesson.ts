@@ -83,14 +83,14 @@ run('auditTime', auditTime(35));
 run('sampleTime', sampleTime(35));`,
       output: `debounceTime  10
 throttleTime  1 5 9
-auditTime     4 8
-sampleTime    3 7`,
+sampleTime    3 7
+auditTime     4 8 10`,
       runnable: true,
       steps: [
         '`debounceTime` delivers only the last value, because there was never a pause. It comes with the end of the source.',
         '`throttleTime` takes the first of each period, `auditTime` the last one.',
         '`sampleTime` checks at 35 and 70 ms, independently of the values.',
-        'All end at the same time with the source. Values that `auditTime` still holds back at the end are lost here.',
+        'At the end of the source, `auditTime` still holds back 10. It waits for its running period, delivers the value and so finishes last.',
       ],
     },
     {
@@ -101,7 +101,7 @@ sampleTime    3 7`,
       code: `import { Component } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { EMPTY, Subject, catchError, debounce, delay, distinctUntilChanged, map, merge, of, startWith, switchMap, timer } from 'rxjs';
+import { Subject, catchError, debounce, delay, distinctUntilChanged, map, merge, of, startWith, switchMap, timer } from 'rxjs';
 
 const search = (term: string) => { console.log('GET', term); return of('2 results for ' + term).pipe(delay(50)); };
 
@@ -119,7 +119,7 @@ export class App {
 
   protected readonly result = toSignal(
     merge(
-      this.term.valueChanges.pipe(debounce((text) => (text === '' ? EMPTY : timer(300)))),   // empty: immediately
+      this.term.valueChanges.pipe(debounce((text) => (text === '' ? of(0) : timer(300)))),   // empty: immediately
       this.now,                                                                               // Enter: immediately
     ).pipe(
       map((text) => text.trim()),
@@ -130,22 +130,25 @@ export class App {
     { requireSync: true },
   );
 }`,
-      output: `Search [] ready
+      output: `Search []
+ready
 → type "an" into "Search"
-Search [an] ready
+Search [an]
 → type "angular" into "Search"
-Search [angular] ready
+Search [angular]
 → press "Enter" in "Search"
 console: GET angular
+2 results for angular
 → wait 300 ms
-Search [angular] 2 results for angular
+(no change)
 → type "" into "Search"
-Search [] type at least 2 letters`,
+Search []
+type at least 2 letters`,
       runnable: true,
       steps: [
         '"an" is never searched for, since the next input came within 300 ms.',
         'Enter searches immediately. The delayed value afterwards is the same and is dropped by `distinctUntilChanged`.',
-        'With an empty field, there is no waiting: `EMPTY` ends at once, and `debounce` then passes on the value.',
+        'With an empty field, there is no waiting: `of(0)` emits at once, and `debounce` passes on the value. `EMPTY` would not work, because `debounce` drops a value whose duration ends without emitting.',
         '`switchMap` remains necessary, because answers can overtake each other even with a pause.',
       ],
     },

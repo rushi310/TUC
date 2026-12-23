@@ -71,11 +71,10 @@ export class TaskItem { readonly task = input.required<Task>(); readonly toggled
 })
 export class App { protected readonly store = inject(TaskStore); }                   // connection`,
       output: `0 of 2
-[Plan]
-[Build]
+[Plan] [Build]
 → click "Plan"
 1 of 2
-[Plan (done)]`,
+[Plan (done)] [Build]`,
       runnable: true,
       steps: [
         'Data flow downwards through inputs, events upwards through outputs.',
@@ -101,7 +100,7 @@ const handle = (req: HttpRequest<unknown>) => {
   console.log(req.method, req.urlWithParams);
   if (req.method === 'POST') data = data.map((o) => (req.url.includes(\`/\${o.id}/\`) ? { ...o, paid: true } : o));
   const open = req.params.get('open') === 'true';
-  return of(new HttpResponse({ body: req.method === 'GET' ? data.filter((o) => !open || !o.paid) : null })).pipe(delay(50));
+  return of(new HttpResponse({ body: req.method === 'GET' ? data.filter((o) => !open || !o.paid) : null })).pipe(delay(300));
 };
 
 @Service({ autoProvided: false })
@@ -155,19 +154,20 @@ export const appConfig: ApplicationConfig = {
       output: `console: GET /api/orders?open=false
 [Show open]
 loading
-→ wait 50 ms
+→ wait 300 ms
 Asha [Pay]
 Ben paid
 → click "Pay"
 console: POST /api/orders/1/payment
-→ wait 50 ms
+→ wait 300 ms
 console: GET /api/orders?open=false
-→ wait 50 ms
+→ wait 300 ms
 Asha paid
 → click "Show open"
 console: GET /api/orders?open=true
 [Show all]
-→ wait 50 ms
+loading
+→ wait 300 ms
 nothing open`,
       runnable: true,
       steps: [

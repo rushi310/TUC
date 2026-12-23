@@ -61,6 +61,7 @@ export class App {
       output: `[Without] [With]
 empty
 → click "Without"
+(no change)
 → wait 100 ms
 (no change)
 → click "With"
@@ -111,7 +112,7 @@ console: before false
 console: after true
 → click "Edit modern"
 console: focused n
-Name []`,
+[Edit] [Edit modern] Name []`,
       runnable: true,
       steps: [
         'After setting the signal, the DOM is still old. `detectChanges()` updates it immediately.',
@@ -154,14 +155,14 @@ export class App {
   protected readonly show = signal(false);
   protected report(): void { console.log('few checks:', Object.values(counts).every((n) => n < 8)); }
 }`,
-      output: `[Start]
-[Report]
+      output: `[Start] [Report]
 → click "Start"
-detached
+[Start]
 sampled 0
+[Report]
 → wait 1000 ms
 detached 100
-sampled 80
+sampled 100
 → click "Report"
 console: few checks: true`,
       runnable: true,
@@ -169,7 +170,7 @@ console: few checks: true`,
         '100 values lead to only a few checks in both cases.',
         'With `detach()`, the component itself is responsible for every update, and forgetting one means outdated data.',
         'The second variant limits the stream before it reaches the signal. It is shorter and needs no access to the view.',
-        'The sampled value ends at 80, because `auditTime` loses the value held back when the source ends. This must be considered if the final value matters.',
+        'When the source ends, `auditTime` still delivers the value it holds back, so the sampled value also reaches 100. The detached component shows nothing until its first own check at 200 ms.',
       ],
     },
   ],

@@ -22,6 +22,15 @@ export const LESSON: Lesson = {
     '`$lookup` runs the join inside the database in one aggregation, which suits reports, filtering or sorting on joined fields and large datasets; populate suits simple API reads and works with Mongoose documents.',
   ],
   syntax: [
+    {
+      title: 'populate',
+      level: 'beginner',
+      language: 'javascript',
+      code: `await Enrollment.find().populate('student')
+await Enrollment.find().populate('student', 'name email')            // selected fields
+await Enrollment.find().populate({ path: 'course', match: { active: true }, select: 'title' })
+await Enrollment.find().populate('student').populate('course')`,
+    },
   ],
   examples: [
     {

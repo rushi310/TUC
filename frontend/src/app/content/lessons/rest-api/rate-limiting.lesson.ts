@@ -23,6 +23,16 @@ export const LESSON: Lesson = {
     'Apply stricter limits to expensive or sensitive endpoints: login, password reset, OTP verification, search and exports.',
   ],
   syntax: [
+    {
+      title: 'Limit headers',
+      level: 'beginner',
+      language: 'text',
+      code: `HTTP/1.1 429 Too Many Requests
+Retry-After: 30
+RateLimit-Limit: 100
+RateLimit-Remaining: 0
+RateLimit-Reset: 30`,
+    },
   ],
   examples: [
     {
@@ -204,7 +214,7 @@ t=10 A: 200 remaining=2`,
     'Use a shared store when running several instances.',
   ],
   interview: [
-    { level: 'beginner', question: 'Why do APIs need rate limiting?', answer: 'To keep one client from exhausting shared capacity, to cap infrastructure costs, and to slow brute-force, credential stuffing, scraping and enumeration attacks.' },
+    { level: 'beginner', question: 'What problems does rate limiting solve for a REST API?', answer: 'To keep one client from exhausting shared capacity, to cap infrastructure costs, and to slow brute-force, credential stuffing, scraping and enumeration attacks.' },
     { level: 'beginner', question: 'Compare fixed window, sliding window and token bucket algorithms.', answer: 'Fixed windows are cheap but allow bursts at boundaries; sliding windows track the true recent rate; token buckets allow controlled bursts up to a capacity while enforcing an average refill rate.' },
     { level: 'intermediate', question: 'What should a rate-limited response look like?', answer: 'Status 429 Too Many Requests with a Retry-After header and a consistent error body, and ideally RateLimit headers on every response so clients can slow down before hitting the limit.' },
     { level: 'intermediate', question: 'How do you rate-limit across several API instances?', answer: 'Store counters or buckets in a shared, fast store such as Redis with atomic operations and expiring keys, or enforce limits at an API gateway in front of all instances.' },

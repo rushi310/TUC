@@ -189,8 +189,8 @@ Child`,
   ],
   quiz: [
     { question: 'What decides which overridden version runs?', options: ['The type of the variable', 'The actual object', 'The order in the file', 'The package'], answer: 1, explanation: 'The decision is made at run time.' },
-    { question: 'Which of these can be overridden?', options: ['A static method', 'A private method', 'A protected method', 'A constructor'], answer: 2, explanation: 'The others cannot.' },
-    { question: 'What does the compiler report if @Override is written but nothing is overridden?', options: ['Nothing', 'A warning when running', 'An error', 'It removes the annotation'], answer: 2, explanation: 'This is its purpose.' },
+    { question: 'Which of these can be overridden?', options: ['A static method', 'A private method', 'A protected method', 'A constructor'], answer: 2, explanation: 'Private, static and final methods cannot be overridden; a protected method can be overridden in a subclass.' },
+    { question: 'What does the compiler report if @Override is written but nothing is overridden?', options: ['Nothing', 'A warning when running', 'An error', 'It removes the annotation'], answer: 2, explanation: '`@Override` exists so the compiler reports an error when a method does not actually override anything.' },
   ],
   diagrams: [],
 };

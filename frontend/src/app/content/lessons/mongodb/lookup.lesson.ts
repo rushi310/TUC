@@ -22,6 +22,18 @@ export const LESSON: Lesson = {
     'The `from` collection must be in the same database; joining into sharded collections is supported since MongoDB 5.1.',
   ],
   syntax: [
+    {
+      title: '$lookup forms',
+      level: 'beginner',
+      language: 'text',
+      code: `{ $lookup: { from: 'courses', localField: 'courseId', foreignField: '_id', as: 'course' } }
+{ $lookup: {
+  from: 'payments',
+  let: { sid: '$_id' },
+  pipeline: [{ $match: { $expr: { $eq: ['$studentId', '$sid'] } } }, { $limit: 5 }],
+  as: 'recentPayments',
+} }`,
+    },
   ],
   examples: [
     {
@@ -147,7 +159,7 @@ db.students.aggregate([
     { level: 'advanced', title: 'Tune', task: 'Compare explain output with and without the foreign field index.', expected: 'Difference documented.' },
   ],
   quiz: [
-    { question: 'What does $lookup add to each document?', options: ['One object', 'An array of matches', 'A count'], answer: 1, explanation: 'Results are arrays.' },
+    { question: 'What does $lookup add to each document?', options: ['One object', 'An array of matches', 'A count'], answer: 1, explanation: '$lookup always adds an array field with all matching documents, which is empty when nothing matches.' },
     { question: 'What kind of join is $lookup?', options: ['Inner join', 'Left outer join', 'Cross join'], answer: 1, explanation: 'Unmatched documents get [].' },
     { question: 'Which field should be indexed for an equality $lookup?', options: ['localField', 'foreignField', 'as'], answer: 1, explanation: 'The joined collection is searched by foreignField.' },
   ],

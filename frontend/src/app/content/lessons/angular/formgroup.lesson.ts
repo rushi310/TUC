@@ -83,12 +83,11 @@ export class App {
 }`,
       output: `Name []
 Address
-Street []
-City []
+Street [] City []
 [Show value]
 Address incomplete, form incomplete
 → type "Pune" into "City"
-City [Pune]
+Street [] City [Pune]
 Address complete, form incomplete
 → type "Asha" into "Name"
 Name [Asha]
@@ -151,18 +150,15 @@ export class App {
   protected copy(): void { this.form.controls.billing.setValue(this.form.controls.delivery.getRawValue()); }
 }`,
       output: `Delivery
-Delivery street []
-Delivery city [Pune]
+Delivery street [] Delivery city [Pune]
 Billing
-Billing street []
-Billing city []
+Billing street [] Billing city []
 [Use delivery address]
 not ready
 → type "Station Road 5" into "Delivery street"
-Delivery street [Station Road 5]
+Delivery street [Station Road 5] Delivery city [Pune]
 → click "Use delivery address"
-Billing street [Station Road 5]
-Billing city [Pune]
+Billing street [Station Road 5] Billing city [Pune]
 ready`,
       runnable: true,
       steps: [
@@ -227,13 +223,13 @@ Interests
 CSS [ ]
 [Add topic] [Show]
 → click "Company"
-VAT []
+Name [] VAT []
 → type "IN123" into "VAT"
-VAT [IN123]
+Name [] VAT [IN123]
 → click "Add topic"
-Angular [ ]
+CSS [ ] Angular [ ]
 → click "Angular"
-Angular [x]
+CSS [ ] Angular [x]
 → click "Show"
 console: {"name":"","vat":"IN123"} interests: Angular`,
       runnable: true,

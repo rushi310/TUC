@@ -203,7 +203,7 @@ StudentApiIT > createThenReadThenDuplicate() PASSED`,
     { level: 'advanced', title: 'Integration', task: 'Write a Testcontainers @SpringBootTest for the create-read-duplicate journey.', expected: 'It passes against real MySQL.' },
   ],
   quiz: [
-    { question: 'Which annotation loads only the MVC layer?', options: ['@SpringBootTest', '@WebMvcTest', '@DataJpaTest'], answer: 1, explanation: 'It is the web slice.' },
+    { question: 'Which annotation loads only the MVC layer?', options: ['@SpringBootTest', '@WebMvcTest', '@DataJpaTest'], answer: 1, explanation: '`@WebMvcTest` loads only the web layer, such as controllers, filters and advice, so tests start fast.' },
     { question: 'What does @ServiceConnection do?', options: ['Starts Docker', 'Wires the datasource to the container', 'Mocks the database'], answer: 1, explanation: 'Boot reads the container\'s connection details.' },
     { question: 'Which test type should cover most business rules?', options: ['Full integration tests', 'Plain unit tests', 'Manual tests'], answer: 1, explanation: 'They are fast and focused.' },
   ],

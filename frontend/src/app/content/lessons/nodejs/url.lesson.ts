@@ -167,7 +167,7 @@ fetch https://images.tuc.dev@evil.com/x -> null`,
     { level: 'advanced', title: 'Guard', task: 'Implement safeReturnTo and test ten attack strings.', expected: 'All unsafe ones return /.' },
   ],
   quiz: [
-    { question: 'Which class parses URLs in modern Node?', options: ['url.parse', 'URL', 'QueryString'], answer: 1, explanation: 'WHATWG URL.' },
+    { question: 'Which class parses URLs in modern Node?', options: ['url.parse', 'URL', 'QueryString'], answer: 1, explanation: 'Modern Node uses the WHATWG `URL` class, the same API as browsers; `url.parse` is legacy.' },
     { question: 'How is a space encoded by URLSearchParams?', options: ['%20', '+', '_'], answer: 1, explanation: 'Form encoding uses +.' },
     { question: 'What does //evil.com as a redirect target do?', options: ['Stays on site', 'Goes to evil.com', 'Errors'], answer: 1, explanation: 'Protocol-relative URL.' },
   ],

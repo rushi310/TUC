@@ -118,7 +118,7 @@ worker 3 died (code 1), restart limit reached`,
       language: 'javascript',
       filename: 'balancing.js',
       code: `// Requests with different costs (ms), arriving in this order
-const requests = [50, 400, 50, 50, 400, 50, 50, 50];
+const requests = [50, 400, 50, 400, 50, 50, 50, 50];
 
 function roundRobin(workers) {
   const busy = Array(workers).fill(0);
@@ -140,7 +140,7 @@ for (const [name, fn] of [['round-robin', roundRobin], ['least-loaded', leastLoa
   console.log(name.padEnd(12), 'work per worker:', busy.join(' / '), '| slowest finishes at', Math.max(...busy), 'ms');
 }`,
       output: `round-robin  work per worker: 200 / 900 | slowest finishes at 900 ms
-least-loaded work per worker: 600 / 500 | slowest finishes at 600 ms`,
+least-loaded work per worker: 550 / 550 | slowest finishes at 550 ms`,
       runnable: true,
       steps: [
         'Round-robin, the default in Node\'s cluster module on Linux and macOS, ignores request cost, so the expensive requests here all land on the same worker.',

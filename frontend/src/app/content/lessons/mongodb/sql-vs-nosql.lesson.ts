@@ -23,6 +23,18 @@ export const LESSON: Lesson = {
     'Choose relational for heavily relational data with many ad-hoc joins and strict constraints (accounting, inventory); choose documents for hierarchical, evolving data read as a unit (catalogues, user profiles, content).',
   ],
   syntax: [
+    {
+      title: 'SQL and MongoDB side by side',
+      level: 'beginner',
+      language: 'text',
+      code: `SQL                                   MongoDB
+CREATE TABLE students (...)           (collection created on first insert)
+INSERT INTO students VALUES (...)     db.students.insertOne({ ... })
+SELECT * FROM students WHERE age > 20 db.students.find({ age: { $gt: 20 } })
+UPDATE students SET age = 21 WHERE …  db.students.updateOne({ … }, { $set: { age: 21 } })
+DELETE FROM students WHERE …          db.students.deleteOne({ … })
+JOIN                                  $lookup (or embed the data)`,
+    },
   ],
   examples: [
     {

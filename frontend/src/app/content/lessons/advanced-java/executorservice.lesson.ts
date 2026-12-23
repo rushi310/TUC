@@ -234,7 +234,7 @@ runs: 3`,
   quiz: [
     { question: 'When does a pool with a full queue create additional threads?', options: ['Always', 'Only as long as maximumPoolSize has not been reached', 'Never', 'After 60 seconds'], answer: 1, explanation: 'After that, rejection follows.' },
     { question: 'What does future.get(1, SECONDS) do after the time has passed?', options: ['Returns null', 'Cancels the task', 'Throws TimeoutException, the task runs on', 'Waits further'], answer: 2, explanation: 'You have to cancel it yourself.' },
-    { question: 'What is the problem with Executors.newFixedThreadPool(4) under overload?', options: ['It creates too many threads', 'It rejects tasks', 'It ends itself', 'Its queue grows without limit'], answer: 3, explanation: 'Memory can run out.' },
+    { question: 'What is the problem with Executors.newFixedThreadPool(4) under overload?', options: ['It creates too many threads', 'It rejects tasks', 'It ends itself', 'Its queue grows without limit'], answer: 3, explanation: 'The fixed pool uses an unbounded LinkedBlockingQueue, so under overload tasks pile up until memory runs out.' },
   ],
   diagrams: ['java-threads'],
 };

@@ -22,6 +22,15 @@ export const LESSON: Lesson = {
     'Null vs absent: JSON.stringify drops undefined properties. In JSON Merge Patch (RFC 7396), a null value deletes a field and an absent field leaves it unchanged, so the two must not be conflated.',
   ],
   syntax: [
+    {
+      title: 'JSON values',
+      level: 'beginner',
+      language: 'javascript',
+      code: `const body = JSON.stringify({ name: 'Asha', age: 21, tags: ['node'], mentor: null, active: true })
+const data = JSON.parse(body)
+// types: string, number, boolean, null, array, object; no Date, undefined or functions
+JSON.stringify({ when: new Date(0) })            // '{"when":"1970-01-01T00:00:00.000Z"}'`,
+    },
   ],
   examples: [
     {

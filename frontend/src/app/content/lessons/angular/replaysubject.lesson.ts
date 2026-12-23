@@ -199,7 +199,7 @@ at 40 ms: 20 ms, 30 ms`,
     { level: 'advanced', title: 'Comparison table', task: 'Write a program that compares Subject, BehaviorSubject, ReplaySubject and AsyncSubject before and after the end.', expected: 'The output proves every cell of your table.' },
   ],
   quiz: [
-    { question: 'How many values does new ReplaySubject(3) deliver to a late subscriber after five sent values?', options: ['0', '1', '3', '5'], answer: 2, explanation: 'The last three.' },
+    { question: 'How many values does new ReplaySubject(3) deliver to a late subscriber after five sent values?', options: ['0', '1', '3', '5'], answer: 2, explanation: 'A ReplaySubject(3) buffers only the last three values and replays exactly those to a late subscriber.' },
     { question: 'What does a ReplaySubject not have?', options: ['next()', 'A start value', 'complete()', 'subscribe()'], answer: 1, explanation: 'Before the first `next()`, subscribers receive nothing.' },
     { question: 'What does new ReplaySubject() without arguments store?', options: ['Nothing', 'One value', '100 values', 'All values'], answer: 3, explanation: 'This can fill the memory, so set a limit.' },
   ],

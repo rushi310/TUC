@@ -74,15 +74,13 @@ export class App {
   });
   protected save(): void { console.log(this.form.valid, JSON.stringify(this.form.getRawValue())); }
 }`,
-      output: `Name [Asha]
-Age [18]
-[Save] [Reset]
+      output: `Name [Asha] Age [18] [Save] [Reset]
 → type "17" into "Age"
-Age [17]
+Name [Asha] Age [17] [Save] [Reset]
 → click "Save"
 console: false {"name":"Asha","age":17}
 → click "Reset"
-Age [18]
+Name [Asha] Age [18] [Save] [Reset]
 → click "Save"
 console: true {"name":"Asha","age":18}`,
       runnable: true,
@@ -176,11 +174,11 @@ const range = fb.nonNullable.group(
   { validators: [(group) => (group.value.from > group.value.to ? { range: true } : null)] },
 );
 console.log(range.status, JSON.stringify(range.errors));`,
-      output: `console: right: {"email":true}
-console: tags: {"tags":"css"}
-console: tags: {"tags":["css"]}
-console: null Asha
-console: INVALID {"range":true}`,
+      output: `right: {"email":true}
+tags: {"tags":"css"}
+tags: {"tags":["css"]}
+null Asha
+INVALID {"range":true}`,
       runnable: true,
       steps: [
         'The positions of the short notation are fixed: value, synchronous validators, asynchronous validators.',

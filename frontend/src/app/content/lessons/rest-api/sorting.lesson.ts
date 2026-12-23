@@ -22,6 +22,15 @@ export const LESSON: Lesson = {
     'Indexes should match the common sort order, for example a compound index on (level, minutes DESC, id), so the database avoids an in-memory sort.',
   ],
   syntax: [
+    {
+      title: 'Sort parameter',
+      level: 'beginner',
+      language: 'text',
+      code: `GET /courses?sort=fee                ascending
+GET /courses?sort=-fee               descending
+GET /courses?sort=-rating,title      several keys, in priority order
+Only allow-listed fields; add a unique tie-breaker such as id.`,
+    },
   ],
   examples: [
     {

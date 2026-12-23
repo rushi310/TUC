@@ -189,11 +189,13 @@ child -
 console: active sources 2
 child prices
 → click "Child"
+(no change)
 → click "Count"
 console: active sources 0
 → click "Leaky"
 leaky
 → click "Leaky"
+(no change)
 → click "Count"
 console: active sources 1`,
       runnable: true,

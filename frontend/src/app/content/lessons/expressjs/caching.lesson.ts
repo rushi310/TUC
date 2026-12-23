@@ -129,10 +129,10 @@ const server = app.listen(0, '127.0.0.1', async () => {
   const first = await fetch(\`\${base}/api/domains\`);
   const etag = first.headers.get('etag');
   console.log('first:', first.status, first.headers.get('cache-control'), 'etag is weak:', etag.startsWith('W/"'));
-  const again = await fetch(\`\${base}/api/domains\`, { headers: { 'If-None-Match': etag } });
+  const again = await fetch(\`\${base}/api/domains\`, { cache: 'no-cache', headers: { 'If-None-Match': etag } });
   console.log('revalidate:', again.status, 'body length:', (await again.text()).length);
   catalogue = { version: 2, domains: ['html', 'css', 'javascript', 'typescript'] };
-  const changed = await fetch(\`\${base}/api/domains\`, { headers: { 'If-None-Match': etag } });
+  const changed = await fetch(\`\${base}/api/domains\`, { cache: 'no-cache', headers: { 'If-None-Match': etag } });
   console.log('after change:', changed.status, (await changed.json()).version, 'new etag differs:', changed.headers.get('etag') !== etag);
   const priv = await fetch(\`\${base}/api/me/progress\`);
   console.log('private:', priv.status, priv.headers.get('cache-control'));
@@ -222,7 +222,7 @@ later call served from cache, queries still 1`,
     { level: 'beginner', question: 'Why is cache invalidation hard?', answer: 'One write can affect many cached results, such as lists, counts and detail views, and missing any of them leaves stale data, while race conditions between reads and writes can repopulate old values.' },
     { level: 'intermediate', question: 'How do ETags work in Express?', answer: 'Express hashes the response body into an ETag header; the client sends it back in If-None-Match, and if the body is unchanged Express responds with 304 Not Modified and no body.' },
     { level: 'intermediate', question: 'What is the difference between Cache-Control public, private and no-store?', answer: 'public allows browsers and shared caches such as CDNs to store the response, private allows only the user\'s browser, and no-store forbids storing it anywhere, which suits sensitive data.' },
-    { level: 'advanced', question: 'What is a cache stampede and how do you prevent it?', answer: 'When a popular key expires, many simultaneous requests miss and overload the database rebuilding it; prevent it with request coalescing, locks, early refresh before expiry and jittered TTLs.' },
+    { level: 'advanced', question: 'How do you protect an Express cache against a stampede when a hot key expires?', answer: 'When a popular key expires, many simultaneous requests miss and overload the database rebuilding it; prevent it with request coalescing, locks, early refresh before expiry and jittered TTLs.' },
     { level: 'scenario', question: 'After enabling caching, users see old course titles for 10 minutes. What do you fix?', answer: 'The update path is not invalidating the right keys; delete or update all keys that depend on the course after the database write, and add tests that a write followed by a read returns fresh data.' },
     { level: 'production', question: 'When should you not cache?', answer: 'Avoid caching data that changes on almost every request, must be strictly consistent like balances, is cheap to compute, or is user-specific in a shared cache without per-user keys.' },
   ],

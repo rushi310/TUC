@@ -22,6 +22,16 @@ export const LESSON: Lesson = {
     'Dependency direction: upper layers depend on lower ones through interfaces or injected objects, never the reverse; Spring wires this with constructor injection, and Express apps with factory functions that receive their dependencies.',
   ],
   syntax: [
+    {
+      title: 'Layers and their direction',
+      level: 'beginner',
+      language: 'text',
+      code: `routes        → map URL + method to a controller
+controllers   → parse and validate input, choose the status code
+services      → business rules and transactions
+repositories  → database queries only
+Dependencies point downward; lower layers never import upper ones.`,
+    },
   ],
   examples: [
     {

@@ -198,7 +198,7 @@ Variant 3: insert Playlist, insert Song (with playlist_id)`,
     'Name the foreign key column explicitly and create an index for it. PostgreSQL does not do this itself.',
   ],
   interview: [
-    { level: 'beginner', question: 'Which cardinalities does JPA know?', answer: '`@OneToOne`, `@OneToMany`, `@ManyToOne` and `@ManyToMany`.' },
+    { level: 'beginner', question: 'Which cardinalities does JPA know?', answer: 'Four: `@OneToOne`, `@OneToMany`, `@ManyToOne` and `@ManyToMany`, each of which can be unidirectional or bidirectional.' },
     { level: 'beginner', question: 'What is the owning side?', answer: 'The side whose state determines the foreign key. It has the `@JoinColumn` or `@JoinTable`; the other side refers to it with `mappedBy`.' },
     { level: 'intermediate', question: 'What does `mappedBy` do?', answer: 'It states that this relationship is already described by the named field on the other side. There is therefore no second foreign key and no additional table.' },
     { level: 'intermediate', question: 'What happens if you only change the inverse side?', answer: 'In memory, the object is in the list, but Hibernate writes no foreign key. After reloading, the relationship is missing.' },

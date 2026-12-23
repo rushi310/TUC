@@ -206,7 +206,7 @@ unknown block`,
     { level: 'advanced', title: 'Block system', task: 'Build a page whose structure comes from data, with a fixed table of components.', expected: 'Unknown names lead to a hint and not to an error.' },
   ],
   quiz: [
-    { question: 'When are templates translated with AOT?', options: ['On the first click', 'During the build', 'When starting in the browser', 'On the server for each request'], answer: 1, explanation: 'Ahead of time.' },
+    { question: 'When are templates translated with AOT?', options: ['On the first click', 'During the build', 'When starting in the browser', 'On the server for each request'], answer: 1, explanation: 'With ahead-of-time compilation, templates are compiled to JavaScript during the build, not in the browser.' },
     { question: 'What would JIT in the browser require?', options: ['A faster server', 'Zone.js', 'The compiler in the bundle and unsafe-eval', 'Server-side rendering'], answer: 2, explanation: 'Both are avoided with AOT.' },
     { question: 'What does NG8001 mean?', options: ['A type error', 'An unknown element in the template', 'A missing provider', 'A network error'], answer: 1, explanation: 'Usually the import in `imports` is missing.' },
   ],

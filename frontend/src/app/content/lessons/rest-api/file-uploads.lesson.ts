@@ -22,6 +22,20 @@ export const LESSON: Lesson = {
     'Pre-signed URLs: the API signs a short-lived URL for one object key (for example with S3\'s getSignedUrl or an HMAC), the browser uploads straight to storage, and the API never streams the bytes itself.',
   ],
   syntax: [
+    {
+      title: 'Multipart upload',
+      level: 'beginner',
+      language: 'text',
+      code: `POST /api/v1/students/42/photo HTTP/1.1
+Content-Type: multipart/form-data; boundary=----x
+
+------x
+Content-Disposition: form-data; name="photo"; filename="asha.png"
+Content-Type: image/png
+
+<binary data>
+------x--`,
+    },
   ],
   examples: [
     {

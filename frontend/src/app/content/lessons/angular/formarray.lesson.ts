@@ -58,7 +58,7 @@ const phone = () => new FormControl('', { nonNullable: true });
         @for (control of phones.controls; track control; let i = $index) {
           <div>
             <label>Phone {{ i + 1 }} <input [formControlName]="i" /></label>
-            <button type="button" (click)="phones.removeAt(i)" [attr.aria-label]="'Remove phone ' + (i + 1)">Remove {{ i + 1 }}</button>
+            <button type="button" (click)="phones.removeAt(i)">Remove phone {{ i + 1 }}</button>
           </div>
         }
       </fieldset>
@@ -73,19 +73,19 @@ export class App {
   protected add(): void { this.phones.push(phone()); }
 }`,
       output: `Phone numbers
-Phone 1 [] [Remove 1]
+Phone 1 [] [Remove phone 1]
 [Add phone]
 → type "111" into "Phone 1"
-Phone 1 [111] [Remove 1]
+Phone 1 [111] [Remove phone 1]
 111
 → click "Add phone"
-Phone 2 [] [Remove 2]
+Phone 2 [] [Remove phone 2]
 111,
 → type "222" into "Phone 2"
-Phone 2 [222] [Remove 2]
+Phone 2 [222] [Remove phone 2]
 111, 222
-→ click "Remove 1"
-Phone 1 [222] [Remove 1]
+→ click "Remove phone 1"
+Phone 1 [222] [Remove phone 1]
 222`,
       runnable: true,
       steps: [
@@ -137,19 +137,17 @@ export class App {
   private readonly value = toSignal(this.items.valueChanges.pipe(startWith(null), map(() => this.items.getRawValue())), { requireSync: true });
   protected readonly total = computed(() => this.value().reduce((sum, item) => sum + item.price, 0));
 }`,
-      output: `Text 1 [Desk]
-Price 1 [200]
+      output: `Text 1 [Desk] Price 1 [200]
 [New item]
 Total 200, valid
 → click "New item"
-Text 2 []
-Price 2 [0]
+Text 2 [] Price 2 [0]
 Total 200, invalid
 → type "Lamp" into "Text 2"
-Text 2 [Lamp]
+Text 2 [Lamp] Price 2 [0]
 Total 200, valid
 → type "50" into "Price 2"
-Price 2 [50]
+Text 2 [Lamp] Price 2 [50]
 Total 250, valid`,
       runnable: true,
       steps: [

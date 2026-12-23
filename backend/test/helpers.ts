@@ -9,6 +9,15 @@ import { collections, ensureIndexes } from '../src/db.ts';
 /** Starts a throwaway mongod and an app wired to it. Call stop() in after(). */
 export async function startTestApp() {
   const mongo = await MongoMemoryServer.create();
+  try {
+    return await wire(mongo);
+  } catch (err) {
+    await mongo.stop(); // otherwise the open mongod keeps node --test waiting forever
+    throw err;
+  }
+}
+
+async function wire(mongo: MongoMemoryServer) {
   const client = await MongoClient.connect(mongo.getUri());
   const db = client.db('tuc_test');
   await ensureIndexes(collections(db));
@@ -18,7 +27,7 @@ export async function startTestApp() {
     JWT_ACCESS_SECRET: 'test-secret-test-secret-test-secret-0123456789',
     COOKIE_SECURE: 'false',
     RATE_LIMIT_ENABLED: 'false',
-    SCRYPT_N: '1024',
+    SCRYPT_N: '16384', // lowest value config.ts accepts
   });
   const catalog = loadCatalog();
   const app = createApp({ config, db, catalog, logger: { info() {}, warn() {}, error() {} } as never });

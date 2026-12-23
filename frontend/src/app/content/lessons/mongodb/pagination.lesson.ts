@@ -23,6 +23,15 @@ export const LESSON: Lesson = {
     'APIs usually return an opaque `nextCursor` (for example base64url-encoded last values) and `hasMore`, fetching `limit + 1` documents to know whether another page exists.',
   ],
   syntax: [
+    {
+      title: 'skip and limit',
+      level: 'beginner',
+      language: 'javascript',
+      code: `const page = 3, limit = 10
+db.students.find(filter).sort({ _id: 1 }).skip((page - 1) * limit).limit(limit)
+db.students.countDocuments(filter)                    // total for page count
+db.students.find({ _id: { $gt: lastSeenId } }).sort({ _id: 1 }).limit(limit)   // range-based`,
+    },
   ],
   examples: [
     {

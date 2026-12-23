@@ -139,7 +139,7 @@ public class NestedPatterns {
         return switch (o) {
             case Line(Point(var x1, var y1), Point(var x2, var y2)) when x1 == x2 && y1 == y2 -> "point";
             case Line(Point(var x1, var y1), Point(var x2, var y2)) when y1 == y2 -> "horizontal, length " + Math.abs(x2 - x1);
-            case Line(Point from, Point to) -> "other, from " + from.x();
+            case Line(Point(var x1, var y1), Point to) -> "other, from " + x1;      // Point from would also match null
             default -> "no line";
         };
     }
@@ -166,7 +166,7 @@ true false`,
       runnable: true,
       steps: [
         'The structure of the data can be seen in the pattern.',
-        '`Line(null, ...)` does not match `Line(Point(...), ...)`, since a nested record pattern does not match `null`. It falls into `default`. A type pattern nested in a record would match `null` only if it covers the component type completely, as with `Line(Point from, Point to)`.',
+        '`Line(null, ...)` does not match `Line(Point(...), ...)`, since a nested record pattern does not match `null`. It falls into `default`. A type pattern nested in a record would match `null` if it covers the component type completely: `Line(Point from, Point to)` would accept `Line(null, ...)` and `from.x()` would throw, which is why the third case deconstructs `from` as well.',
         'Combining two values in a record allows deciding by both.',
       ],
     },

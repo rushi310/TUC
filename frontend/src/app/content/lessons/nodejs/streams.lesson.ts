@@ -189,7 +189,7 @@ buffered at end: 0`,
     { level: 'advanced', title: 'Export', task: 'Stream 100,000 generated rows as CSV to an HTTP response.', expected: 'Memory stays bounded.' },
   ],
   quiz: [
-    { question: 'What does write() returning false mean?', options: ['Write failed', 'The buffer is full, wait for drain', 'Stream closed'], answer: 1, explanation: 'Backpressure signal.' },
+    { question: 'What does write() returning false mean?', options: ['Write failed', 'The buffer is full, wait for drain', 'Stream closed'], answer: 1, explanation: '`false` signals backpressure: stop writing until the stream emits `drain`.' },
     { question: 'Which stream type is gzip?', options: ['Readable', 'Writable', 'Transform'], answer: 2, explanation: 'It modifies passing data.' },
     { question: 'Why prefer pipeline over pipe?', options: ['Speed', 'It propagates errors and cleans up', 'Shorter syntax'], answer: 1, explanation: 'pipe leaks on errors.' },
   ],

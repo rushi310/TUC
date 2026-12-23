@@ -10,12 +10,13 @@
  *   → click "Add"              a button, link, label or summary, found by its text or aria-label
  *   → type "css" into "Search" a text field, found by its label, aria-label or placeholder
  *   → choose "Java" in "Topic" an option of a select
- *   → press "Enter" in "Name"  a key
+ *   → press "Enter" in "Name"  a key in a field or button; Enter in a single-line field also submits its form, as in a browser
  *   → leave "Name"             moves focus out of the field
  *   → wait 300 ms
  *   → go back                  browser history
  * Time is simulated: timers, animation frames and dates use a virtual clock, so results do not depend on the speed
- * of the computer. Each action takes 50 ms, and "wait" takes the stated time.
+ * of the computer. Each action takes 50 ms, and "wait" takes the stated time. An example without a component runs
+ * until no timers are left, for at most one virtual minute.
  * In the transcript a button is [Text], a field is [value], a checkbox [x] or [ ].
  */
 import { build } from 'esbuild';
@@ -37,7 +38,7 @@ function textOf(root) {
     const { tagName } = node;
     if (tagName === 'BR') out += '\n';
     else if (tagName === 'IMG') out += `(image: ${node.alt})`;
-    else if (tagName === 'INPUT' && /^(checkbox|radio)$/.test(node.type)) out += node.checked ? '[x]' : '[ ]';
+    else if (tagName === 'INPUT' && /^(checkbox|radio)$/.test(node.type)) out += node.checked ? ' [x] ' : ' [ ] ';
     else if (tagName === 'INPUT' || tagName === 'TEXTAREA') out += ` [${node.value}] `;
     else if (tagName === 'SELECT') out += ` [${node.selectedOptions[0]?.textContent.trim() ?? ''}] `;
     else if (tagName === 'BUTTON') out += ` [${node.textContent.replace(/\s+/g, ' ').trim() || node.getAttribute('aria-label')}]${node.disabled ? ' (disabled)' : ''} `;
@@ -94,7 +95,7 @@ function virtualClock(window, onError) {
   const flush = async () => {
     for (let i = 0; i < 5; i++) await new Promise((done) => setImmediate(done));
   };
-  return async (duration) => {
+  const advance = async (duration) => {
     const end = now + duration;
     await new Promise((done) => setTimeout(done, 1));
     await flush();
@@ -114,6 +115,8 @@ function virtualClock(window, onError) {
     }
     now = end;
   };
+  advance.pending = () => timers.size > 0;
+  return advance;
 }
 
 function act(window, action, advance) {
@@ -148,8 +151,18 @@ function act(window, action, advance) {
     fire(el, 'Event', 'input');
     fire(el, 'Event', 'change');
   } else if ((m = /^press "(.+)" in "(.+)"$/.exec(action))) {
-    fire(field(m[2]), 'KeyboardEvent', 'keydown', { key: m[1] });
-    fire(field(m[2]), 'KeyboardEvent', 'keyup', { key: m[1] });
+    // Keys also go to buttons and tabs, as in arrow-key navigation between tabs.
+    const button = [...document.querySelectorAll('button, [role=button], [role=tab]')].find((b) => name(b) === m[2]);
+    const el = button ?? field(m[2]);
+    button?.focus();
+    const notCancelled = fire(el, 'KeyboardEvent', 'keydown', { key: m[1] });
+    // Implicit submission, which browsers perform and jsdom does not: Enter in a single-line field submits its form.
+    if (notCancelled && m[1] === 'Enter' && el.tagName === 'INPUT' && el.form) {
+      const submitter = el.form.querySelector('button:not([type]), button[type=submit], input[type=submit]');
+      if (submitter) submitter.click();
+      else if (el.form.querySelectorAll('input').length === 1) el.form.requestSubmit();
+    }
+    fire(el, 'KeyboardEvent', 'keyup', { key: m[1] });
   } else if ((m = /^leave "(.+)"$/.exec(action))) {
     const el = field(m[1]);
     el.focus();
@@ -212,6 +225,8 @@ export async function runAngularExample(files, entry, expected, root) {
   const { window } = dom;
   Object.assign(window, { structuredClone, TextEncoder, TextDecoder });
   window.scrollTo = () => {};
+  // jsdom runs no CSS animations; with this, Angular still calls animate.enter/leave and waits for animationComplete.
+  window.Element.prototype.getAnimations = () => [];
   const advance = virtualClock(window, (e) => errors.push(String(e?.stack ?? e)));
   try {
     window.eval(outputFiles[0].text);
@@ -229,12 +244,14 @@ export async function runAngularExample(files, entry, expected, root) {
       transcript.push(`→ ${action}`);
       const length = transcript.length;
       await act(window, action, advance);
-      await settle();
+      if (!/^wait /.test(action)) await settle(); // a wait takes exactly the stated time
       const now = app ? textOf(window.document.body) : [];
       transcript.push(...added(page, now));
       if (transcript.length === length) transcript.push('(no change)');
       page = now;
     }
+    // A script without a component ends when its timers have run, as it would in Node (at most one virtual minute).
+    if (!app) for (let t = 0; t < 60_000 && advance.pending(); t += 100) await advance(100);
     recording = false; // what happens during shutdown is not part of the example
     app?.destroy();
   } catch (e) {

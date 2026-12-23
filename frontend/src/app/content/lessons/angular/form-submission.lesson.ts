@@ -86,20 +86,20 @@ export class App {
     this.form.reset();
   }
 }`,
-      output: `Name []
-Message []
-[Send]
+      output: `Name [] Message [] [Send]
 → click "Send"
+Name []
 Name is required
+Message []
 Message is required
+[Send]
 → type "Asha" into "Name"
-Name [Asha]
+Name [Asha] Message []
 → type "Hello" into "Message"
-Message [Hello]
+Name [Asha] Message [Hello] [Send]
 → press "Enter" in "Message"
 console: sent {"name":"Asha","message":"Hello"}
-Name []
-Message []`,
+Name [] Message [] [Send]`,
       runnable: true,
       steps: [
         'At the beginning, no errors are shown, since nothing has been touched.',
@@ -178,31 +178,31 @@ export class App {
     this.problem.set('Sending failed. Your input has been kept. Please try again.');
   }
 }`,
-      output: `E-mail []
-[Register]
+      output: `E-mail [] [Register]
 → type "asha@example.com" into "E-mail"
-E-mail [asha@example.com]
+E-mail [asha@example.com] [Register]
 → click "Register"
 console: POST asha@example.com
-[Sending]
+E-mail [asha@example.com] [Sending]
 → click "Sending"
 (no change)
 → wait 200 ms
-[Register]
+E-mail [asha@example.com] [Register]
 Sending failed. Your input has been kept. Please try again.
 → click "Register"
 console: POST asha@example.com
-[Sending]
+E-mail [asha@example.com] [Sending]
 → wait 200 ms
+E-mail [asha@example.com]
 Already registered
 [Register]
 → type "ravi@example.com" into "E-mail"
-E-mail [ravi@example.com]
+E-mail [ravi@example.com] [Register]
 → click "Register"
 console: POST ravi@example.com
-[Sending]
+E-mail [ravi@example.com] [Sending]
 → wait 200 ms
-[Register]
+E-mail [ravi@example.com] [Register]
 Please confirm the e-mail we sent you`,
       runnable: true,
       steps: [
@@ -242,7 +242,6 @@ export class OrderApi {
       <button type="submit">Order</button>
     </form>
     <p role="status">{{ message() }}</p>
-    @for (error of f().errors(); track $index) { <p role="alert">{{ error.message }}</p> }
   \`,
 })
 export class App {
@@ -259,7 +258,8 @@ export class App {
           this.key = crypto.randomUUID();                         // the next order is a new one
           return undefined;
         } catch {
-          return { kind: 'network', message: 'No answer. You can safely try again.' };
+          this.message.set('No answer. You can safely try again.');   // not a form error: see the last step
+          return undefined;
         }
       },
     },
@@ -268,8 +268,7 @@ export class App {
   /** The same without a click, for example from a keyboard shortcut. */
   order(): Promise<boolean> { return submit(this.f); }
 }`,
-      output: `Quantity [1]
-[Order]
+      output: `Quantity [1] [Order]
 → click "Order"
 console: server has 1 order(s)
 No answer. You can safely try again.
@@ -285,7 +284,7 @@ Order number 2`,
         'With the same key, the server recognises the repetition and returns the first order.',
         'Only after success is a new key created.',
         'A disabled button does not solve this problem, since it only prevents fast double clicks.',
-        'The general error is at the form itself, because the returned object names no field.',
+        'A lost answer is not a validation error. Returned from the action, it would mark the form invalid, and `submit` would refuse the next attempt until the value changes. So it goes into the status message.',
       ],
     },
   ],

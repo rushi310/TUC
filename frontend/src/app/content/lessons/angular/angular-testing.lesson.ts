@@ -239,7 +239,7 @@ describe('Checkout', () => {
     { level: 'advanced', title: 'Test concept', task: 'Write a one-page concept for a shop: what is tested at which level?', expected: 'The most important risks are assigned to a level.' },
   ],
   quiz: [
-    { question: 'Which runner do new Angular projects use?', options: ['Karma', 'Protractor', 'Vitest', 'Mocha'], answer: 2, explanation: 'Since version 21.' },
+    { question: 'Which runner do new Angular projects use?', options: ['Karma', 'Protractor', 'Vitest', 'Mocha'], answer: 2, explanation: 'Since Angular 21, new projects are generated with Vitest as the unit test runner instead of Karma.' },
     { question: 'What should a component test check?', options: ['Private fields', 'Visible behaviour', 'The number of lines', 'The names of the methods'], answer: 1, explanation: 'This is what users notice.' },
     { question: 'What does 100 % coverage prove?', options: ['That there are no errors', 'That the tests are good', 'That every line was executed', 'That users are satisfied'], answer: 2, explanation: 'Not that the results were checked.' },
   ],

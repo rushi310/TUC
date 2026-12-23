@@ -97,6 +97,8 @@ export interface CodeExample {
   output?: string;
   /** Executed by `npm run check:examples`, which fails if stdout differs from `output`. */
   runnable?: boolean;
+  /** Exit code a runnable Node example ends with on purpose, such as a test runner reporting a failure. Default 0. */
+  exitCode?: number;
   /** Step-by-step execution explanation. */
   steps?: string[];
 }

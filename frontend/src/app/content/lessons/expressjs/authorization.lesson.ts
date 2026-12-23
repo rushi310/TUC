@@ -28,7 +28,7 @@ export const LESSON: Lesson = {
       level: 'intermediate',
       language: 'javascript',
       code: `// risky: load by id, then remember to compare
-const note = await Note.findById(req.params.id);
+const anyonesNote = await Note.findById(req.params.id);
 
 // safe: ownership is part of the query itself
 const note = await Note.findOne({ _id: req.params.id, ownerId: req.user.id });

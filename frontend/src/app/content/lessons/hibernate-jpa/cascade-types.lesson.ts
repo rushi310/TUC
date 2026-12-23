@@ -107,9 +107,9 @@ public class OrphanModel {
 }`,
       output: `NONE: parent deleted -> [foreign key violation]
   taken out of the relationship -> [UPDATE pen SET order_id = NULL]
-REMOVE: parent deleted -> [DELETE pen, DELETE book]
+REMOVE: parent deleted -> [DELETE pen, DELETE book, DELETE order]
   taken out of the relationship -> [UPDATE pen SET order_id = NULL]
-ORPHAN_REMOVAL: parent deleted -> [DELETE pen, DELETE book]
+ORPHAN_REMOVAL: parent deleted -> [DELETE pen, DELETE book, DELETE order]
   taken out of the relationship -> [DELETE pen]`,
       runnable: true,
       steps: [
@@ -179,7 +179,7 @@ right: [comment], [article 1, other comment, comment]`,
   ],
   interview: [
     { level: 'beginner', question: 'What is a cascade in JPA?', answer: 'The passing on of an operation such as `persist` or `remove` from an entity to its related entities.' },
-    { level: 'beginner', question: 'Which cascade types are there?', answer: '`PERSIST`, `MERGE`, `REMOVE`, `REFRESH`, `DETACH` and `ALL`.' },
+    { level: 'beginner', question: 'Which cascade types are there?', answer: '`PERSIST`, `MERGE`, `REMOVE`, `REFRESH`, `DETACH`, and `ALL`, which combines all of them.' },
     { level: 'intermediate', question: 'What is the difference between `CascadeType.REMOVE` and `orphanRemoval`?', answer: '`REMOVE` deletes children if the parent is deleted. `orphanRemoval` additionally deletes a child that is only taken out of the relationship.' },
     { level: 'intermediate', question: 'What does "object references an unsaved transient instance" mean?', answer: 'During the flush, a managed object refers to a new object that has not been saved. Either it is saved beforehand, or with a genuine parent-child relationship, a `PERSIST` cascade is set.' },
     { level: 'advanced', question: 'JPA cascade or `ON DELETE CASCADE`?', answer: 'The JPA cascade calls callbacks and keeps the context consistent, but costs one command per child. The database rule is fast and also applies outside the application. With large quantities, I use the latter and clear the context.' },

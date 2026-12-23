@@ -112,8 +112,8 @@ zip([interval(1).pipe(tap(() => stored++)), timer(40)]).subscribe(() => console.
 change -3
 0 ms ready
 20 ms set
-40 ms go
 stored before the first pair: about 40
+40 ms go
 50 ms x
 100 ms y`,
       runnable: true,

@@ -1,14 +1,16 @@
 import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { QuizQuestion } from '../../core/models/curriculum.models';
 import { ProgressService } from '../../core/services/progress.service';
+import { RichText } from '../text/rich-text';
 
 @Component({
   selector: 'app-quiz',
+  imports: [RichText],
   template: `
     <form (submit)="$event.preventDefault(); submit()" novalidate>
       @for (q of questions(); track $index; let qi = $index) {
         <fieldset class="question" [attr.aria-describedby]="submitted() ? 'q-' + id() + '-' + qi + '-fb' : null">
-          <legend><span class="num">{{ qi + 1 }}.</span> {{ q.question }}</legend>
+          <legend><span class="num">{{ qi + 1 }}.</span> <app-rich-text [value]="q.question" /></legend>
           <div class="options">
             @for (opt of q.options; track $index; let oi = $index) {
               <label
@@ -24,13 +26,13 @@ import { ProgressService } from '../../core/services/progress.service';
                   [disabled]="submitted()"
                   (change)="choose(qi, oi)"
                 />
-                <span>{{ opt }}</span>
+                <span><app-rich-text [value]="opt" /></span>
               </label>
             }
           </div>
           @if (submitted()) {
             <p class="feedback" [id]="'q-' + id() + '-' + qi + '-fb'" [class.ok]="answers()[qi] === q.answer">
-              <strong>{{ answers()[qi] === q.answer ? 'Correct.' : 'Not quite.' }}</strong> {{ q.explanation }}
+              <strong>{{ answers()[qi] === q.answer ? 'Correct.' : 'Not quite.' }}</strong> <app-rich-text [value]="q.explanation" />
             </p>
           }
         </fieldset>

@@ -54,23 +54,25 @@ export class App {
     console.log('URL:', this.sanitizer.sanitize(SecurityContext.URL, 'javascript:steal()'));
     console.log('good URL:', this.sanitizer.sanitize(SecurityContext.URL, 'https://example.com/a?b=1'));
     try { this.sanitizer.sanitize(SecurityContext.RESOURCE_URL, 'https://evil.example'); }
-    catch (error) { console.log('resource:', (error as Error).message.slice(0, 7)); }
+    catch (error) { console.log('resource:', (error as Error).message.split(':')[0]); }
   }
 }`,
       output: `<b>Hi</b><img src=x onerror="steal()">
 [Show]
 → click "Show"
+console: WARNING: sanitizing HTML stripped some content, see https://angular.dev/best-practices/security#preventing-cross-site-scripting-xss
 console: HTML: <b>Hi</b><img src="x">
+console: WARNING: sanitizing unsafe URL value javascript:steal() (see https://angular.dev/best-practices/security#preventing-cross-site-scripting-xss)
 console: URL: unsafe:javascript:steal()
 console: good URL: https://example.com/a?b=1
-console: resource: NG0904:`,
+console: resource: NG05201`,
       runnable: true,
       steps: [
         'In the interpolation, the text is displayed as text. Nothing of it is executed.',
         'In the HTML context, `<b>` is allowed, while the handler is removed.',
         'Angular makes `javascript:` addresses harmless.',
-        'For resource addresses, there is no cleaning, only yes or no.',
-        'In development mode, Angular additionally logs a warning about sanitised values.',
+        'For resource addresses, there is no cleaning, only yes or no: `sanitize` throws NG05201.',
+        'In development mode, Angular additionally logs a warning about sanitised values (the WARNING lines).',
       ],
     },
     {

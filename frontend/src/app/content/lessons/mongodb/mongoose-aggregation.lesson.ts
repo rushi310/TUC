@@ -22,6 +22,16 @@ export const LESSON: Lesson = {
     'Options: `.allowDiskUse(true)`, `.option({ maxTimeMS: 5000 })` and `.read(\'secondaryPreferred\')` for heavy reports.',
   ],
   syntax: [
+    {
+      title: 'Model.aggregate',
+      level: 'beginner',
+      language: 'javascript',
+      code: `const rows = await Order.aggregate([
+  { $match: { customer: new mongoose.Types.ObjectId(customerId) } },   // cast by hand
+  { $group: { _id: '$status', total: { $sum: '$amount' } } },
+])
+// rows are plain objects, not Mongoose documents`,
+    },
   ],
   examples: [
     {
@@ -165,8 +175,8 @@ studentLedger('abc').catch((err) => console.log(err.status, err.message));`,
   ],
   quiz: [
     { question: 'Does aggregate apply schema casting?', options: ['Yes', 'No', 'Only for dates'], answer: 1, explanation: 'Cast values yourself.' },
-    { question: 'What do aggregate results contain?', options: ['Documents', 'Plain objects', 'Models'], answer: 1, explanation: 'No document methods.' },
-    { question: 'How do you cast a valid id string?', options: ['String(id)', 'new mongoose.Types.ObjectId(id)', 'Number(id)'], answer: 1, explanation: 'Create an ObjectId.' },
+    { question: 'What do aggregate results contain?', options: ['Documents', 'Plain objects', 'Models'], answer: 1, explanation: 'Aggregation returns plain objects, not Mongoose documents, so there are no document methods or virtuals.' },
+    { question: 'How do you cast a valid id string?', options: ['String(id)', 'new mongoose.Types.ObjectId(id)', 'Number(id)'], answer: 1, explanation: 'Aggregation pipelines are not cast by Mongoose, so you must convert the id string with `new mongoose.Types.ObjectId(id)`.' },
   ],
   diagrams: [],
 };

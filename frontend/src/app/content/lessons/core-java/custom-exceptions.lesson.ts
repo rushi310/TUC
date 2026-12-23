@@ -220,7 +220,7 @@ public class StudentErrors {
   ],
   quiz: [
     { question: 'What makes a custom exception unchecked?', options: ['extends Exception', 'extends RuntimeException', 'The annotation @Unchecked', 'No constructor'], answer: 1, explanation: 'Everything below `RuntimeException` is unchecked.' },
-    { question: 'How should callers evaluate an exception?', options: ['By the text', 'By type, code or fields', 'By the length of the stack trace', 'By the line number'], answer: 1, explanation: 'Texts change.' },
+    { question: 'How should callers evaluate an exception?', options: ['By the text', 'By type, code or fields', 'By the length of the stack trace', 'By the line number'], answer: 1, explanation: 'Message texts can change or be translated, so callers should rely on the exception type, an error code or fields.' },
     { question: 'What does not belong in the message for users?', options: ['What they can do', 'An error number', 'Internal details such as table names', 'An understandable description'], answer: 2, explanation: 'They belong in the log.' },
   ],
   diagrams: [],

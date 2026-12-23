@@ -224,7 +224,7 @@ orders stored: 2`,
   ],
   interview: [
     { level: 'beginner', question: 'What does CRUD stand for and how does it map to HTTP?', answer: 'Create, Read, Update and Delete, mapped to POST for create, GET for read, PUT or PATCH for update and DELETE for delete on resource URLs such as /students and /students/:id.' },
-    { level: 'beginner', question: 'What is the difference between PUT and PATCH?', answer: 'PUT replaces the entire resource with the representation sent, clearing omitted fields; PATCH applies a partial modification, changing only the fields included in the request.' },
+    { level: 'beginner', question: 'How do PUT and PATCH differ in an Express CRUD API?', answer: 'PUT replaces the entire resource with the representation sent, clearing omitted fields; PATCH applies a partial modification, changing only the fields included in the request.' },
     { level: 'intermediate', question: 'Which HTTP methods are idempotent and why does it matter?', answer: 'GET, PUT, DELETE, HEAD and OPTIONS are idempotent, so clients and proxies can safely retry them; POST and usually PATCH are not, so retries can create duplicates unless the API adds idempotency keys.' },
     { level: 'intermediate', question: 'What status codes should CRUD endpoints return?', answer: '201 for create with Location, 200 for reads and updates returning the resource, 204 for delete, 404 when the id does not exist, 422 or 400 for invalid input and 409 for conflicts such as duplicates.' },
     { level: 'advanced', question: 'What is mass assignment and how do you prevent it?', answer: 'Copying a request body directly onto a stored object so clients can set fields like role, ownerId or price; prevent it by copying only an allowlist of editable fields after validation.' },

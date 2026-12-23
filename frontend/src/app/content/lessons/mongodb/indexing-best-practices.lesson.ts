@@ -23,6 +23,15 @@ export const LESSON: Lesson = {
     'Index builds in modern MongoDB do not block reads and writes for their whole duration, but they consume resources; build large indexes during quiet periods and monitor replication lag.',
   ],
   syntax: [
+    {
+      title: 'The ESR rule',
+      level: 'beginner',
+      language: 'text',
+      code: `Order compound index fields as  Equality  →  Sort  →  Range
+query:  { tenant: 't1', price: { $gte: 100 } }  sort: { createdAt: -1 }
+index:  { tenant: 1, createdAt: -1, price: 1 }
+check:  explain('executionStats') → IXSCAN, totalDocsExamined ≈ nReturned`,
+    },
   ],
   examples: [
     {

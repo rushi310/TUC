@@ -23,6 +23,16 @@ export const LESSON: Lesson = {
     'OIDC: request scope openid and receive an ID token (a JWT) containing sub, iss, aud, exp and nonce. Validate the signature with the provider\'s published JWKS keys, then the issuer, the audience, the expiry and the nonce. Access tokens are for APIs; ID tokens are for the client.',
   ],
   syntax: [
+    {
+      title: 'Authorization code flow with PKCE',
+      level: 'beginner',
+      language: 'text',
+      code: `1. GET  /authorize?response_type=code&client_id=..&redirect_uri=..
+          &scope=openid%20profile&state=..&code_challenge=..&code_challenge_method=S256
+2. ← redirect_uri?code=..&state=..
+3. POST /token  grant_type=authorization_code&code=..&code_verifier=..&redirect_uri=..
+4. ← { access_token, id_token, refresh_token, expires_in }`,
+    },
   ],
   examples: [
     {

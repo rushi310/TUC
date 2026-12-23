@@ -23,12 +23,25 @@ export const LESSON: Lesson = {
     'A single document cannot exceed 16 MB; large files go to GridFS or object storage, and unbounded arrays should become their own collection.',
   ],
   syntax: [
+    {
+      title: 'Document shape',
+      level: 'beginner',
+      language: 'javascript',
+      code: `db.courses.insertOne({
+  _id: ObjectId(),                // added automatically when omitted
+  title: 'Node.js Basics',        // string
+  fee: 4999,                      // number
+  tags: ['node', 'backend'],      // array
+  mentor: { name: 'Ravi' },       // embedded document
+  startsOn: new Date('2026-07-01'),
+})`,
+    },
   ],
   examples: [
     {
       title: 'Creating a database, a collection and documents',
       level: 'beginner',
-      language: 'javascript',
+      language: 'text',
       filename: 'hierarchy.mongosh.js',
       code: `use tuc
 db.students.insertMany([

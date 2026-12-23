@@ -185,7 +185,7 @@ in-flight requests finished, closing DB pool
     { level: 'advanced', title: 'Shutdown', task: 'Add graceful shutdown to an HTTP server and test it with a slow request.', expected: 'The request completes before exit.' },
   ],
   quiz: [
-    { question: 'Which is a programmer error?', options: ['Network timeout', 'Reading a property of undefined', 'File not found'], answer: 1, explanation: 'It is a bug.' },
+    { question: 'Which is a programmer error?', options: ['Network timeout', 'Reading a property of undefined', 'File not found'], answer: 1, explanation: 'Reading a property of undefined is a bug in the code; operational errors are expected failures like a lost network.' },
     { question: 'What happens on emit(\'error\') with no listener?', options: ['Nothing', 'It throws', 'It logs a warning'], answer: 1, explanation: 'Unlistened error events throw.' },
     { question: 'What does server.close() do?', options: ['Kills connections', 'Stops new connections and waits for active ones', 'Restarts the server'], answer: 1, explanation: 'It enables graceful shutdown.' },
   ],

@@ -184,7 +184,7 @@ async function readTail(file, bytes) {
   ],
   quiz: [
     { question: 'What does crlfDelay: Infinity do?', options: ['Skips lines', 'Treats \\r\\n as one line break', 'Delays reading'], answer: 1, explanation: 'Handles Windows endings.' },
-    { question: 'Why close a FileHandle in finally?', options: ['Speed', 'To release the descriptor even on errors', 'It is required syntax'], answer: 1, explanation: 'Prevents EMFILE.' },
+    { question: 'Why close a FileHandle in finally?', options: ['Speed', 'To release the descriptor even on errors', 'It is required syntax'], answer: 1, explanation: 'Closing in `finally` releases the file descriptor even when an error occurs, which prevents EMFILE errors.' },
     { question: 'Why is JSON-file storage risky for APIs?', options: ['Too slow to parse', 'Concurrent writes lose updates', 'JSON cannot store arrays'], answer: 1, explanation: 'Read-modify-write races.' },
   ],
   diagrams: [],

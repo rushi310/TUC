@@ -153,9 +153,7 @@ export class Child {
 export class App {}`,
       output: `console: check child
 plain 0, signal 0
-[Plain later]
-[Mark later]
-[Signal later]
+[Plain later] [Mark later] [Signal later]
 → click "Plain later"
 console: check child
 → wait 200 ms
@@ -220,7 +218,7 @@ plain 2, signal 1`,
     { level: 'advanced', title: 'Migration', task: 'Convert an `Eager` component with three plain fields to signals and remove the statement.', expected: 'All updates, including those from timers, work.' },
   ],
   quiz: [
-    { question: 'What is the default in Angular 22?', options: ['Eager', 'OnPush', 'Default', 'None'], answer: 1, explanation: 'Since version 22.' },
+    { question: 'What is the default in Angular 22?', options: ['Eager', 'OnPush', 'Default', 'None'], answer: 1, explanation: 'Angular 22 switched the default change detection strategy to OnPush.' },
     { question: 'What does not mark an OnPush component?', options: ['A click in its template', 'A signal read in the template', 'A changed property of the same input object', 'markForCheck()'], answer: 2, explanation: 'The reference remains the same.' },
     { question: 'What does Eager mean?', options: ['The view is checked whenever the walk reaches it', 'The view triggers runs itself', 'The view is never checked', 'The view is loaded first'], answer: 0, explanation: 'It is not skipped but does not trigger anything either.' },
   ],

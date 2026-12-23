@@ -23,6 +23,15 @@ export const LESSON: Lesson = {
     'Always clamp the page size to a maximum and default to a sensible value.',
   ],
   syntax: [
+    {
+      title: 'Pagination styles',
+      level: 'beginner',
+      language: 'text',
+      code: `offset:  GET /students?page=3&limit=20      → { items, page, limit, total }
+cursor:  GET /students?limit=20&after=eyJpZCI6NDJ9
+         → { items, nextCursor: "eyJpZCI6NjJ9" }
+headers: Link: </students?page=4&limit=20>; rel="next"`,
+    },
   ],
   examples: [
     {

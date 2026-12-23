@@ -22,6 +22,17 @@ export const LESSON: Lesson = {
     'Docs drift: generated docs, contract tests and CI checks that compare the running API with the specification keep documentation honest; Spectral lints style, and oasdiff detects breaking changes between versions.',
   ],
   syntax: [
+    {
+      title: 'What each endpoint needs',
+      level: 'beginner',
+      language: 'text',
+      code: `METHOD /path            summary
+Auth:                   none | Bearer token | role
+Parameters:             path, query, headers (type, required, example)
+Request body:           schema + example
+Responses:              2xx body, every 4xx/5xx with its meaning
+Example:                curl command and response`,
+    },
   ],
   examples: [
     {

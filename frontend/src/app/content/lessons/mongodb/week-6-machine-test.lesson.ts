@@ -50,7 +50,7 @@ module.exports = { revenueReport };`,
   examples: [
     {
       title: 'Fee rules as pure functions',
-      level: 'intermediate',
+      level: 'beginner',
       language: 'javascript',
       filename: 'fee-rules.js',
       code: `const batches = { B101: 12000, B102: 10000 };
@@ -148,7 +148,7 @@ POST /api/payments/6650.../screenshot (receipt.pdf) -> 422 {"error":"PNG or JPEG
     },
     {
       title: 'Integration test for the revenue report',
-      level: 'advanced',
+      level: 'intermediate',
       language: 'javascript',
       filename: 'reports.test.js',
       code: `const request = require('supertest');
@@ -221,7 +221,7 @@ Tests: 3 passed, 3 total`,
   ],
   quiz: [
     { question: 'How do you stop duplicate payment inserts?', options: ['A find before insert', 'A unique index on reference', 'A setTimeout'], answer: 1, explanation: 'The database enforces it.' },
-    { question: 'Where should confirmation emails be sent from?', options: ['Inside the request before saving', 'A queue after saving', 'The browser'], answer: 1, explanation: 'Queue after commit.' },
+    { question: 'Where should confirmation emails be sent from?', options: ['Inside the request before saving', 'A queue after saving', 'The browser'], answer: 1, explanation: 'Sending from a queue after the save commits means a failed email never rolls back or blocks the saved data.' },
     { question: 'Which option fixes monthly boundaries for India?', options: ['utc: false', 'timezone: \'Asia/Kolkata\'', 'locale: \'en-IN\''], answer: 1, explanation: 'Date operators take timezone.' },
   ],
   diagrams: [],

@@ -134,21 +134,18 @@ export class App {
     disabled(path.code, ({ valueOf }) => valueOf(path.quantity) < 10 ? 'Codes apply from 10 pieces' : false);
   });
 }`,
-      output: `Customer [Private]
-Quantity [1]
-Discount code []
+      output: `Customer [Private] Quantity [1] Discount code []
 Codes apply from 10 pieces
 valid: true
 → choose "Company" in "Customer"
-Customer [Company]
-VAT number []
+Customer [Company] VAT number [] Quantity [1] Discount code []
 valid: false
 VAT number is missing
 → type "DE123456" into "VAT number"
-VAT number [DE123456]
+Customer [Company] VAT number [DE123456] Quantity [1] Discount code []
 valid: true
 → type "12" into "Quantity"
-Quantity [12]`,
+Customer [Company] VAT number [DE123456] Quantity [12] Discount code []`,
       runnable: true,
       steps: [
         '`valueOf(path.customer)` reads another field. The rule is evaluated again as soon as this field changes.',
@@ -213,27 +210,29 @@ export class App {
     },
   });
 }`,
-      output: `E-mail []
-Password []
-[Create account]
+      output: `E-mail [] Password [] [Create account]
 → click "Create account"
+E-mail []
 E-mail is required
+Password []
 Password is required
+[Create account]
 → type "asha@example.com" into "E-mail"
-E-mail [asha@example.com]
+E-mail [asha@example.com] Password []
 → type "correct horse battery" into "Password"
-Password [correct horse battery]
+E-mail [asha@example.com] Password [correct horse battery] [Create account]
 → click "Create account"
-[Create account] (disabled)
+E-mail [asha@example.com] Password [correct horse battery] [Create account] (disabled)
 → wait 200 ms
+E-mail [asha@example.com]
 This e-mail is already used
-[Create account]
+Password [correct horse battery] [Create account]
 → type "ravi@example.com" into "E-mail"
-E-mail [ravi@example.com]
+E-mail [ravi@example.com] Password [correct horse battery] [Create account]
 → click "Create account"
-[Create account] (disabled)
+E-mail [ravi@example.com] Password [correct horse battery] [Create account] (disabled)
 → wait 200 ms
-[Create account]
+E-mail [ravi@example.com] Password [correct horse battery] [Create account]
 Account created`,
       runnable: true,
       steps: [

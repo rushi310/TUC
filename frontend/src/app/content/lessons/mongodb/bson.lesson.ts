@@ -23,6 +23,17 @@ export const LESSON: Lesson = {
     'Extended JSON (EJSON) writes BSON types as text: `{ "$oid": "..." }`, `{ "$date": "..." }`, `{ "$numberDecimal": "19.99" }`; mongoexport and Compass use it.',
   ],
   syntax: [
+    {
+      title: 'BSON types in mongosh',
+      level: 'beginner',
+      language: 'javascript',
+      code: `ObjectId('665f1c2e8a1b2c3d4e5f6789')
+ISODate('2026-07-01T00:00:00Z')
+NumberInt(42)            // 32-bit integer
+NumberLong('9007199254740993')
+NumberDecimal('19.99')   // Decimal128, exact
+BinData(0, 'aGVsbG8=')`,
+    },
   ],
   examples: [
     {
@@ -138,7 +149,7 @@ Extended JSON: {"price":{"$numberDecimal":"19.99"}}`,
   quiz: [
     { question: 'Which type suits money values?', options: ['Double', 'Decimal128', 'String'], answer: 1, explanation: 'Decimal128 stores exact decimals.' },
     { question: 'How is a BSON Date stored?', options: ['As a formatted string', 'As milliseconds since the Unix epoch in UTC', 'As separate fields'], answer: 1, explanation: 'Dates are 64-bit UTC milliseconds.' },
-    { question: 'How does Extended JSON write an ObjectId?', options: ['"ObjectId"', '{ "$oid": "..." }', 'A number'], answer: 1, explanation: 'EJSON uses $oid.' },
+    { question: 'How does Extended JSON write an ObjectId?', options: ['"ObjectId"', '{ "$oid": "..." }', 'A number'], answer: 1, explanation: 'Extended JSON writes an ObjectId as `{ "$oid": "..." }` so that its BSON type survives as JSON.' },
   ],
   diagrams: [],
 };

@@ -188,7 +188,7 @@ false [Person[name=Asha, age=30]]
     { level: 'advanced', title: 'Trap', task: 'Build a class whose objects get lost in a `HashSet`, and correct it.', expected: 'You explain it with a drawing of the places.' },
   ],
   quiz: [
-    { question: 'Which set keeps the order of insertion?', options: ['HashSet', 'TreeSet', 'LinkedHashSet', 'EnumSet'], answer: 2, explanation: '`TreeSet` sorts.' },
+    { question: 'Which set keeps the order of insertion?', options: ['HashSet', 'TreeSet', 'LinkedHashSet', 'EnumSet'], answer: 2, explanation: 'LinkedHashSet keeps insertion order, HashSet has no defined order, and TreeSet sorts its elements.' },
     { question: 'What does add return if the element is already present?', options: ['true', 'false', 'An exception', 'null'], answer: 1, explanation: 'The set remains unchanged.' },
     { question: 'What decides about equality in a TreeSet?', options: ['equals', 'hashCode', 'The comparison returns 0', 'The address'], answer: 2, explanation: 'Therefore the comparator must be complete.' },
   ],

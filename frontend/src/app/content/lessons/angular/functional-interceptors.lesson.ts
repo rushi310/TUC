@@ -200,11 +200,11 @@ export const appConfig: ApplicationConfig = {
 → click "Load"
 console: passed: token
 → click "Admin"
-[Load]
+(no change)
 → click "Load"
 console: passed: audit > token
 → click "Isolated"
-[Load]
+(no change)
 → click "Load"
 console: passed: own`,
       runnable: true,

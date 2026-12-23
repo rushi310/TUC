@@ -105,7 +105,7 @@ for (const bad of [{ name: 'X', email: 'nope', department: 'ops', salary: -1 }, 
   try { service.create(bad); } catch (e) { console.log(e.status, e.code, e.details ? e.details.map((d) => d.field).join(',') : e.message); }
 }`,
       output: `engineering by -salary     Meera Shah(120000), Asha Patil(95000) {"page":1,"limit":10,"total":2,"totalPages":1}
-search "ra"                Ravi Kumar(60000), Arjun Rao(55000) {"page":1,"limit":10,"total":2,"totalPages":1}
+search "ra"                Ravi Kumar(60000), Meera Shah(120000), Arjun Rao(55000) {"page":1,"limit":10,"total":3,"totalPages":1}
 page 2, limit 3, by name   Ravi Kumar(60000) {"page":2,"limit":3,"total":4,"totalPages":2}
 422 VALIDATION_FAILED name,email,department,salary
 409 DUPLICATE_EMAIL Email already exists`,

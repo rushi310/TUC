@@ -235,7 +235,7 @@ new 20`,
   ],
   quiz: [
     { question: 'Since which version are the blocks @if and @for available?', options: ['14', '15', '17', '22'], answer: 2, explanation: 'As a preview in 17, stable in 18.' },
-    { question: 'What is the default strategy in Angular 22?', options: ['Default', 'OnPush', 'Manual', 'Zone'], answer: 1, explanation: 'Since version 22.' },
+    { question: 'What is the default strategy in Angular 22?', options: ['Default', 'OnPush', 'Manual', 'Zone'], answer: 1, explanation: 'Angular 22 made OnPush the default change detection strategy, so components no longer need to set it explicitly.' },
     { question: 'How do you update from 14 to 22?', options: ['In one step', 'One main version after the other with ng update', 'By a new project only', 'Not at all possible'], answer: 1, explanation: 'Each step brings its own automatic conversions.' },
   ],
   diagrams: [],

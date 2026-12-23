@@ -196,7 +196,7 @@ public class BrokenCompare {
   ],
   quiz: [
     { question: 'Which interface does the class implement itself?', options: ['Comparator', 'Comparable', 'Collator', 'Iterable'], answer: 1, explanation: 'With the method `compareTo`.' },
-    { question: 'What does a negative result of compare(a, b) mean?', options: ['a and b are equal', 'a comes before b', 'b comes before a', 'An error'], answer: 1, explanation: '0 means equal.' },
+    { question: 'What does a negative result of compare(a, b) mean?', options: ['a and b are equal', 'a comes before b', 'b comes before a', 'An error'], answer: 1, explanation: 'A negative result puts a before b, zero means they are equal, and a positive result puts a after b.' },
     { question: 'What does thenComparing do?', options: ['Sorts a second time', 'Decides if the first criterion is equal', 'Reverses the order', 'Removes duplicates'], answer: 1, explanation: 'It is the second criterion.' },
   ],
   diagrams: [],

@@ -80,8 +80,10 @@ public class ByDepartment {
         new Employee("Dev", "HR", 4000), new Employee("Esha", "Sales", 5200));
 
     public static void main(String[] args) {
-        System.out.println(ALL.stream().collect(Collectors.groupingBy(Employee::department, TreeMap::new, Collectors.mapping(Employee::name, Collectors.toList()))));
-        System.out.println(ALL.stream().collect(Collectors.groupingBy(Employee::department, TreeMap::new, Collectors.averagingInt(Employee::salary))));
+        TreeMap<String, List<String>> namesByDepartment = ALL.stream().collect(Collectors.groupingBy(Employee::department, TreeMap::new, Collectors.mapping(Employee::name, Collectors.toList())));
+        System.out.println(namesByDepartment);
+        TreeMap<String, Double> averageByDepartment = ALL.stream().collect(Collectors.groupingBy(Employee::department, TreeMap::new, Collectors.averagingInt(Employee::salary)));
+        System.out.println(averageByDepartment);
 
         Map<String, Employee> best = ALL.stream().collect(Collectors.toMap(Employee::department, e -> e, BinaryOperator.maxBy(Comparator.comparingInt(Employee::salary)), TreeMap::new));
         best.forEach((d, e) -> System.out.println(d + ": " + e.name()));
@@ -137,10 +139,11 @@ public class SalaryReport {
         report.forEach((d, s) -> System.out.printf(Locale.ROOT, "%-6s n=%d min=%d max=%d avg=%.1f median=%.1f%n", d, s.count(), s.min(), s.max(), s.average(), s.median()));
 
         System.out.println("2nd highest: " + nthHighest(all, 2) + ", 9th: " + nthHighest(all, 9));
-        System.out.println(all.stream().collect(Collectors.groupingBy(e -> e.salary() / 2000 * 2000, TreeMap::new, Collectors.counting())));
+        TreeMap<Integer, Long> countBySalaryBand = all.stream().collect(Collectors.groupingBy(e -> e.salary() / 2000 * 2000, TreeMap::new, Collectors.counting()));
+        System.out.println(countBySalaryBand);
 
         record Range(int min, int max) {}
-        Range range = all.stream().mapToInt(Employee::salary).boxed().collect(Collectors.teeing(Collectors.minBy(Comparator.naturalOrder()), Collectors.maxBy(Comparator.naturalOrder()), (a, b) -> new Range(a.orElseThrow(), b.orElseThrow())));
+        Range range = all.stream().mapToInt(Employee::salary).boxed().collect(Collectors.teeing(Collectors.minBy(Comparator.<Integer>naturalOrder()), Collectors.maxBy(Comparator.<Integer>naturalOrder()), (a, b) -> new Range(a.orElseThrow(), b.orElseThrow())));
         System.out.println(range);
 
         List<String> aboveDepartmentAverage = all.stream().filter(e -> e.salary() > report.get(e.department()).average()).map(Employee::name).toList();

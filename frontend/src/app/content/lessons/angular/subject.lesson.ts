@@ -201,7 +201,7 @@ second subscriber 1`,
     { level: 'advanced', title: 'Typed bus', task: 'Extend the event bus by `once()` and by a log of all events during development.', expected: 'Wrong names and data do not compile.' },
   ],
   quiz: [
-    { question: 'What does a late subscriber of a Subject receive?', options: ['All values', 'The last value', 'Only future values', 'An error'], answer: 2, explanation: 'It has no memory.' },
+    { question: 'What does a late subscriber of a Subject receive?', options: ['All values', 'The last value', 'Only future values', 'An error'], answer: 2, explanation: 'A plain Subject keeps no previous values, so a late subscriber only sees values emitted after it subscribes.' },
     { question: 'How do you give out a Subject safely?', options: ['With asObservable()', 'With public', 'With clone()', 'With complete()'], answer: 0, explanation: 'Then nobody outside can send.' },
     { question: 'What happens after subject.error(...)?', options: ['It continues', 'It is finished for all subscribers', 'Only one subscriber is affected', 'It restarts'], answer: 1, explanation: 'Further `next()` calls have no effect.' },
   ],

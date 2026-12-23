@@ -22,6 +22,20 @@ export const LESSON: Lesson = {
     'Trade-offs: more files and mapping code. It pays off for long-lived, rule-heavy domains with several entry points or replaceable infrastructure, and is overkill for thin CRUD services.',
   ],
   syntax: [
+    {
+      title: 'Port and adapter',
+      level: 'beginner',
+      language: 'typescript',
+      code: `// port: owned by the core
+interface StudentRepository {
+  findById(id: string): Promise<Student | null>
+  save(student: Student): Promise<void>
+}
+// adapter: owned by the infrastructure
+class MongoStudentRepository implements StudentRepository { /* uses the driver */ }
+// use case depends on the port only
+class EnrollStudent { constructor(private readonly students: StudentRepository) {} }`,
+    },
   ],
   examples: [
     {

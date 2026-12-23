@@ -22,6 +22,16 @@ export const LESSON: Lesson = {
     'Server-side caching: cache-aside (read cache, on miss load and store with a TTL), invalidation on writes, and in-flight request coalescing so many concurrent misses trigger one database load. Redis is the usual shared store across instances.',
   ],
   syntax: [
+    {
+      title: 'Cache headers',
+      level: 'beginner',
+      language: 'text',
+      code: `Cache-Control: public, max-age=300            shared caches may store for 5 min
+Cache-Control: private, no-cache              browser only, revalidate each time
+Cache-Control: no-store                       never store (personal data)
+ETag: "v42"  →  If-None-Match: "v42"  →  304 Not Modified
+Last-Modified: …  →  If-Modified-Since: …`,
+    },
   ],
   examples: [
     {
@@ -217,7 +227,7 @@ after update: miss "Java 21" (loads=3)`,
     { level: 'beginner', question: 'How do ETags and If-None-Match save bandwidth?', answer: 'The server tags each representation version; the client sends the tag back, and if it still matches the server returns 304 Not Modified with no body, so the client reuses its copy.' },
     { level: 'intermediate', question: 'How do ETags prevent lost updates?', answer: 'Clients send If-Match with the version they edited; if someone else changed the resource the ETag differs and the server rejects the write with 412 Precondition Failed.' },
     { level: 'intermediate', question: 'Explain the cache-aside pattern.', answer: 'The application checks the cache first; on a miss it loads from the database, stores the value with a TTL and returns it, and on writes it updates the database and invalidates the cached key.' },
-    { level: 'advanced', question: 'What is a cache stampede and how do you prevent it?', answer: 'When a popular key expires, many requests miss at once and all hit the database; coalescing in-flight loads, locks, early refresh and jittered TTLs prevent it.' },
+    { level: 'advanced', question: 'What is a cache stampede in REST API caching, and how do you prevent it?', answer: 'When a popular key expires, many requests miss at once and all hit the database; coalescing in-flight loads, locks, early refresh and jittered TTLs prevent it.' },
     { level: 'scenario', question: 'A user sees another user\'s dashboard after a CDN was added. What happened?', answer: 'A personalized response was cached by the shared CDN because it lacked private or no-store, or the cache key ignored the Authorization header; fix the headers and purge the CDN.' },
     { level: 'production', question: 'When should you use the Vary header?', answer: 'When a response depends on request headers such as Accept-Encoding, Accept-Language or Authorization, so caches store separate variants instead of serving the wrong one.' },
   ],

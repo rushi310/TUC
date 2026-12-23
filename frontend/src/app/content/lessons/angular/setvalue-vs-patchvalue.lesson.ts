@@ -116,18 +116,16 @@ export class App {
     this.form.reset(this.saved());                       // values and clean state in one step
   }
 }`,
-      output: `Name []
-City []
+      output: `Name [] City []
 [Load] [Discard]
 unchanged
 → click "Load"
-Name [Asha]
-City [Pune]
+Name [Asha] City [Pune]
 → type "Goa" into "City"
-City [Goa]
+Name [Asha] City [Goa]
 unsaved changes
 → click "Discard"
-City [Pune]
+Name [Asha] City [Pune]
 unchanged`,
       runnable: true,
       steps: [
@@ -183,19 +181,15 @@ export class App {
     console.log('unknown:', unknown.join(), '| status:', this.form.status);
   }
 }`,
-      output: `Net [100]
-Gross [118]
+      output: `Net [100] Gross [118]
 [Load record]
 → type "200" into "Net"
-Net [200]
-Gross [236]
+Net [200] Gross [236]
 → type "59" into "Gross"
-Net [50]
-Gross [59]
+Net [50] Gross [59]
 → click "Load record"
 console: unknown: nett | status: INVALID
-Net [0]
-Gross [0]`,
+Net [0] Gross [0]`,
       runnable: true,
       steps: [
         '`emitEvent: false` prevents the two subscriptions from triggering each other.',

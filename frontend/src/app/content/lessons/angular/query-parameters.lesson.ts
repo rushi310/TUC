@@ -190,8 +190,7 @@ export class App {}
 export const appConfig: ApplicationConfig = {
   providers: [provideRouter([{ path: '', component: Courses }], withHashLocation(), withComponentInputBinding())],
 };`,
-      output: `Search []
-Level [All]
+      output: `Search [] Level [All]
 4 found
 CSS Grid
 CSS Animations
@@ -199,11 +198,11 @@ Angular Forms
 Angular SSR
 → type "css" into "Search"
 console: /?q=css
-Search [css]
+Search [css] Level [All]
 2 found
 → choose "Advanced" in "Level"
 console: /?q=css&level=advanced
-Level [Advanced]
+Search [css] Level [Advanced]
 1 found`,
       runnable: true,
       steps: [

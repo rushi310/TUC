@@ -68,7 +68,7 @@ for (const { name, fn } of tests) {
     console.log(\`pass  \${name}\`);
   } catch (err) {
     failed++;
-    console.log(\`FAIL  \${name}: \${err.message}\`);
+    console.log(\`FAIL  \${name}: \${err.message.split('\\n')[0]}\`); // assert adds a diff after the first line
   }
 }
 console.log(\`\${tests.length - failed} passed, \${failed} failed\`);
@@ -79,6 +79,7 @@ pass  negative score throws
 FAIL  49 should be C (wrong expectation): expected 49 to be C
 3 passed, 1 failed`,
       runnable: true,
+      exitCode: 1,
       steps: [
         'A test runner collects test functions, runs each in try/catch and reports which assertions threw; node:test, Jest and Vitest do the same with better reporting.',
         'Boundary values (74, 90, -1) catch most off-by-one bugs.',

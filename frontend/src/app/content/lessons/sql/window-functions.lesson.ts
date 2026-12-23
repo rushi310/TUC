@@ -207,7 +207,7 @@ ravi     3     500  300     150.0       200`,
   ],
   interview: [
     { level: 'beginner', question: 'How does a window function differ from GROUP BY?', answer: 'GROUP BY collapses each group into one output row, while a window function keeps every input row and adds a value computed over its related rows, such as a rank or running total.' },
-    { level: 'beginner', question: 'What is the difference between ROW_NUMBER, RANK and DENSE_RANK?', answer: 'ROW_NUMBER gives every row a distinct number, RANK gives tied rows the same rank and leaves gaps after them, and DENSE_RANK gives ties the same rank without gaps.' },
+    { level: 'beginner', question: 'How do the window functions ROW_NUMBER, RANK and DENSE_RANK handle ties?', answer: 'ROW_NUMBER gives every row a distinct number, RANK gives tied rows the same rank and leaves gaps after them, and DENSE_RANK gives ties the same rank without gaps.' },
     { level: 'intermediate', question: 'What does PARTITION BY do in a window?', answer: 'It divides rows into independent groups so the function restarts for each one, like ranking learners separately per track, without collapsing rows as GROUP BY would.' },
     { level: 'intermediate', question: 'What is a window frame and why does it matter?', answer: 'The frame chooses which rows around the current one feed an aggregate, such as all preceding rows for a running total or six preceding rows for a moving average; the default RANGE frame groups ties together.' },
     { level: 'advanced', question: 'How do LAG and LEAD work?', answer: 'They return a value from a previous or following row in the partition order, with an optional offset and default, making period-over-period changes possible without a self join.' },

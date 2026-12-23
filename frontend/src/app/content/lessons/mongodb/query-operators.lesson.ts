@@ -24,6 +24,17 @@ export const LESSON: Lesson = {
     'Never pass request objects directly as filters: `{ password: { $ne: null } }` from a JSON body turns an equality check into an operator (operator injection).',
   ],
   syntax: [
+    {
+      title: 'Query operators',
+      level: 'beginner',
+      language: 'text',
+      code: `{ age: { $gt: 18, $lte: 30 } }            // comparison: $eq $ne $gt $gte $lt $lte
+{ city: { $in: ['Pune', 'Mumbai'] } }     // $in / $nin
+{ $or: [{ fee: 0 }, { scholarship: true }] }   // $and $or $nor $not
+{ phone: { $exists: true } }              // element: $exists $type
+{ tags: { $all: ['node', 'mongo'] } }     // array: $all $size $elemMatch
+{ name: { $regex: '^as', $options: 'i' } }`,
+    },
   ],
   examples: [
     {

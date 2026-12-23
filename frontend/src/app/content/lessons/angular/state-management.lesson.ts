@@ -81,7 +81,9 @@ export class App {}`,
       output: `Cart: 0
 [Info] [Buy]
 → click "Info"
+[Info]
 Oak, 2 kg
+[Buy]
 → click "Buy"
 Cart: 1`,
       runnable: true,
@@ -127,8 +129,7 @@ export class Products {
 export class App {}
 
 export const appConfig: ApplicationConfig = { providers: [provideRouter([{ path: '', component: Products }], withHashLocation(), withComponentInputBinding())] };`,
-      output: `[Filter l]
-[Next]
+      output: `[Filter l] [Next]
 Lamp, Desk (page 1)
 → click "Next"
 console: /?page=2
@@ -202,16 +203,15 @@ export class TodoStore {
   \`,
 })
 export class App { protected readonly store = inject(TodoStore); }`,
-      output: `[Shop open]
-[Cook open]
+      output: `[Shop open] [Cook open]
 → click "Shop open"
-[Shop done ...]
+[Shop done ...] [Cook open]
 → wait 100 ms
-[Shop done]
+[Shop done] [Cook open]
 → click "Cook open"
-[Cook done ...]
+[Shop done] [Cook done ...]
 → wait 100 ms
-[Cook open]
+[Shop done] [Cook open]
 Cook: locked`,
       runnable: true,
       steps: [

@@ -22,6 +22,16 @@ export const LESSON: Lesson = {
     'Clients should be tolerant readers: ignore unknown fields so additive changes never break them.',
   ],
   syntax: [
+    {
+      title: 'Versioning styles',
+      level: 'beginner',
+      language: 'text',
+      code: `URL path:     GET /api/v2/students
+Header:       Accept: application/vnd.tuc.v2+json
+Query:        GET /api/students?version=2
+Deprecation:  Deprecation: true
+              Sunset: Wed, 31 Dec 2026 23:59:59 GMT`,
+    },
   ],
   examples: [
     {

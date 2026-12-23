@@ -158,6 +158,7 @@ export const appConfig: ApplicationConfig = { providers: [{ provide: HttpBackend
 Without cancelling: -
 With switchMap: -
 → click "Type "a", then "ab""
+(no change)
 → wait 100 ms
 Without cancelling: results for ab
 With switchMap: results for ab

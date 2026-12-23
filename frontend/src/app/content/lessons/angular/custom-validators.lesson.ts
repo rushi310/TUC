@@ -131,7 +131,6 @@ Missing: at least 12 characters
 Missing: not your name
 → type "ashaashaasha" into "Password"
 Password [ashaashaasha]
-Missing: not your name
 → type "green river stone" into "Password"
 Password [green river stone]`,
       runnable: true,

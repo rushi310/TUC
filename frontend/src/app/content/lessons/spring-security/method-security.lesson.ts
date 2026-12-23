@@ -166,7 +166,7 @@ findUnsafe(40) as another student       -> returns the grade: the check was bypa
   ],
   quiz: [
     { question: 'Which annotation can inspect the return value?', options: ['@PreAuthorize', '@PostAuthorize', '@Secured'], answer: 1, explanation: 'It uses returnObject.' },
-    { question: 'How is a bean referenced in a SpEL security expression?', options: ['#bean', '@beanName', '$bean'], answer: 1, explanation: '@ refers to beans.' },
+    { question: 'How is a bean referenced in a SpEL security expression?', options: ['#bean', '@beanName', '$bean'], answer: 1, explanation: 'In SpEL security expressions, `@beanName` refers to a Spring bean, as in `@auth.isOwner(#id)`.' },
     { question: 'Why is a private @PreAuthorize method unsafe?', options: ['SpEL fails', 'The proxy cannot intercept it', 'It throws at startup'], answer: 1, explanation: 'Only proxied calls are checked.' },
   ],
   diagrams: [],

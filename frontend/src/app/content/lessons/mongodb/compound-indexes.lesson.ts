@@ -23,6 +23,15 @@ export const LESSON: Lesson = {
     'One compound index often replaces several single-field indexes; an index on `{ a: 1 }` is redundant if `{ a: 1, b: 1 }` exists.',
   ],
   syntax: [
+    {
+      title: 'Compound indexes',
+      level: 'beginner',
+      language: 'javascript',
+      code: `db.orders.createIndex({ status: 1, createdAt: -1 })
+// usable prefixes: { status }  and  { status, createdAt }
+db.orders.find({ status: 'paid' }).sort({ createdAt: -1 })     // uses the index
+db.orders.find({ createdAt: { $gt: d } })                       // not a prefix: cannot seek`,
+    },
   ],
   examples: [
     {
@@ -139,7 +148,7 @@ PROJECTION_COVERED docsExamined=0`,
     { level: 'advanced', title: 'Cleanup', task: 'Find redundant prefix indexes in a sample schema.', expected: 'Drop list justified.' },
   ],
   quiz: [
-    { question: 'Which query can use { a: 1, b: 1, c: 1 }?', options: ['{ b: 1 }', '{ a: 1, b: 2 }', '{ c: 3 }'], answer: 1, explanation: 'a+b is a prefix.' },
+    { question: 'Which query can use { a: 1, b: 1, c: 1 }?', options: ['{ b: 1 }', '{ a: 1, b: 2 }', '{ c: 3 }'], answer: 1, explanation: 'A compound index serves queries on a prefix of its fields, and `{ a, b }` is a prefix of `{ a, b, c }`.' },
     { question: 'In ESR, which fields come first?', options: ['Range', 'Equality', 'Sort'], answer: 1, explanation: 'Equality fields lead.' },
     { question: 'What shows a covered query in explain?', options: ['COLLSCAN', 'PROJECTION_COVERED with 0 docs examined', 'SORT'], answer: 1, explanation: 'The index answers alone.' },
   ],

@@ -226,7 +226,7 @@ StudentControllerTest > invalidRollNumberIsRejected() PASSED`,
   ],
   quiz: [
     { question: 'Where is "email must be unique" finally guaranteed?', options: ['In the controller', 'By a unique index', 'In the DTO'], answer: 1, explanation: 'Only the database prevents concurrent duplicates.' },
-    { question: 'What does @WebMvcTest load?', options: ['The whole application', 'Only the web layer for the chosen controller', 'Only repositories'], answer: 1, explanation: 'It is a test slice.' },
+    { question: 'What does @WebMvcTest load?', options: ['The whole application', 'Only the web layer for the chosen controller', 'Only repositories'], answer: 1, explanation: '`@WebMvcTest` is a test slice that loads only the MVC layer for the chosen controller, not services or repositories.' },
     { question: 'Why call saveAndFlush in create?', options: ['It is faster', 'To surface constraint violations inside the try block', 'It skips validation'], answer: 1, explanation: 'The insert happens immediately.' },
   ],
   diagrams: [],

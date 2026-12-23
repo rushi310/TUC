@@ -183,7 +183,7 @@ limit 10`,
   ],
   quiz: [
     { question: 'Which variable has no default value?', options: ['An instance variable', 'A static variable', 'A local variable', 'All have one'], answer: 2, explanation: 'It must be set before reading.' },
-    { question: 'Which name follows the convention for a variable?', options: ['FirstName', 'first_name', 'firstName', 'FIRSTNAME'], answer: 2, explanation: 'Lower camel case.' },
+    { question: 'Which name follows the convention for a variable?', options: ['FirstName', 'first_name', 'firstName', 'FIRSTNAME'], answer: 2, explanation: 'Java variables use lower camel case: start lowercase and capitalise each following word, as in `firstName`.' },
     { question: 'How many copies of a static variable exist with ten objects?', options: ['One', 'Ten', 'None', 'Eleven'], answer: 0, explanation: 'It belongs to the class.' },
   ],
   diagrams: [],

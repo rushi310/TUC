@@ -69,9 +69,9 @@ server.listen(0, '127.0.0.1', async () => {
   }
   server.close();
 });`,
-      output: `GET /api/students 200 51 "[{\\"id\\":1,\\"name\\":\\"Asha\\"},{\\"id\\":2,\\"name\\":\\"Ravi\\"}]"
+      output: `GET /api/students 200 47 "[{\\"id\\":1,\\"name\\":\\"Asha\\"},{\\"id\\":2,\\"name\\":\\"Ravi\\"}]"
 DELETE /api/students/2 204 null ""
-GET /api/teachers 404 39 "{\\"error\\":\\"No route for GET /api/teachers\\"}"`,
+GET /api/teachers 404 42 "{\\"error\\":\\"No route for GET /api/teachers\\"}"`,
       runnable: true,
       steps: [
         '`Buffer.byteLength` counts bytes, which differs from string length when the text has non-ASCII characters.',

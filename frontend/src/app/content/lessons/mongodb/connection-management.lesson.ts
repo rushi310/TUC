@@ -23,6 +23,17 @@ export const LESSON: Lesson = {
     'Graceful shutdown: on SIGTERM stop accepting requests, wait for in-flight ones, then `await mongoose.connection.close()`.',
   ],
   syntax: [
+    {
+      title: 'Connection lifecycle',
+      level: 'beginner',
+      language: 'javascript',
+      code: `await mongoose.connect(uri, { maxPoolSize: 10, serverSelectionTimeoutMS: 5000 })
+mongoose.connection.on('connected', () => {})
+mongoose.connection.on('error', (err) => {})
+mongoose.connection.on('disconnected', () => {})
+mongoose.connection.readyState      // 0 disconnected, 1 connected, 2 connecting, 3 disconnecting
+await mongoose.disconnect()         // on shutdown`,
+    },
   ],
   examples: [
     {
@@ -174,7 +185,7 @@ mongo connection closed, exiting`,
     { level: 'advanced', title: 'Shutdown', task: 'Implement /health and graceful shutdown.', expected: '503 when database is down.' },
   ],
   quiz: [
-    { question: 'What readyState means connected?', options: ['0', '1', '2'], answer: 1, explanation: '1 is connected.' },
+    { question: 'What readyState means connected?', options: ['0', '1', '2'], answer: 1, explanation: 'In Mongoose, readyState 0 means disconnected, 1 connected, 2 connecting and 3 disconnecting.' },
     { question: 'Where should the MongoDB URI live?', options: ['In the Angular environment file', 'In a server environment variable', 'In the repository README'], answer: 1, explanation: 'Secrets belong in server environment.' },
     { question: 'What happens to queries issued before connect finishes by default?', options: ['They fail instantly', 'They are buffered', 'They are dropped'], answer: 1, explanation: 'bufferCommands defaults to true.' },
   ],

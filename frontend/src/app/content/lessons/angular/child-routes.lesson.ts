@@ -225,10 +225,9 @@ console: area check
 console: page check: details
 console: state created
 Order
-Name []
-Next
+Name [] Next
 → type "Asha" into "Name"
-Name [Asha]
+Name [Asha] Next
 → click "Next"
 console: page check: confirm
 Order for Asha
@@ -239,9 +238,8 @@ Back
 console: area check
 console: page check: details
 console: state created
-Name []
 Order
-Next`,
+Name [] Next`,
       runnable: true,
       steps: [
         '`canActivate` of the area runs once on entry. `canActivateChild` runs for every page in it.',

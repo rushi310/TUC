@@ -22,6 +22,17 @@ export const LESSON: Lesson = {
     'Connection pooling: the Node.js driver keeps a pool per server (maxPoolSize default 100); create one client per process, reuse it, and never connect per request.',
   ],
   syntax: [
+    {
+      title: 'Diagnosing a slow query',
+      level: 'beginner',
+      language: 'javascript',
+      code: `db.orders.find({ status: 'paid' }).sort({ createdAt: -1 }).explain('executionStats')
+//   winningPlan.stage: IXSCAN (good) or COLLSCAN (full scan)
+//   totalDocsExamined vs nReturned: should be close
+db.setProfilingLevel(1, { slowms: 100 })
+db.system.profile.find().sort({ ts: -1 }).limit(5)
+await Order.find(filter).select('total status').lean()     // Mongoose: less work per document`,
+    },
   ],
   examples: [
     {
@@ -140,9 +151,9 @@ mongoose.connect(process.env.MONGODB_URI, { maxPoolSize: 20 }).then(async () => 
     { level: 'advanced', title: 'Pool', task: 'Refactor code that connects per request to one shared connection.', expected: 'Single pool used.' },
   ],
   quiz: [
-    { question: 'What does COLLSCAN indicate?', options: ['Index use', 'A full collection scan', 'A sort'], answer: 1, explanation: 'Every document read.' },
-    { question: 'What does .lean() return?', options: ['Documents', 'Plain objects', 'Streams'], answer: 1, explanation: 'No hydration.' },
-    { question: 'How many MongoClients per process?', options: ['One per request', 'One shared', 'One per collection'], answer: 1, explanation: 'Reuse the pool.' },
+    { question: 'What does COLLSCAN indicate?', options: ['Index use', 'A full collection scan', 'A sort'], answer: 1, explanation: 'COLLSCAN means no index was used and MongoDB read every document in the collection.' },
+    { question: 'What does .lean() return?', options: ['Documents', 'Plain objects', 'Streams'], answer: 1, explanation: '`.lean()` skips hydration into Mongoose documents and returns plain JavaScript objects, which is faster.' },
+    { question: 'How many MongoClients per process?', options: ['One per request', 'One shared', 'One per collection'], answer: 1, explanation: 'A MongoClient manages its own connection pool, so a process should create one and reuse it.' },
   ],
   diagrams: [],
 };

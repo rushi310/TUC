@@ -22,6 +22,18 @@ export const LESSON: Lesson = {
     'Frontend boundary: Angular environment files are compiled into public JavaScript, so they may contain API base URLs and public keys but never database passwords or signing secrets.',
   ],
   syntax: [
+    {
+      title: 'Validated configuration',
+      level: 'beginner',
+      language: 'javascript',
+      code: `const Config = z.object({
+  NODE_ENV: z.enum(['development', 'test', 'production']),
+  PORT: z.coerce.number().int().default(3000),
+  MONGODB_URI: z.string().url(),
+  JWT_SECRET: z.string().min(32),
+})
+export const config = Config.parse(process.env)   // fail fast at startup`,
+    },
   ],
   examples: [
     {

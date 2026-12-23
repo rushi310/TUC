@@ -22,6 +22,16 @@ export const LESSON: Lesson = {
     'Schema versioning: store `schemaVersion` in each document, teach the code to read old versions and upgrade them on read or with a background migration, so deployments do not require downtime.',
   ],
   syntax: [
+    {
+      title: 'Design questions',
+      level: 'beginner',
+      language: 'text',
+      code: `1. Which queries run most often, and what do they return?
+2. Is the related data read together?           → embed
+3. Can the related data grow without bound?     → reference
+4. Is the data shared and updated on its own?   → reference
+5. Keep each document well below the 16 MB limit.`,
+    },
   ],
   examples: [
     {
@@ -140,7 +150,7 @@ Object.bsonsize(db.courses.findOne({ _id: 'node' }))`,
   ],
   quiz: [
     { question: 'What should drive MongoDB schema design?', options: ['The ER diagram only', 'The application\'s access patterns', 'Alphabetical field order'], answer: 1, explanation: 'Design for the queries you run.' },
-    { question: 'What is the BSON document size limit?', options: ['1 MB', '16 MB', '64 MB'], answer: 1, explanation: '16 MB per document.' },
+    { question: 'What is the BSON document size limit?', options: ['1 MB', '16 MB', '64 MB'], answer: 1, explanation: 'A single BSON document can be at most 16 MB, so unbounded arrays belong in a separate collection.' },
     { question: 'How do you keep an embedded array bounded?', options: ['$addToSet', '$push with $each and $slice', '$unset'], answer: 1, explanation: '$slice trims the array.' },
   ],
   diagrams: [],

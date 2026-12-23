@@ -162,7 +162,7 @@ data`,
   ],
   quiz: [
     { question: 'What type is process.env.PORT?', options: ['number', 'string or undefined', 'any'], answer: 1, explanation: 'Environment values are strings.' },
-    { question: 'Which flag loads a .env file natively?', options: ['--dotenv', '--env-file', '--config'], answer: 1, explanation: 'Node 20.6+.' },
+    { question: 'Which flag loads a .env file natively?', options: ['--dotenv', '--env-file', '--config'], answer: 1, explanation: 'Since Node 20.6, the `--env-file` flag loads a `.env` file without the dotenv package.' },
     { question: 'Why prefer process.exitCode?', options: ['It is faster', 'Pending work can finish', 'It hides errors'], answer: 1, explanation: 'exit() stops immediately.' },
   ],
   diagrams: [],

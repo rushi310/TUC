@@ -22,6 +22,16 @@ export const LESSON: Lesson = {
     'A good key has high cardinality, evenly distributed frequency and is not monotonically increasing for ranged sharding; ObjectId or timestamps as ranged keys send all inserts to one shard (a hot spot). Hashed keys spread inserts but make range queries scatter-gather.',
   ],
   syntax: [
+    {
+      title: 'Sharding commands',
+      level: 'beginner',
+      language: 'javascript',
+      code: `sh.enableSharding('shop')
+sh.shardCollection('shop.orders', { customerId: 'hashed' })
+sh.shardCollection('shop.events', { tenantId: 1, createdAt: 1 })
+sh.status()
+db.orders.getShardDistribution()`,
+    },
   ],
   examples: [
     {
@@ -122,9 +132,9 @@ SHARD_MERGE
     { level: 'advanced', title: 'Explain', task: 'Identify targeted and scatter-gather queries from explain output.', expected: 'Correct classification.' },
   ],
   quiz: [
-    { question: 'What routes queries in a sharded cluster?', options: ['Config server', 'mongos', 'Arbiter'], answer: 1, explanation: 'mongos routes.' },
+    { question: 'What routes queries in a sharded cluster?', options: ['Config server', 'mongos', 'Arbiter'], answer: 1, explanation: 'mongos is the query router: clients connect to it and it forwards each query to the right shards.' },
     { question: 'What problem does a monotonic ranged key cause?', options: ['Data loss', 'An insert hot spot', 'Slow reads only'], answer: 1, explanation: 'New values hit one chunk.' },
-    { question: 'A query without the shard key is?', options: ['Targeted', 'Scatter-gather', 'Rejected'], answer: 1, explanation: 'Sent to all shards.' },
+    { question: 'A query without the shard key is?', options: ['Targeted', 'Scatter-gather', 'Rejected'], answer: 1, explanation: 'Without the shard key, mongos cannot target a shard, so it sends the query to all shards and merges the results.' },
   ],
   diagrams: [],
 };

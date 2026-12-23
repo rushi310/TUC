@@ -178,7 +178,7 @@ After any fix: the dropdown appears above the header.`,
     'Respect user preferences such as reduced motion and colour scheme.',
   ],
   interview: [
-    { level: 'beginner', question: 'Explain the CSS box model.', answer: 'Every element is a box made of content, padding, border and margin; with box-sizing content-box the width covers only content, while border-box includes padding and border.' },
+    { level: 'beginner', question: 'In an interview, how would you explain the CSS box model and box-sizing?', answer: 'Every element is a box made of content, padding, border and margin; with box-sizing content-box the width covers only content, while border-box includes padding and border.' },
     { level: 'beginner', question: 'What is the difference between relative, absolute, fixed and sticky positioning?', answer: 'Relative offsets from its normal place, absolute positions against the nearest positioned ancestor, fixed against the viewport, and sticky acts relative until a scroll threshold then sticks.' },
     { level: 'intermediate', question: 'When do you use flexbox and when grid?', answer: 'Flexbox lays items out along one axis and suits toolbars and centring; grid controls rows and columns together and suits page layouts and card grids.' },
     { level: 'intermediate', question: 'How does CSS decide which rule applies when several match?', answer: 'By the cascade: origin and !important, then cascade layers, then specificity, then source order, with inline styles beating normal selectors.' },

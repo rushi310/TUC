@@ -80,14 +80,13 @@ export class App {
 }`,
       output: `6
 6
-[Click 0]
-[Report]
+[Click 0] [Report]
 → click "Click 0"
-[Click 1]
+[Click 1] [Report]
 → click "Click 1"
-[Click 2]
+[Click 2] [Report]
 → click "Click 2"
-[Click 3]
+[Click 3] [Report]
 → click "Report"
 console: computed 1 | method more than 3: true`,
       runnable: true,
@@ -139,13 +138,14 @@ Asha Ben Chen
 [Object]
 Asha Ben Chen
 → click "Reload"
-(no change)
+console: NG0956: The configured tracking expression (track by identity) caused re-creation of the entire collection of size 3. This is an expensive operation requiring destruction and subsequent creation of DOM nodes, directives, components etc. Please review the "track expression" and make sure that it uniquely identifies items in a collection. Find more at https://v22.angular.dev/errors/NG0956
 → click "Object"
 console: by object created 3 destroyed 3`,
       runnable: true,
       steps: [
         'Both lists received new objects with the same content. Together, three rows were recreated.',
         'All three belong to the first list, because `track u` compares the objects. The second keeps its rows thanks to `track u.id`.',
+        'In development mode, Angular notices this itself and warns with NG0956 when a whole list is recreated.',
         'Recreating also costs the focus, the scroll position and entries in the rows.',
         '`track $index` is only suitable for lists that never change their order.',
       ],
@@ -251,8 +251,8 @@ finished`,
   ],
   quiz: [
     { question: 'What comes first when optimising?', options: ['OnPush', 'A web worker', 'Measuring', 'Deleting code'], answer: 2, explanation: 'Otherwise you improve the wrong thing.' },
-    { question: 'What is good for track?', options: ['$index', 'A stable id', 'Math.random()', 'The whole object after reloading'], answer: 1, explanation: 'Then rows are kept.' },
-    { question: 'Which image gets priority?', options: ['All images', 'Images at the bottom', 'None', 'The largest image in the visible area at the start'], answer: 3, explanation: 'It determines LCP.' },
+    { question: 'What is good for track?', options: ['$index', 'A stable id', 'Math.random()', 'The whole object after reloading'], answer: 1, explanation: 'With a stable id, Angular can match items between updates and keep existing DOM rows instead of recreating them.' },
+    { question: 'Which image gets priority?', options: ['All images', 'Images at the bottom', 'None', 'The largest image in the visible area at the start'], answer: 3, explanation: 'The largest image visible at load usually determines Largest Contentful Paint, so it should get `priority`.' },
   ],
   diagrams: [],
 };

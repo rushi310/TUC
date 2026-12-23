@@ -242,7 +242,7 @@ after discount=20: 72000`,
     'Mention how you would test the feature.',
   ],
   interview: [
-    { level: 'beginner', question: 'What is a standalone component?', answer: 'A component that declares its own dependencies in its imports array without an NgModule; it is the default in modern Angular and makes lazy loading and tree shaking simpler.' },
+    { level: 'beginner', question: 'In an interview, how would you explain a standalone component?', answer: 'A component that declares its own dependencies in its imports array without an NgModule; it is the default in modern Angular and makes lazy loading and tree shaking simpler.' },
     { level: 'beginner', question: 'What are signals in Angular?', answer: 'Reactive values read by calling them; computed signals derive values lazily and effects run side effects, and Angular uses them to know exactly which views need updating.' },
     { level: 'intermediate', question: 'What is the difference between input(), output() and model()?', answer: 'input() receives data from the parent as a signal, output() emits events to the parent, and model() is a writable input that supports two-way binding with the banana-in-a-box syntax.' },
     { level: 'intermediate', question: 'How does dependency injection work in Angular?', answer: 'Angular creates and provides instances from hierarchical injectors; inject() or constructor parameters request them, and providedIn root creates one shared instance for the application.' },

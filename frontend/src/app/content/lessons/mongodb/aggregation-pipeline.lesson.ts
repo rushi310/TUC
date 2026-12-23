@@ -22,6 +22,18 @@ export const LESSON: Lesson = {
     'Each stage may use up to 100 MB of memory; since MongoDB 6.0 stages that exceed it spill to disk by default (allowDiskUseByDefault), which is slower, so filter and project early.',
   ],
   syntax: [
+    {
+      title: 'Pipeline stages',
+      level: 'beginner',
+      language: 'javascript',
+      code: `db.orders.aggregate([
+  { $match: { status: 'paid' } },                                 // filter early
+  { $group: { _id: '$customerId', total: { $sum: '$amount' } } },
+  { $sort: { total: -1 } },
+  { $limit: 5 },
+  { $project: { _id: 0, customerId: '$_id', total: 1 } },
+])`,
+    },
   ],
   examples: [
     {

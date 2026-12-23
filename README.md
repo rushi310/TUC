@@ -1,59 +1,62 @@
-# TUC
+# TUC — The Ultimate Coders
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.6.
+An interactive learning platform for full-stack development. It covers 22 domains and 766 lessons (including Microservices and Spring AI), with 29 interactive diagrams, quizzes, notes, interview preparation and two learning paths (MEAN and Java Full Stack). You can use it as a guest, with progress saved in the browser, or with an account that saves progress on the server.
 
-## Development server
+| Folder | What it is |
+| --- | --- |
+| [`frontend/`](frontend/) | Angular 22: SSR, all routes prerendered, zoneless, signals |
+| [`backend/`](backend/) | Express 5 API on Node 24, with MongoDB |
+| [`docs/`](docs/) | [Architecture](docs/ARCHITECTURE.md) and the [completion reports](docs/COMPLETION/) |
 
-To start a local development server, run:
+## Requirements
 
-```bash
-ng serve
-```
+- Node.js 24
+- MongoDB 7 or later, for the API and its tests. For example: `docker run -d --name tuc-mongo -p 127.0.0.1:27018:27017 mongo:8`
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Run locally
 
 ```bash
-ng generate --help
+# 1. API
+cd backend
+npm install
+cp .env.example .env        # then fill in MONGODB_URI and JWT_ACCESS_SECRET (at least 32 characters)
+npm start                   # http://127.0.0.1:3000/api/v1/health
+
+# 2. App (in a second terminal)
+cd frontend
+npm install
+npm start                   # http://localhost:4200, /api is proxied to port 3000
 ```
 
-## Building
+The app works without the API: you can still use it as a guest, but sign-in does not work.
 
-To build the project run:
+## Test
 
 ```bash
-ng build
+cd frontend && npx ng test --watch=false   # unit and content-integrity tests
+cd frontend && npm run check:examples      # runs every lesson's code example and compares the output
+cd frontend && npx ng build                # production build, prerenders 825 routes
+cd backend  && npm test                    # API integration tests (starts an in-memory MongoDB)
+cd frontend && npm run e2e                 # Playwright journeys and axe checks (needs MongoDB on 127.0.0.1:27018)
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+The E2E run starts its own API on port 3100 and its own app on port 4300, with a separate `tuc_e2e` database. Results are in [docs/COMPLETION/TESTING-REPORT.md](docs/COMPLETION/TESTING-REPORT.md).
 
-## Running unit tests
+## Deploy
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- **Frontend on Vercel:**
 
-```bash
-ng test
-```
+  | Setting | Value |
+  | --- | --- |
+  | Root Directory | `frontend` |
+  | Build Command | `npm run build` |
+  | Output Directory | `dist/TUC/browser` |
+  | Node.js Version | 24.x |
 
-## Running end-to-end tests
+- **API:** any Node 24 host with MongoDB Atlas. Use a rewrite so the browser reaches the API at `/api` on the same site.
 
-For end-to-end (e2e) testing, run:
+The full steps are in [docs/COMPLETION/DEPLOYMENT-GUIDE.md](docs/COMPLETION/DEPLOYMENT-GUIDE.md).
 
-```bash
-ng e2e
-```
+## Secrets
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Keep real values only in `backend/.env`, which git ignores, or in your host's secret settings. `backend/.env.example` must contain placeholders only. Nothing under `frontend/` may contain a secret, because everything there is shipped to browsers.

@@ -22,6 +22,16 @@ export const LESSON: Lesson = {
     'Secrets: keep tokens in environment variables marked secret, and never commit real credentials in exported environments.',
   ],
   syntax: [
+    {
+      title: 'Variables and tests',
+      level: 'beginner',
+      language: 'javascript',
+      code: `// URL:   {{baseUrl}}/api/v1/students/{{studentId}}
+// Header: Authorization: Bearer {{accessToken}}
+pm.test('status is 200', () => pm.response.to.have.status(200))
+pm.test('has an id', () => pm.expect(pm.response.json()).to.have.property('id'))
+pm.environment.set('studentId', pm.response.json().id)`,
+    },
   ],
   examples: [
     {

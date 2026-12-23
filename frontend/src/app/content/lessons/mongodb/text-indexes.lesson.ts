@@ -23,6 +23,17 @@ export const LESSON: Lesson = {
     'Atlas Search (Lucene-based, on Atlas clusters) adds fuzzy matching, autocomplete, facets, synonyms and highlighting through the `$search` aggregation stage.',
   ],
   syntax: [
+    {
+      title: 'Text index and $text',
+      level: 'beginner',
+      language: 'javascript',
+      code: `db.courses.createIndex({ title: 'text', description: 'text' }, { weights: { title: 5 } })
+db.courses.find({ $text: { $search: 'node express' } })          // any word
+db.courses.find({ $text: { $search: '"rest api"' } })            // phrase
+db.courses.find({ $text: { $search: 'node -deno' } })            // exclude a word
+db.courses.find({ $text: { $search: 'node' } }, { score: { $meta: 'textScore' } })
+  .sort({ score: { $meta: 'textScore' } })`,
+    },
   ],
   examples: [
     {
@@ -149,7 +160,7 @@ MongoServerError: An equivalent index already exists with a different name and o
   ],
   quiz: [
     { question: 'How many text indexes per collection?', options: ['Unlimited', 'One', 'One per field'], answer: 1, explanation: 'One text index, many fields.' },
-    { question: 'How do you exclude a word?', options: ['NOT word', '-word', '!word'], answer: 1, explanation: 'Prefix with minus.' },
+    { question: 'How do you exclude a word?', options: ['NOT word', '-word', '!word'], answer: 1, explanation: 'In a $text search, a word prefixed with a minus sign excludes documents containing that word.' },
     { question: 'What orders by relevance?', options: ['sort({ _id: 1 })', 'sort({ score: { $meta: \'textScore\' } })', 'sort({ text: 1 })'], answer: 1, explanation: 'textScore is the relevance metadata.' },
   ],
   diagrams: [],

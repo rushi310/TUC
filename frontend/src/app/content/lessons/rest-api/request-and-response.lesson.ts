@@ -22,6 +22,20 @@ export const LESSON: Lesson = {
     'curl: `-X` method, `-H` header, `-d` body, `-i` include response headers, `-v` verbose, `-o /dev/null -w \'%{http_code}\'` status only.',
   ],
   syntax: [
+    {
+      title: 'Reading a request, writing a response (Express)',
+      level: 'beginner',
+      language: 'javascript',
+      code: `app.get('/api/v1/students/:id', (req, res) => {
+  req.params.id          // path parameter
+  req.query.include      // query string value (string)
+  req.get('accept')      // header
+  res.status(200).set('Cache-Control', 'no-store').json({ id: req.params.id })
+})
+app.post('/api/v1/students', express.json(), (req, res) => {
+  res.status(201).location('/api/v1/students/42').json(req.body)
+})`,
+    },
   ],
   examples: [
     {
@@ -165,9 +179,9 @@ row {"row":3,"topic":"topic-3"}`,
     { level: 'advanced', title: 'Stream', task: 'Stream a 10,000-row NDJSON export.', expected: 'Memory stays flat.' },
   ],
   quiz: [
-    { question: 'Where do Express path parameters appear?', options: ['req.query', 'req.params', 'req.body'], answer: 1, explanation: 'Route placeholders.' },
-    { question: 'What type are query values?', options: ['Numbers', 'Strings or arrays of strings', 'Objects'], answer: 1, explanation: 'Parse them.' },
-    { question: 'Which flag shows response headers in curl?', options: ['-d', '-i', '-X'], answer: 1, explanation: 'Include headers.' },
+    { question: 'Where do Express path parameters appear?', options: ['req.query', 'req.params', 'req.body'], answer: 1, explanation: 'Named route placeholders such as `/students/:id` end up in `req.params`.' },
+    { question: 'What type are query values?', options: ['Numbers', 'Strings or arrays of strings', 'Objects'], answer: 1, explanation: 'Query values arrive as strings, or arrays when a key repeats, so parse and validate them before use.' },
+    { question: 'Which flag shows response headers in curl?', options: ['-d', '-i', '-X'], answer: 1, explanation: '`curl -i` includes the response status line and headers in the output.' },
   ],
   diagrams: [],
 };

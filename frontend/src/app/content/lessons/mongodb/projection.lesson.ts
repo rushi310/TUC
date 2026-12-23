@@ -23,6 +23,16 @@ export const LESSON: Lesson = {
     'In Mongoose, `.select(\'name price\')` or `.select(\'-passwordHash\')` builds projections, and `select: false` on a schema path hides a field by default.',
   ],
   syntax: [
+    {
+      title: 'Projection',
+      level: 'beginner',
+      language: 'javascript',
+      code: `db.students.find({}, { name: 1, email: 1 })          // include (plus _id)
+db.students.find({}, { name: 1, _id: 0 })            // include, drop _id
+db.students.find({}, { password: 0 })                // exclude
+db.students.find({}, { scores: { $slice: 3 } })      // first three array items
+db.students.find({}, { 'address.city': 1 })          // nested field`,
+    },
   ],
   examples: [
     {

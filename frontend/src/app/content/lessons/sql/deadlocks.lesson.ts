@@ -160,7 +160,7 @@ ERROR:  could not obtain lock on row in relation "jobs"
     'Retry deadlock victims automatically.',
   ],
   interview: [
-    { level: 'beginner', question: 'What is a deadlock?', answer: 'A cycle of transactions in which each holds a lock another one needs, so none can ever proceed until the database breaks the cycle by aborting one of them.' },
+    { level: 'beginner', question: 'What is a deadlock between database transactions?', answer: 'A cycle of transactions in which each holds a lock another one needs, so none can ever proceed until the database breaks the cycle by aborting one of them.' },
     { level: 'beginner', question: 'How do databases handle deadlocks?', answer: 'They detect cycles in the lock wait graph, PostgreSQL after deadlock_timeout and InnoDB immediately, then roll back one victim transaction with an error so the others can finish.' },
     { level: 'intermediate', question: 'How can you prevent deadlocks?', answer: 'Acquire locks in a consistent order such as ascending ids, keep transactions short, lock fewer rows with good indexes, and take needed locks up front with SELECT FOR UPDATE.' },
     { level: 'intermediate', question: 'What should an application do when it receives a deadlock error?', answer: 'Treat it as transient: roll back, wait a short random interval and rerun the whole transaction a limited number of times, logging occurrences so frequent deadlocks get investigated.' },

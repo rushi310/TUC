@@ -11,7 +11,8 @@
     "report:curriculum": "node scripts/curriculum-report.mjs",
     "generate:lessons": "node scripts/generate-lesson-index.mjs",
     "check:examples": "node scripts/check-examples.mjs",
-    "api:catalog": "node scripts/build-api-catalog.mjs"
+    "api:catalog": "node scripts/build-api-catalog.mjs",
+    "e2e": "playwright test"
   },
   "private": true,
   "packageManager": "npm@11.19.1",
@@ -30,8 +31,16 @@
   },
   "devDependencies": {
     "@angular/build": "^22.2.6",
+    "@angular/cdk": "^22.3.4",
     "@angular/cli": "^22.2.6",
     "@angular/compiler-cli": "^22.2.0",
+    "@angular/material": "^22.3.4",
+    "@axe-core/playwright": "^4.14.1",
+    "@ngrx/effects": "^22.0.1",
+    "@ngrx/operators": "^22.0.1",
+    "@ngrx/signals": "^22.0.1",
+    "@ngrx/store": "^22.0.1",
+    "@playwright/test": "^1.66.1",
     "@types/express": "^5.0.1",
     "@types/node": "^22.12.0",
     "jsdom": "^30.0.0",

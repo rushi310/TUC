@@ -101,18 +101,18 @@ type Loaded<T> = { readonly status: 'ok'; readonly data: T } | { readonly status
 
 /** Turns expected errors into values and passes on unexpected ones. */
 export function toResult<T>(source$: Observable<T>): Observable<Loaded<T>> {
-  return new Observable((subscriber) =>
+  return new Observable<Loaded<T>>((subscriber) =>
     source$.subscribe({
       next: (data) => subscriber.next({ status: 'ok', data }),
       error: (e: unknown) => subscriber.error(e),
       complete: () => subscriber.complete(),
     }),
-  ).pipe(catchError((error: unknown) => {
+  ).pipe(catchError((error: unknown): Observable<Loaded<T>> => {
     if (!(error instanceof HttpErrorResponse)) return throwError(() => error);             // programming error: do not hide
     if (error.status === 404) return of({ status: 'missing' } as const);
     if (error.status === 0) return of({ status: 'failed', message: 'No connection' } as const);
     return of({ status: 'failed', message: 'Server error ' + error.status } as const);
-  })) as Observable<Loaded<T>>;
+  }));
 }
 
 const http = (status: number) => throwError(() => new HttpErrorResponse({ status }));

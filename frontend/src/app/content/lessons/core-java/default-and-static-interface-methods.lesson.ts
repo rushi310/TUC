@@ -201,9 +201,9 @@ no value for host
     { level: 'advanced', title: 'Evolution', task: 'Add a method to an interface with three implementations, without changing them.', expected: 'One implementation later overrides it with a faster version.' },
   ],
   quiz: [
-    { question: 'What wins when a method is in the parent class and as a default in an interface?', options: ['The default', 'The parent class', 'It does not compile', 'The last one mentioned'], answer: 1, explanation: '"Class wins".' },
-    { question: 'How do you call a static interface method?', options: ['Through an object', 'Through the class', 'With the name of the interface', 'With super'], answer: 2, explanation: 'It is not inherited.' },
-    { question: 'What are private interface methods for?', options: ['For callers', 'To share code between default methods', 'For fields', 'For constructors'], answer: 1, explanation: 'Since Java 9.' },
+    { question: 'What wins when a method is in the parent class and as a default in an interface?', options: ['The default', 'The parent class', 'It does not compile', 'The last one mentioned'], answer: 1, explanation: 'The "class wins" rule: a method inherited from a superclass takes precedence over an interface default method.' },
+    { question: 'How do you call a static interface method?', options: ['Through an object', 'Through the class', 'With the name of the interface', 'With super'], answer: 2, explanation: 'Static interface methods are not inherited by implementing classes, so you call them through the interface name.' },
+    { question: 'What are private interface methods for?', options: ['For callers', 'To share code between default methods', 'For fields', 'For constructors'], answer: 1, explanation: 'Since Java 9, private interface methods let several default methods share helper code without exposing it.' },
   ],
   diagrams: [],
 };

@@ -140,9 +140,7 @@ export class App {
   constructor() { console.log('buckets', ['a', 'b', 'asha'].map((u) => u + '=' + bucket(u)).join(' ')); }
 }`,
       output: `console: buckets a=97 b=98 asha=63
-[User a]
-[User b]
-[User asha]
+[User a] [User b] [User asha]
 old orders page`,
       runnable: true,
       steps: [

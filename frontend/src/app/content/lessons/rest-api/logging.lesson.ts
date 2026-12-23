@@ -22,6 +22,19 @@ export const LESSON: Lesson = {
     'Never log passwords, tokens, cookies, Authorization headers, full card numbers or one-time codes; mask emails and minimize personal data. Log security events such as failed logins and token reuse.',
   ],
   syntax: [
+    {
+      title: 'Structured log line',
+      level: 'beginner',
+      language: 'javascript',
+      code: `logger.info({
+  requestId: req.id,
+  method: req.method,
+  path: req.path,
+  status: res.statusCode,
+  durationMs: 42,
+  userId: req.user?.id,          // never passwords, tokens or full card numbers
+}, 'request completed')`,
+    },
   ],
   examples: [
     {

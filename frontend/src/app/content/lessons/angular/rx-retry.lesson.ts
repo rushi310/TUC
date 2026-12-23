@@ -99,14 +99,13 @@ defer(() => {
 ).subscribe();`,
       output: `0 ms: attempt 1
 0 ms: 503, wait 100
+→ wait 800 ms
 100 ms: attempt 2
 100 ms: 503, wait 200
 300 ms: attempt 3
 300 ms: 503, wait 400
 700 ms: attempt 4
-700 ms: ok
-→ wait 800 ms
-(no change)`,
+700 ms: ok`,
       runnable: true,
       steps: [
         'The interval doubles. An overloaded server gets time to recover.',
@@ -198,10 +197,10 @@ poll 3`,
   ],
   interview: [
     { level: 'beginner', question: 'What does retry do?', answer: 'It subscribes to the source again after an error, up to the stated number. Only when all attempts have failed does the error reach the subscriber. For an HTTP request, this means that it is sent again.' },
-    { level: 'beginner', question: 'How many requests does retry(3) send at most?', answer: 'Four: the first attempt and three repetitions.' },
+    { level: 'beginner', question: 'How many requests does retry(3) send at most?', answer: 'Four: the first attempt plus at most three repetitions. If one of them succeeds, the remaining retries are skipped.' },
     { level: 'intermediate', question: 'What is the difference between retry and repeat?', answer: '`retry` reacts to an error, `repeat` to the regular end. With `repeat({ delay: 5000 })` you query regularly, with `retry` you bridge interruptions. Both subscribe to the source anew and can be combined.' },
     { level: 'intermediate', question: 'How do you repeat only certain errors with growing waiting times?', answer: 'With the function in `delay`: it receives the error and the number of the attempt. For temporary errors return `timer(duration)`, where the duration doubles, for others `throwError(() => error)`. Add an upper limit and a random share.' },
-    { level: 'advanced', question: 'What is a retry storm, and how do you prevent it?', answer: 'If a service is overloaded, all clients repeat their requests and thereby multiply the load, so that it cannot recover. If several layers repeat, the numbers multiply: three attempts each in the browser, gateway and service make 27. Measures: growing intervals with jitter, few attempts, a budget for repetitions, repeating in one layer only, a circuit breaker that pauses after many errors, and respecting `Retry-After`. The server itself should reject early with 429 or 503.' },
+    { level: 'advanced', question: 'How can RxJS retries cause a retry storm, and how do you avoid one?', answer: 'If a service is overloaded, all clients repeat their requests and thereby multiply the load, so that it cannot recover. If several layers repeat, the numbers multiply: three attempts each in the browser, gateway and service make 27. Measures: growing intervals with jitter, few attempts, a budget for repetitions, repeating in one layer only, a circuit breaker that pauses after many errors, and respecting `Retry-After`. The server itself should reject early with 429 or 503.' },
     { level: 'scenario', question: 'retry(3) is in the chain, but in the network tab you see only one request. What could be the reason?', answer: 'The source is not cold: `from(fetch(url))` creates the promise once, and each new subscription receives the same result. Use `defer(() => fetch(url))`. Another reason: `catchError` before `retry` has already replaced the error, or `shareReplay` is before it. The server may also have answered with 200 and an error in the content, so that for RxJS there was no error. Check with `tap({ subscribe, error })` directly before `retry`.' },
     { level: 'production', question: 'After a short failure of the backend, it does not recover because of the load from the browsers. The interceptor repeats every request five times without a pause. What do you do?', answer: 'First relieve: limit requests at the gateway, answer quickly with 503 and `Retry-After`, and roll out an interceptor without repetition, or switch it off with a configuration. Then design it properly: at most two repetitions for GET, only for temporary errors, with growing, randomly scattered intervals, and a pause for all requests after several errors in a row. Check other layers that also repeat. Regular queries stop when the tab is not visible. Test the recovery under load, and monitor the share of repeated requests.' },
   ],

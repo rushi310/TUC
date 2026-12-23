@@ -213,7 +213,7 @@ class WelcomeServiceTest {
   quiz: [
     { question: 'Who creates beans in a Spring application?', options: ['The classes themselves', 'The IoC container', 'The JVM class loader'], answer: 1, explanation: 'Classes declare dependencies; the container builds them.' },
     { question: 'Which statement about `ApplicationContext` is right?', options: ['It is unrelated to BeanFactory', 'It creates singletons lazily', 'It extends BeanFactory with events and environment'], answer: 2, explanation: 'It is the full-featured container.' },
-    { question: 'Why avoid `getBean` in business code?', options: ['It is slow', 'It hides dependencies and couples code to the container', 'It is deprecated'], answer: 1, explanation: 'Prefer injection.' },
+    { question: 'Why avoid `getBean` in business code?', options: ['It is slow', 'It hides dependencies and couples code to the container', 'It is deprecated'], answer: 1, explanation: 'Calling `getBean` hides dependencies and ties code to the container; constructor injection makes them explicit.' },
   ],
   diagrams: [],
 };

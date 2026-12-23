@@ -26,9 +26,9 @@ export const LESSON: Lesson = {
       title: 'Exporting and importing',
       level: 'beginner',
       language: 'javascript',
-      code: `// grades.mjs
+      code: `// --- grades.mjs
 export function average(marks) { return marks.reduce((a, b) => a + b, 0) / marks.length; }
-// main.mjs
+// --- main.mjs
 import { average } from './grades.mjs';`,
     },
   ],
@@ -154,8 +154,8 @@ after cache delete: 1`,
   ],
   quiz: [
     { question: 'What is the default type for .js files without a type field?', options: ['ES module', 'CommonJS', 'Detected randomly'], answer: 1, explanation: 'commonjs is the default.' },
-    { question: 'What happens on the second require of the same module?', options: ['It reruns', 'Cached exports are returned', 'An error'], answer: 1, explanation: 'Modules are cached.' },
-    { question: 'Which extension is always an ES module?', options: ['.js', '.cjs', '.mjs'], answer: 2, explanation: 'm for module.' },
+    { question: 'What happens on the second require of the same module?', options: ['It reruns', 'Cached exports are returned', 'An error'], answer: 1, explanation: 'Node caches a module after the first `require`, so later calls return the same exports object.' },
+    { question: 'Which extension is always an ES module?', options: ['.js', '.cjs', '.mjs'], answer: 2, explanation: 'Files ending in `.mjs` are always treated as ES modules, whatever `package.json` says.' },
   ],
   diagrams: [],
 };

@@ -151,7 +151,7 @@ public class DequeAlgorithms {
         System.out.println(largest(List.of(5, 9, 1, 7, 3, 8), 3));
     }
 }`,
-      output: `true false true
+      output: `true false false
 3 -1
 [9, 8, 7]`,
       runnable: true,
@@ -201,9 +201,9 @@ public class DequeAlgorithms {
     { level: 'advanced', title: 'Scheduler', task: 'Write a scheduler that executes tasks by time with a `PriorityQueue`.', expected: 'Tasks at the same time run in the order of insertion.' },
   ],
   quiz: [
-    { question: 'Which order does a queue have?', options: ['LIFO', 'FIFO', 'Sorted', 'Random'], answer: 1, explanation: 'First in, first out.' },
+    { question: 'Which order does a queue have?', options: ['LIFO', 'FIFO', 'Sorted', 'Random'], answer: 1, explanation: 'A queue is FIFO, first in, first out: elements leave in the order they were added.' },
     { question: 'What does poll() return with an empty queue?', options: ['0', 'An exception', 'null', 'false'], answer: 2, explanation: '`remove()` would throw.' },
-    { question: 'What is on top of a PriorityQueue without a comparator?', options: ['The most recent element', 'The largest', 'The smallest', 'The oldest'], answer: 2, explanation: 'By natural order.' },
+    { question: 'What is on top of a PriorityQueue without a comparator?', options: ['The most recent element', 'The largest', 'The smallest', 'The oldest'], answer: 2, explanation: 'Without a comparator a PriorityQueue uses natural ordering, so its head is the smallest element.' },
   ],
   diagrams: ['java-collections'],
 };

@@ -91,11 +91,14 @@ public class Grouping {
             new Order("Asha", "Pune", 500, List.of("pen", "cup")), new Order("Ben", "Delhi", 900, List.of("lamp")),
             new Order("Asha", "Pune", 300, List.of("pen")), new Order("Chitra", "Delhi", 200, List.of("cup")));
 
-        System.out.println(orders.stream().collect(Collectors.groupingBy(Order::city, TreeMap::new, Collectors.summingInt(Order::cents))));
-        System.out.println(orders.stream().collect(Collectors.groupingBy(Order::city, TreeMap::new, Collectors.mapping(Order::customer, Collectors.toCollection(TreeSet::new)))));
+        TreeMap<String, Integer> centsByCity = orders.stream().collect(Collectors.groupingBy(Order::city, TreeMap::new, Collectors.summingInt(Order::cents)));
+        System.out.println(centsByCity);
+        TreeMap<String, TreeSet<String>> customersByCity = orders.stream().collect(Collectors.groupingBy(Order::city, TreeMap::new, Collectors.mapping(Order::customer, Collectors.toCollection(TreeSet::new))));
+        System.out.println(customersByCity);
         System.out.println(orders.stream().collect(Collectors.partitioningBy(o -> o.cents() >= 500, Collectors.counting())));
         System.out.println(orders.stream().flatMap(o -> o.items().stream()).distinct().sorted().toList());
-        System.out.println(orders.stream().collect(Collectors.toMap(Order::customer, Order::cents, Integer::sum, TreeMap::new)));
+        TreeMap<String, Integer> centsByCustomer = orders.stream().collect(Collectors.toMap(Order::customer, Order::cents, Integer::sum, TreeMap::new));
+        System.out.println(centsByCustomer);
         IntSummaryStatistics s = orders.stream().mapToInt(Order::cents).summaryStatistics();
         System.out.println(s.getMin() + " " + s.getMax() + " " + s.getAverage());
         System.out.println(orders.stream().max(Comparator.comparingInt(Order::cents)).map(Order::customer).orElse("-"));
@@ -210,9 +213,9 @@ Duplicate key x (attempted merging values 1 and 1)
     { level: 'advanced', title: 'Own collector', task: 'Write a collector with `Collector.of` that keeps the three largest elements.', expected: 'It also works in parallel.' },
   ],
   quiz: [
-    { question: 'When is filter executed?', options: ['Immediately', 'Only with a terminal operation', 'Never', 'When compiling'], answer: 1, explanation: 'Streams are lazy.' },
+    { question: 'When is filter executed?', options: ['Immediately', 'Only with a terminal operation', 'Never', 'When compiling'], answer: 1, explanation: 'Streams are lazy: intermediate operations like `filter` only run when a terminal operation pulls the data.' },
     { question: 'What does flatMap do with a stream of lists?', options: ['It sorts them', 'It counts them', 'It makes one stream of all elements', 'It deletes duplicates'], answer: 2, explanation: 'One level of nesting disappears.' },
-    { question: 'What happens on the second use of a stream?', options: ['The same result', 'An empty result', 'An IllegalStateException', 'It starts over'], answer: 2, explanation: 'Create a new stream.' },
+    { question: 'What happens on the second use of a stream?', options: ['The same result', 'An empty result', 'An IllegalStateException', 'It starts over'], answer: 2, explanation: 'A stream can be consumed only once; using it again throws an IllegalStateException, so create a new stream.' },
   ],
   diagrams: [],
 };

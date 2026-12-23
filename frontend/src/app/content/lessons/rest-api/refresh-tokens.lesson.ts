@@ -22,6 +22,16 @@ export const LESSON: Lesson = {
     'Logout and "log out everywhere" revoke stored refresh tokens; password changes should revoke all of a user\'s tokens.',
   ],
   syntax: [
+    {
+      title: 'Token exchange',
+      level: 'beginner',
+      language: 'text',
+      code: `POST /api/v1/auth/refresh
+Cookie: refresh=<opaque token>
+X-CSRF-Header: 1
+→ 200 { "accessToken": "eyJ..." }
+  Set-Cookie: refresh=<new token>; HttpOnly; Secure; SameSite=Strict; Path=/api/v1/auth`,
+    },
   ],
   examples: [
     {
@@ -226,8 +236,8 @@ refresh with token 2 401 {"title":"Session revoked"}`,
     'Store refresh tokens hashed and send them in HttpOnly cookies.',
   ],
   interview: [
-    { level: 'beginner', question: 'Why use refresh tokens instead of long-lived access tokens?', answer: 'Access tokens are checked without a lookup and cannot be revoked easily, so they stay short-lived; a revocable, server-tracked refresh token renews them without asking the user to log in again.' },
-    { level: 'beginner', question: 'What is refresh token rotation and reuse detection?', answer: 'Each refresh issues a new refresh token and invalidates the old one; presenting an already-used token signals theft, so the server revokes the entire token family and forces a new login.' },
+    { level: 'beginner', question: 'Why pair short-lived access tokens with refresh tokens?', answer: 'Access tokens are checked without a lookup and cannot be revoked easily, so they stay short-lived; a revocable, server-tracked refresh token renews them without asking the user to log in again.' },
+    { level: 'beginner', question: 'How do rotation and reuse detection make refresh tokens safer?', answer: 'Each refresh issues a new refresh token and invalidates the old one; presenting an already-used token signals theft, so the server revokes the entire token family and forces a new login.' },
     { level: 'intermediate', question: 'Where should an SPA keep access and refresh tokens?', answer: 'The access token in memory only, and the refresh token in an HttpOnly, Secure, SameSite cookie limited to the auth path, so injected scripts cannot read either from storage.' },
     { level: 'intermediate', question: 'Why does a cookie-based refresh endpoint need CSRF protection?', answer: 'Browsers attach cookies to cross-site requests automatically, so the endpoint should rely on SameSite cookies plus an Origin check or CSRF token to ensure the request came from the real application.' },
     { level: 'advanced', question: 'How should an Angular app handle an expired access token?', answer: 'An interceptor catches 401, calls the refresh endpoint once while queuing other requests, retries them with the new token, and redirects to login if the refresh itself fails.' },

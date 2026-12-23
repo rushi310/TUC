@@ -22,6 +22,18 @@ export const LESSON: Lesson = {
     'Connection string: `mongodb://h1:27017,h2:27017,h3:27017/tuc?replicaSet=rs0` or `mongodb+srv://` for Atlas; never hard-code a single member.',
   ],
   syntax: [
+    {
+      title: 'Replica set commands',
+      level: 'beginner',
+      language: 'javascript',
+      code: `rs.initiate({ _id: 'rs0', members: [
+  { _id: 0, host: 'mongo1:27017' }, { _id: 1, host: 'mongo2:27017' }, { _id: 2, host: 'mongo3:27017' },
+] })
+rs.status()
+rs.conf()
+db.orders.insertOne(doc, { writeConcern: { w: 'majority' } })
+db.orders.find().readPref('secondaryPreferred')`,
+    },
   ],
   examples: [
     {
@@ -152,9 +164,9 @@ rows 2`,
     { level: 'advanced', title: 'Config', task: 'Configure write concern and read preference per operation.', expected: 'Choices justified.' },
   ],
   quiz: [
-    { question: 'How many members does a primary need votes from?', options: ['All', 'A majority', 'One'], answer: 1, explanation: 'Majority of voters.' },
+    { question: 'How many members does a primary need votes from?', options: ['All', 'A majority', 'One'], answer: 1, explanation: 'A member becomes primary only with votes from a majority of the voting members of the replica set.' },
     { question: 'Which write concern survives failover?', options: ['w: 0', 'w: \'majority\'', 'w: 1'], answer: 1, explanation: 'Majority-committed writes persist.' },
-    { question: 'Which members accept writes?', options: ['All', 'Only the primary', 'Secondaries'], answer: 1, explanation: 'Primary only.' },
+    { question: 'Which members accept writes?', options: ['All', 'Only the primary', 'Secondaries'], answer: 1, explanation: 'Only the primary accepts writes; secondaries replicate its oplog and can serve reads.' },
   ],
   diagrams: [],
 };

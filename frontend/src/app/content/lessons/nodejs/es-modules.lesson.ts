@@ -26,12 +26,13 @@ export const LESSON: Lesson = {
       title: 'Named and default exports across two files',
       level: 'beginner',
       language: 'javascript',
-      code: `// grades.js  (package.json has "type": "module")
+      code: `// --- grades.js
+// package.json has "type": "module"
 export const PASS_MARK = 40;
 export function grade(mark) { return mark >= PASS_MARK ? 'pass' : 'fail'; }
 export default function describe(name, mark) { return \`\${name}: \${grade(mark)}\`; }
 
-// app.js
+// --- app.js
 import describe, { PASS_MARK, grade as gradeOf } from './grades.js';
 console.log(PASS_MARK, gradeOf(55), describe('Asha', 91));`,
     },

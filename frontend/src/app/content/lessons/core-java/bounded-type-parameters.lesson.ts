@@ -75,7 +75,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public class RangeDemo {
-    record Range<T extends Comparable<T>>(T from, T to) {
+    record Range<T extends Comparable<? super T>>(T from, T to) {
         Range { if (from.compareTo(to) > 0) throw new IllegalArgumentException(from + " is after " + to); }
         boolean contains(T value) { return value.compareTo(from) >= 0 && value.compareTo(to) <= 0; }
         boolean overlaps(Range<T> other) { return from.compareTo(other.to) <= 0 && other.from.compareTo(to) <= 0; }

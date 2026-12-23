@@ -22,6 +22,16 @@ export const LESSON: Lesson = {
     'RFC 9457 Problem Details (which obsoletes RFC 7807) defines application/problem+json with type, title, status, detail and instance members, plus extension members such as a list of field errors.',
   ],
   syntax: [
+    {
+      title: 'Resource naming',
+      level: 'beginner',
+      language: 'text',
+      code: `GET    /api/v1/courses                    plural nouns, no verbs
+GET    /api/v1/courses/12/students        sub-resource
+POST   /api/v1/courses/12/enrollments
+GET    /api/v1/courses?level=beginner&sort=-createdAt&page=2
+POST   /api/v1/payments/88/refunds        action modelled as a resource`,
+    },
   ],
   examples: [
     {

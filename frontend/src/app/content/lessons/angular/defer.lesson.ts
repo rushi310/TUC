@@ -99,8 +99,7 @@ export class Details { constructor() { console.log('created'); } }
   \`,
 })
 export class App { protected readonly forced = signal(false); }`,
-      output: `[Open]
-[Force]
+      output: `[Open] [Force]
 not open
 → click "Force"
 console: created

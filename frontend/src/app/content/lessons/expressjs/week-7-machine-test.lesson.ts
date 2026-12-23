@@ -87,7 +87,7 @@ fixed:
     },
     {
       title: 'A smoke test for the deployed API',
-      level: 'intermediate',
+      level: 'beginner',
       language: 'javascript',
       filename: 'smoke-test.js',
       code: `const express = require('express');

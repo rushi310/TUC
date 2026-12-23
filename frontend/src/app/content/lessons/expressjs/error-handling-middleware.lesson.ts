@@ -71,7 +71,7 @@ const server = app.listen(0, '127.0.0.1', async () => {
 /divide?a=1&b=0   400 {"error":"Cannot divide by zero"}
 /crash            500 {"error":"Internal server error"}
 /nope             404 {"error":"No route for GET /nope"}
-malformed body    400 {"error":"Unexpected token 'b', \\"{bad\\" is not valid JSON"}`,
+malformed body    400 {"error":"Expected property name or '}' in JSON at position 1 (line 1 column 2)"}`,
       runnable: true,
       steps: [
         'A synchronous throw in a handler reaches the error handler automatically.',

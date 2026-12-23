@@ -22,6 +22,22 @@ export const LESSON: Lesson = {
     'Enforce authorization on the server for every request. Hiding a button in Angular improves the user experience but protects nothing.',
   ],
   syntax: [
+    {
+      title: 'Checks per request',
+      level: 'beginner',
+      language: 'javascript',
+      code: `function requireRole(...roles) {
+  return (req, res, next) => roles.includes(req.user.role)
+    ? next()
+    : res.status(403).json({ error: 'forbidden' })
+}
+// object level: always scope by the caller
+async function getNote(req, res) {
+  const note = await Note.findOne({ _id: req.params.id, ownerId: req.user.id })
+  if (!note) return res.status(404).end()
+  res.json(note)
+}`,
+    },
   ],
   examples: [
     {

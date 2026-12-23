@@ -59,11 +59,11 @@ export class App {
   protected readonly countdown$ = interval(100).pipe(take(3), map((n) => ['3', '2', 'go'][n]));
 }`,
       output: `ready
-→ wait 50 ms
+→ wait 60 ms
 3
-→ wait 50 ms
+→ wait 100 ms
 2
-→ wait 50 ms
+→ wait 100 ms
 go`,
       runnable: true,
       steps: [
@@ -217,7 +217,7 @@ console: global: 503`,
   ],
   quiz: [
     { question: 'What does the async pipe deliver before the first value?', options: ['undefined', 'null', 'An empty string', 'An error'], answer: 1, explanation: 'Therefore the type is `T | null`.' },
-    { question: 'What is wrong with {{ load() | async }}?', options: ['Nothing', 'async needs a promise', 'Each check can create a new Observable', 'load must be private'], answer: 2, explanation: 'Pass a field.' },
+    { question: 'What is wrong with {{ load() | async }}?', options: ['Nothing', 'async needs a promise', 'Each check can create a new Observable', 'load must be private'], answer: 2, explanation: 'Each change detection run calls `load()` again and gets a new Observable, so the pipe resubscribes; bind a stored field instead.' },
     { question: 'Why does @if (count$ | async; as n) not display the value 0?', options: ['0 counts as false', '0 is null', 'async removes it', 'It needs track'], answer: 0, explanation: 'The condition checks the value itself.' },
   ],
   diagrams: [],

@@ -68,8 +68,7 @@ export class App {}`,
       output: `console: check root
 console: check left
 console: check right
-[Left]
-[Right]
+[Left] [Right]
 → click "Left"
 console: clicked
 console: check root
@@ -165,8 +164,8 @@ console: rendered
 → click "Change"
 console: check root
 console: rendered
-console: check root
 console: calculate
+console: check root
 console: rendered
 60
 → click "Same"

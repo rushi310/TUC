@@ -22,6 +22,15 @@ export const LESSON: Lesson = {
     'Recovery objectives: RPO (how much data you can lose) and RTO (how long recovery may take) determine frequency; follow 3-2-1 (three copies, two media, one off-site), encrypt backups, and rehearse restores.',
   ],
   syntax: [
+    {
+      title: 'Dump and restore',
+      level: 'beginner',
+      language: 'text',
+      code: `mongodump  --uri="$MONGODB_URI" --out=./backup-2026-07-01
+mongodump  --uri="$MONGODB_URI" --archive=backup.gz --gzip
+mongorestore --uri="$RESTORE_URI" ./backup-2026-07-01
+mongorestore --uri="$RESTORE_URI" --archive=backup.gz --gzip --drop`,
+    },
   ],
   examples: [
     {
@@ -136,9 +145,9 @@ stored /backups/tuc-20261222T020000Z.gz.gpg`,
     { level: 'advanced', title: 'Policy', task: 'Write a backup policy with RPO, RTO, retention and encryption.', expected: 'Policy reviewed.' },
   ],
   quiz: [
-    { question: 'Does replication protect against accidental deletes?', options: ['Yes', 'No', 'Only on Atlas'], answer: 1, explanation: 'Deletes replicate.' },
+    { question: 'Does replication protect against accidental deletes?', options: ['Yes', 'No', 'Only on Atlas'], answer: 1, explanation: 'Replication copies every write, including accidental deletes, to the secondaries, so only backups protect against them.' },
     { question: 'Which tool exports MongoDB data as BSON?', options: ['mongoimport', 'mongodump', 'mongostat'], answer: 1, explanation: 'mongodump writes BSON.' },
-    { question: 'What enables restoring to a chosen minute?', options: ['Indexes', 'Point-in-time recovery', 'Sharding'], answer: 1, explanation: 'Snapshot plus oplog.' },
+    { question: 'What enables restoring to a chosen minute?', options: ['Indexes', 'Point-in-time recovery', 'Sharding'], answer: 1, explanation: 'Point-in-time recovery combines a snapshot with the oplog to replay changes up to a chosen moment.' },
   ],
   diagrams: [],
 };

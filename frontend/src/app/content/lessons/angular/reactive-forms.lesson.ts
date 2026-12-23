@@ -80,20 +80,18 @@ export class App {
     console.log(this.form.valid ? 'saved ' + JSON.stringify(this.form.getRawValue()) : 'please check the form');
   }
 }`,
-      output: `Title []
-Hours [10]
-[Save]
+      output: `Title [] Hours [10] [Save]
 INVALID
 → click "Save"
 console: please check the form
 → type "CSS" into "Title"
-Title [CSS]
+Title [CSS] Hours [10] [Save]
 VALID
 → type "0" into "Hours"
-Hours [0]
+Title [CSS] Hours [0] [Save]
 INVALID
 → type "12" into "Hours"
-Hours [12]
+Title [CSS] Hours [12] [Save]
 VALID
 → click "Save"
 console: saved {"title":"CSS","hours":12}`,
@@ -144,14 +142,13 @@ export class App {
       .subscribe((value) => console.log('draft', JSON.stringify(value)));
   }
 }`,
-      output: `Price [100]
-Quantity [1]
+      output: `Price [100] Quantity [1]
 Total: 100
 → type "3" into "Quantity"
-Quantity [3]
+Price [100] Quantity [3]
 Total: 300
 → type "50" into "Price"
-Price [50]
+Price [50] Quantity [3]
 Total: 150
 → wait 300 ms
 console: draft {"price":50,"quantity":3}`,
@@ -205,14 +202,13 @@ export class App {
     console.log('getRawValue', JSON.stringify(this.form.getRawValue()));
   }
 }`,
-      output: `City []
-Country []
+      output: `City [] Country [India]
 [Compare]
 → type "Pune" into "City"
 console: pristine false
 console: value Pune
 console: status VALID
-City [Pune]
+City [Pune] Country [India]
 → leave "City"
 console: touched true
 → click "Compare"

@@ -23,12 +23,20 @@ export const LESSON: Lesson = {
     'Useful mongosh commands: `show dbs`, `use tuc`, `show collections`, `db.stats()`, `db.serverStatus()`, `db.version()`.',
   ],
   syntax: [
+    {
+      title: 'Connection string forms',
+      level: 'beginner',
+      language: 'text',
+      code: `mongodb://host:27017/dbname                          single server
+mongodb://h1:27017,h2:27017,h3:27017/db?replicaSet=rs0   replica set
+mongodb+srv://user:password@cluster.example.net/db   DNS seed list (Atlas)`,
+    },
   ],
   examples: [
     {
       title: 'Exploring a server with mongosh',
       level: 'beginner',
-      language: 'javascript',
+      language: 'text',
       filename: 'explore.mongosh.js',
       code: `// mongosh "mongodb://localhost:27017"
 db.version()

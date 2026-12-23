@@ -184,9 +184,7 @@ export class App {
   protected readonly tabs: readonly Tab[] = [{ id: 'a', label: 'Details', text: 'Oak, 2 kg' }, { id: 'b', label: 'Delivery', text: 'Three days' }, { id: 'c', label: 'Reviews', text: '4.5 of 5' }];
   protected active = 'a';
 }`,
-      output: `[Details]
-[Delivery]
-[Reviews]
+      output: `[Details] [Delivery] [Reviews]
 Oak, 2 kg
 → click "Delivery"
 Three days

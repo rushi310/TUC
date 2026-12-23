@@ -131,14 +131,8 @@ Shelf 2 on request
 Shelf 10 150
 → click "Price"
 [Name] [Price ↑]
-Chair 90
-Shelf 10 150
-Shelf 2 on request
 → click "Price ↑"
-[Name] [Price ↓]
-Shelf 10 150
-Chair 90
-Shelf 2 on request`,
+[Name] [Price ↓]`,
       runnable: true,
       steps: [
         'The state consists of a column and a direction. The order is derived from it.',
@@ -216,15 +210,9 @@ Sorted by date, descending
 → click "Amount"
 console: /api/orders?sort=-amount&page=1
 Sorted by amount, descending
-#1 2026-01-05 50
-#3 2026-02-10 50
-#2 2026-03-01 20
 → click "Amount"
 console: /api/orders?sort=amount&page=1
-Sorted by amount, ascending
-#2 2026-03-01 20
-#1 2026-01-05 50
-#3 2026-02-10 50`,
+Sorted by amount, ascending`,
       runnable: true,
       steps: [
         'The order is in the URL as `?sort=-amount`. The minus sign for "descending" is a widespread convention.',

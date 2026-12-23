@@ -155,7 +155,8 @@ public class SchemaScript {
     }
 }`,
       output: `1. CREATE TABLE products ( id SERIAL PRIMARY KEY, name TEXT NOT NULL )
-2. CREATE INDEX products_name ON products (name)`,
+2. CREATE INDEX products_name ON products (name)
+command without ;: DROP TABLE x`,
       runnable: true,
       steps: [
         'Each command is then passed to `statement.executeUpdate`. Since the script belongs to the program, a `Statement` is justified here.',

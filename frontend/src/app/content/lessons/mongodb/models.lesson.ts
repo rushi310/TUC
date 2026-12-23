@@ -23,6 +23,17 @@ export const LESSON: Lesson = {
     '`Student.exists(filter)` resolves to `{ _id }` or `null`, a cheap existence check.',
   ],
   syntax: [
+    {
+      title: 'Model methods',
+      level: 'beginner',
+      language: 'javascript',
+      code: `const Student = mongoose.model('Student', schema)   // collection: students
+await Student.create(data)
+await Student.find(filter).select('name email').sort({ name: 1 }).limit(10)
+await Student.findById(id)
+await Student.findByIdAndUpdate(id, update, { new: true, runValidators: true })
+await Student.deleteOne({ _id: id })`,
+    },
   ],
   examples: [
     {
@@ -148,7 +159,7 @@ OverwriteModelError`,
     { level: 'advanced', title: 'Debug', task: 'Reproduce and fix a missing await bug.', expected: 'Test demonstrates fix.' },
   ],
   quiz: [
-    { question: 'What does Student.find() return before await?', options: ['Documents', 'A Query object', 'null'], answer: 1, explanation: 'Queries are lazy.' },
+    { question: 'What does Student.find() return before await?', options: ['Documents', 'A Query object', 'null'], answer: 1, explanation: 'Model methods like `find()` return a lazy Query that only runs when it is awaited or `exec()` is called.' },
     { question: 'What does findOne return when nothing matches?', options: ['[]', 'null', 'undefined throws'], answer: 1, explanation: 'findOne resolves to null.' },
     { question: 'Which error occurs when a model is compiled twice?', options: ['CastError', 'OverwriteModelError', 'ValidationError'], answer: 1, explanation: 'Models are registered once per name.' },
   ],

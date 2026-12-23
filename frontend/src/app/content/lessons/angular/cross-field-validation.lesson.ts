@@ -75,19 +75,18 @@ export class App {
     repeat: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
   }, { validators: [samePasswords] });
 }`,
-      output: `Password []
-Repeat []
+      output: `Password [] Repeat []
 not ready
 → type "green river" into "Password"
-Password [green river]
+Password [green river] Repeat []
 → type "green" into "Repeat"
-Repeat [green]
+Password [green river] Repeat [green]
 The passwords differ
 → type "green river" into "Repeat"
-Repeat [green river]
+Password [green river] Repeat [green river]
 ready
 → type "blue river" into "Password"
-Password [blue river]
+Password [blue river] Repeat [green river]
 The passwords differ
 not ready`,
       runnable: true,
@@ -127,13 +126,12 @@ export class App {
     });
   });
 }`,
-      output: `Start [2026-05-10]
-End [2026-05-12]
+      output: `Start [2026-05-10] End [2026-05-12]
 → type "2026-05-20" into "Start"
-Start [2026-05-20]
+Start [2026-05-20] End [2026-05-12]
 The end is before the start
 → type "2026-05-21" into "End"
-End [2026-05-21]`,
+Start [2026-05-20] End [2026-05-21]`,
       runnable: true,
       steps: [
         'The rule belongs to the field `end` and reads `start`. If the start changes, it is evaluated again.',

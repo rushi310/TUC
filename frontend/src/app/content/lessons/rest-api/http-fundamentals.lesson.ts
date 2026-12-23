@@ -22,6 +22,20 @@ export const LESSON: Lesson = {
     'Before the request: DNS resolves the host name to an IP address, TCP (or QUIC) connects, TLS negotiates keys and verifies the server certificate, and only then is the HTTP message sent encrypted.',
   ],
   syntax: [
+    {
+      title: 'Shape of an HTTP message',
+      level: 'beginner',
+      language: 'text',
+      code: `GET /api/v1/students?page=2 HTTP/1.1        ← request line: method, target, version
+Host: api.example.com                       ← headers
+Accept: application/json
+                                            ← empty line
+HTTP/1.1 200 OK                             ← status line
+Content-Type: application/json
+Content-Length: 27
+
+{"items":[],"page":2}                       ← body`,
+    },
   ],
   examples: [
     {
@@ -132,8 +146,8 @@ body {"status":"up","method":"GET","path":"/health"}`,
     { level: 'advanced', title: 'Compare', task: 'Compare one page over HTTP/1.1 and HTTP/2 in DevTools.', expected: 'Differences noted.' },
   ],
   quiz: [
-    { question: 'What separates headers from the body?', options: ['A comma', 'An empty line', 'A semicolon'], answer: 1, explanation: 'CRLF CRLF.' },
-    { question: 'Which version runs over QUIC?', options: ['HTTP/1.1', 'HTTP/2', 'HTTP/3'], answer: 2, explanation: 'HTTP/3 uses QUIC.' },
+    { question: 'What separates headers from the body?', options: ['A comma', 'An empty line', 'A semicolon'], answer: 1, explanation: 'An empty line (CRLF CRLF) ends the header section, and the body starts after it.' },
+    { question: 'Which version runs over QUIC?', options: ['HTTP/1.1', 'HTTP/2', 'HTTP/3'], answer: 2, explanation: 'HTTP/3 runs over QUIC, which is based on UDP, instead of TCP.' },
     { question: 'Stateless means?', options: ['No cookies allowed', 'Each request is self-contained', 'No database'], answer: 1, explanation: 'Requests stand alone.' },
   ],
   diagrams: ['browser-to-api'],

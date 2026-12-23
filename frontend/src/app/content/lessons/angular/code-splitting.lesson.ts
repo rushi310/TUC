@@ -30,6 +30,7 @@ export const LESSON: Lesson = {
       language: 'typescript',
       code: `import { Component, injectAsync } from '@angular/core';
 import { Routes } from '@angular/router';
+import type { ExportService } from './export.service';   // a type only: does not load the chunk
 
 export const routes: Routes = [
   { path: 'admin', loadChildren: () => import('./admin/admin.routes').then((m) => m.routes) },      // an area
@@ -38,7 +39,7 @@ export const routes: Routes = [
 
 @Component({ selector: 'app-tools', template: \`@defer (on viewport) { <p>Chart</p> } @placeholder { <p>Loading soon</p> }\` })
 export class Tools {
-  private readonly exporter = injectAsync(() => import('./export.service').then((m) => m.ExportService));  // a service
+  private readonly exporter = injectAsync<ExportService>(() => import('./export.service').then((m) => m.ExportService));  // a service
   protected async exportFile(): Promise<void> { (await this.exporter()).run(); }
 }`,
     },
@@ -199,7 +200,7 @@ lazy:    shared/chart.ts with the library`,
   ],
   quiz: [
     { question: 'What creates a separate chunk?', options: ['Every component', 'A dynamic import()', 'Every service', 'import type'], answer: 1, explanation: 'Static imports remain in the same part.' },
-    { question: 'What prevents the outsourcing of a library?', options: ['import type', 'A budget', 'A static import anywhere in the initial part', 'HTTP/2'], answer: 2, explanation: 'One is sufficient.' },
+    { question: 'What prevents the outsourcing of a library?', options: ['import type', 'A budget', 'A static import anywhere in the initial part', 'HTTP/2'], answer: 2, explanation: 'A single static import in the initial bundle pulls the library in eagerly, so lazy chunks can no longer split it out.' },
     { question: 'What do budgets do?', options: ['They compress files', 'They load chunks in advance', 'They warn or stop the build when a size is exceeded', 'They limit the number of routes'], answer: 2, explanation: 'This prevents unnoticed growth.' },
   ],
   diagrams: [],

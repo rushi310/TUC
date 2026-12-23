@@ -193,7 +193,7 @@ good: ok
   ],
   quiz: [
     { question: 'Which interface fits "checks a text"?', options: ['Supplier<String>', 'Consumer<String>', 'Predicate<String>', 'Runnable'], answer: 2, explanation: 'It returns a boolean.' },
-    { question: 'What does f.andThen(g).apply(x) calculate?', options: ['f(g(x))', 'g(f(x))', 'f(x) + g(x)', 'Only g(x)'], answer: 1, explanation: 'First f, then g.' },
+    { question: 'What does f.andThen(g).apply(x) calculate?', options: ['f(g(x))', 'g(f(x))', 'f(x) + g(x)', 'Only g(x)'], answer: 1, explanation: '`andThen` applies f first and then g to the result, so `f.andThen(g).apply(x)` computes g(f(x)).' },
     { question: 'How many abstract methods does a functional interface have?', options: ['None', 'Exactly one', 'At most three', 'Any number'], answer: 1, explanation: 'Default methods do not count.' },
   ],
   diagrams: [],

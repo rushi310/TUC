@@ -173,7 +173,7 @@ describe('without layout (jsdom)', () => {
   ],
   quiz: [
     { question: 'What does Karma do?', options: ['It defines expect', 'It executes tests in a browser', 'It translates TypeScript', 'It measures loading time'], answer: 1, explanation: 'Writing the tests is the task of Jasmine.' },
-    { question: 'What does getBoundingClientRect() deliver in jsdom?', options: ['The real size', 'undefined', 'Only zeros', 'An error'], answer: 2, explanation: 'There is no layout.' },
+    { question: 'What does getBoundingClientRect() deliver in jsdom?', options: ['The real size', 'undefined', 'Only zeros', 'An error'], answer: 2, explanation: 'jsdom does not compute any layout, so size and position APIs such as `getBoundingClientRect()` return zeros.' },
     { question: 'What is the state of Karma?', options: ['New standard', 'Deprecated', 'Part of Vitest', 'Only for Node'], answer: 1, explanation: 'New Angular projects use Vitest.' },
   ],
   diagrams: [],

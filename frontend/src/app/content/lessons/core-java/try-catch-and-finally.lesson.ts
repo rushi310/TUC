@@ -230,7 +230,7 @@ done`,
   ],
   quiz: [
     { question: 'Which order is right?', options: ['Exception, then IOException', 'FileNotFoundException, then IOException', 'Any', 'finally, then catch'], answer: 1, explanation: 'The specific type comes first.' },
-    { question: 'What does return in finally do?', options: ['Nothing', 'It speeds things up', 'It overwrites results and swallows exceptions', 'It does not compile'], answer: 2, explanation: 'Never use it.' },
+    { question: 'What does return in finally do?', options: ['Nothing', 'It speeds things up', 'It overwrites results and swallows exceptions', 'It does not compile'], answer: 2, explanation: 'A `return` in finally replaces the try block\'s result and silently discards any exception being thrown.' },
     { question: 'Which catch block is executed if several match?', options: ['All', 'The first matching one', 'The last one', 'The shortest one'], answer: 1, explanation: 'After that, `finally` follows.' },
   ],
   diagrams: [],

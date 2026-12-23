@@ -90,11 +90,11 @@ protected: 30`,
 import java.util.List;
 
 public class Temperature {
-    /** Formerly stored in Celsius, today in tenths of Kelvin. Callers notice nothing. */
+    /** Formerly stored in Celsius, today in hundredths of a kelvin. Callers notice nothing. */
     static class Reading {
-        private int deciKelvin;
-        double getCelsius() { return (deciKelvin - 2731.5) / 10; }
-        void setCelsius(double celsius) { deciKelvin = (int) Math.round(celsius * 10 + 2731.5); }
+        private int centiKelvin;
+        double getCelsius() { return (centiKelvin - 27315) / 100.0; }
+        void setCelsius(double celsius) { centiKelvin = (int) Math.round(celsius * 100 + 27315); }
     }
 
     static class Team {

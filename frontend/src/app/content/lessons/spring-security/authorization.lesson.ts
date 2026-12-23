@@ -162,7 +162,7 @@ PUT /api/v1/grades/5 as STUDENT on 2026-06-20 -> 403`,
   ],
   quiz: [
     { question: 'Which authority does hasRole("ADMIN") check?', options: ['ADMIN', 'ROLE_ADMIN', 'ROLE_ROLE_ADMIN'], answer: 1, explanation: 'hasRole adds the prefix.' },
-    { question: 'Which status means authenticated but not allowed?', options: ['401', '403', '404'], answer: 1, explanation: '403 Forbidden.' },
+    { question: 'Which status means authenticated but not allowed?', options: ['401', '403', '404'], answer: 1, explanation: '403 Forbidden means the user is authenticated but lacks permission; 401 means not authenticated.' },
     { question: 'Which rule wins when several match?', options: ['The most specific', 'The first declared', 'The last declared'], answer: 1, explanation: 'Rules are evaluated in order.' },
   ],
   diagrams: [],

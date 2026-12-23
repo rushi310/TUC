@@ -22,6 +22,16 @@ export const LESSON: Lesson = {
     'Driver versus Mongoose: the driver is thinner and faster for bulk or schema-less work; Mongoose adds structure, validation and hooks at some overhead; both can be used in the same project.',
   ],
   syntax: [
+    {
+      title: 'Connect, schema, model',
+      level: 'beginner',
+      language: 'javascript',
+      code: `import mongoose from 'mongoose'
+await mongoose.connect(process.env.MONGODB_URI)
+const studentSchema = new mongoose.Schema({ name: String, email: String })
+const Student = mongoose.model('Student', studentSchema)
+await Student.create({ name: 'Asha', email: 'asha@example.com' })`,
+    },
   ],
   examples: [
     {
